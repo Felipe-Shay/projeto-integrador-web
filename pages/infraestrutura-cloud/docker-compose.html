@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula sobre imagens, containers, Dockerfiles e Docker Compose." />
+    <title>Docker e Compose — Programação para Internet</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">7.3–7.5 · INFRAESTRUTURA E CLOUD</p>
+          <h1 id="lesson-title">Containers aproximam ambientes; Compose descreve como eles trabalham juntos.</h1>
+          <p>Empacote a aplicação com suas dependências e transforme a execução local em uma configuração explícita.</p>
+        </div>
+      </section>
+      <article class="article">
+        <section class="section">
+          <p class="eyebrow">MODELO MENTAL</p>
+          <h2>Imagem é receita; container é uma execução dessa receita.</h2>
+          <p class="lead">Uma imagem reúne filesystem, runtime e instruções. Um container é uma instância isolada criada a partir dela. Docker não substitui o entendimento da aplicação: torna dependências e limites mais visíveis.</p>
+          <div class="infrastructure-grid">
+            <article><i class="fa-solid fa-box"></i><h3>Imagem</h3><p>Artefato imutável criado em camadas e versionado com uma tag.</p></article><article><i class="fa-solid fa-cube"></i><h3>Container</h3><p>Processo em execução, com rede, variáveis e armazenamento definidos.</p></article><article><i class="fa-solid fa-layer-group"></i><h3>Compose</h3><p>Arquivo declarativo que conecta serviços, redes e volumes.</p></article>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">PRÁTICA COM CONTEXTO</p>
+          <h2>Descreva a aplicação e seus serviços em arquivos versionados.</h2>
+          <ol class="infrastructure-steps">
+            <li><strong>Comece por uma imagem base confiável.</strong> Mantenha-a atualizada e instale apenas o necessário.</li><li><strong>Separe build e execução.</strong> A imagem final deve carregar somente o que precisa para rodar.</li><li><strong>Use volumes para dados persistentes.</strong> O filesystem efêmero de um container não deve guardar dados duráveis.</li><li><strong>Execute em ambiente limpo.</strong> Valide a imagem antes de considerá-la pronta para outro ambiente.</li>
+          </ol>
+          <pre class="infra-command"><code>services:
+  app:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://app:app@db:5432/app
+    depends_on: [db]
+  db:
+    image: postgres:16-alpine</code></pre>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">DECISÕES RESPONSÁVEIS</p>
+          <h2>Reprodutibilidade não elimina cuidados de segurança.</h2>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-shield-halved"></i></span><div><strong>Não coloque segredos na imagem.</strong> Tokens, senhas e chaves devem ser injetados no ambiente de execução por um mecanismo apropriado, sem aparecer em código, commits ou logs.</div></div>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>Por que importa</th></tr></thead>
+            <tbody><tr><td>Os dados precisam sobreviver ao container?</td><td>Use volume ou serviço de dados adequado; containers são descartáveis.</td></tr><tr><td>A imagem contém apenas o necessário?</td><td>Imagens menores reduzem superfície de ataque e tempo de distribuição.</td></tr><tr><td>A equipe consegue reproduzir o ambiente?</td><td>Compose documenta serviços e suas relações em um único arquivo.</td></tr></tbody>
+          </table>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="git-colaboracao.html">← Anterior: Git e colaboração</a>
+          <a class="primary-button" href="kubernetes.html">Próxima: Kubernetes →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>
+

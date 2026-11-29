@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Projeto integrador em cinco etapas: descoberta, protótipo, Node e Express com Docker, framework front-end, segurança, Vertical Slice, cloud e apresentação." />
+    <title>Atividades · Projeto Integrador — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero activities-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">ATIVIDADES · UM PRODUTO, CINCO ENTREGAS</p>
+          <h1 id="lesson-title">Do problema ao aplicativo publicado</h1>
+          <p>A turma evoluirá o mesmo produto: pesquisa e protótipo, implementação com Node e Express, adoção de framework, arquitetura e segurança, publicação em cloud e apresentação final.</p>
+        </div>
+      </section>
+
+      <article class="article">
+        <section class="section" id="visao-geral">
+          <p class="eyebrow">PROJETO EVOLUTIVO</p>
+          <h2>Cada etapa reutiliza a anterior e acrescenta uma decisão nova.</h2>
+          <p class="lead">Não são cinco aplicativos independentes. O objetivo é observar como um produto amadurece: primeiro entendemos o problema; depois entregamos uma versão simples; em seguida introduzimos abstrações, segurança, arquitetura e infraestrutura justificadas pelas necessidades do projeto.</p>
+
+          <div class="activity-roadmap" aria-label="Etapas do projeto integrador">
+            <a href="#atividade-1"><span>1</span><div><strong>Descobrir</strong><small>pesquisa · produto · protótipo</small></div></a>
+            <i class="fa-solid fa-arrow-right"></i>
+            <a href="#atividade-2"><span>2</span><div><strong>Construir</strong><small>Git · Docker · Express · front próprio</small></div></a>
+            <i class="fa-solid fa-arrow-right"></i>
+            <a href="#atividade-3"><span>3</span><div><strong>Evoluir</strong><small>Angular · Vue · React/Next</small></div></a>
+            <i class="fa-solid fa-arrow-right"></i>
+            <a href="#atividade-4"><span>4</span><div><strong>Fortalecer</strong><small>segurança · slices · cloud</small></div></a>
+            <i class="fa-solid fa-arrow-right"></i>
+            <a href="#atividade-5"><span>5</span><div><strong>Apresentar</strong><small>produto · código · evidências</small></div></a>
+          </div>
+
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-file-arrow-down"></i></span><div><strong>Modelo preenchível.</strong> Use o arquivo <a href="../../assets/templates/modelo-projeto-integrador.md" download>modelo-projeto-integrador.md</a> para registrar pesquisa, plano de negócios, funcionalidades, decisões técnicas, testes, segurança, deploy e roteiro da apresentação.</div></div>
+        </section>
+
+        <section class="section activity-stage" id="atividade-1">
+          <div class="activity-stage-header"><span>1</span><div><p class="eyebrow">DESCOBERTA E PROTÓTIPO</p><h2>Invente um aplicativo e demonstre que existe um problema real para resolver.</h2></div></div>
+          <p class="lead">Antes de escolher tecnologia, explique quem sofre o problema, em qual contexto e qual resultado o aplicativo pretende produzir. Nome, logo, telas e funcionalidades devem nascer dessa proposta de valor.</p>
+
+          <div class="callout activity-required"><span class="callout-icon"><i class="fa-solid fa-magnifying-glass"></i></span><div><strong>A pesquisa preliminar faz parte desta etapa.</strong> Pesquise <strong>10 bibliotecas</strong> e <strong>3 frameworks</strong> que poderiam ser usados no projeto. Não basta listar nomes: compare finalidade, licença, manutenção, documentação, comunidade, tamanho/impacto e adequação ao problema.</div></div>
+
+          <div class="activity-deliverables-grid">
+            <article><span><i class="fa-solid fa-flask"></i></span><h3>Pesquisa tecnológica</h3><ul><li>10 bibliotecas candidatas;</li><li>3 frameworks candidatos;</li><li>fonte oficial e data da consulta;</li><li>vantagens, limitações e licença;</li><li>escolha inicial justificada.</li></ul></article>
+            <article><span><i class="fa-solid fa-lightbulb"></i></span><h3>Conceito do produto</h3><ul><li>nome e frase curta;</li><li>problema e público-alvo;</li><li>proposta de valor;</li><li>diferencial;</li><li>hipóteses que precisam ser validadas.</li></ul></article>
+            <article><span><i class="fa-solid fa-palette"></i></span><h3>Identidade visual</h3><ul><li>logo criada com apoio de um chat ou ferramenta gráfica;</li><li>prompt e versões preservados;</li><li>paleta, tipografia e aplicação;</li><li>verificação de contraste;</li><li>origem e licença dos recursos.</li></ul></article>
+            <article><span><i class="fa-solid fa-chart-pie"></i></span><h3>Plano de negócios enxuto</h3><ul><li>segmentos de clientes;</li><li>canais e relacionamento;</li><li>fontes de receita ou sustentabilidade;</li><li>custos principais;</li><li>métricas de sucesso e riscos.</li></ul></article>
+            <article><span><i class="fa-solid fa-list-check"></i></span><h3>Funcionalidades</h3><ul><li>personas ou perfis;</li><li>jornada principal;</li><li>requisitos funcionais;</li><li>requisitos não funcionais;</li><li>MVP priorizado em deve, deveria e poderia.</li></ul></article>
+            <article><span><i class="fa-brands fa-figma"></i></span><h3>Protótipo navegável</h3><ul><li>Figma ou programa equivalente;</li><li>fluxo feliz completo;</li><li>estados vazio, carregando e erro;</li><li>versões desktop e mobile;</li><li>link com permissão de visualização.</li></ul></article>
+          </div>
+
+          <h3>Como diferenciar biblioteca e framework na pesquisa</h3>
+          <table class="comparison activity-research-table">
+            <thead><tr><th>Critério</th><th>Biblioteca</th><th>Framework</th></tr></thead>
+            <tbody>
+              <tr><td>Escopo</td><td>Resolve uma capacidade delimitada: validação, datas, gráficos, testes, HTTP ou componentes.</td><td>Organiza uma parte ampla da aplicação e oferece convenções, ciclo de vida e estrutura.</td></tr>
+              <tr><td>Controle</td><td>Seu código chama a biblioteca quando precisa.</td><td>O framework normalmente conduz o fluxo e chama o código da aplicação em pontos definidos.</td></tr>
+              <tr><td>Exemplo de cuidado</td><td>Uma biblioteca popular pode ser desnecessária para uma operação pequena.</td><td>Um framework reduz decisões locais, mas aumenta compromisso, aprendizagem e custo de migração.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-circle-info"></i></span><div><strong>Classifique com a terminologia do próprio projeto.</strong> React se apresenta como biblioteca; Next.js se apresenta como framework React; Angular e Vue se apresentam como frameworks. Registre a fonte usada em vez de decidir apenas pela popularidade.</div></div>
+
+          <div class="activity-acceptance"><h3><i class="fa-solid fa-circle-check"></i> Pronto quando</h3><p>Outra pessoa consegue entender o problema, o público, a proposta de valor e o fluxo principal sem receber explicação oral; o protótipo é navegável; e cada escolha tecnológica possui evidência e justificativa.</p></div>
+        </section>
+
+        <section class="section activity-stage" id="atividade-2">
+          <div class="activity-stage-header"><span>2</span><div><p class="eyebrow">PRIMEIRA VERSÃO FUNCIONAL</p><h2>Construa com Git, Docker, Node, Express e front-end próprio.</h2></div></div>
+          <p class="lead">Implemente o MVP sem framework de interface: HTML semântico, CSS e JavaScript do navegador consomem uma API Express. Essa restrição torna visíveis DOM, eventos, HTTP, estado e integração antes das abstrações da etapa seguinte.</p>
+
+          <div class="activity-architecture-flow">
+            <article><i class="fa-brands fa-html5"></i><strong>Front próprio</strong><span>HTML · CSS · JavaScript</span></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-network-wired"></i><strong>HTTP / JSON</strong><span>fetch · status · erros</span></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-brands fa-node-js"></i><strong>Node + Express</strong><span>rotas · regras · dados</span></article>
+            <i class="fa-solid fa-box"></i>
+            <article><i class="fa-brands fa-docker"></i><strong>Docker</strong><span>execução reproduzível</span></article>
+          </div>
+
+          <div class="activity-two-columns">
+            <article><h3>Entregáveis técnicos</h3><ul><li>repositório Git com histórico de commits compreensível;</li><li><code>README.md</code> com instalação, execução e decisões;</li><li>API Express com <code>GET /health</code> e ao menos um recurso do domínio;</li><li>front-end próprio consumindo a API com <code>fetch</code>;</li><li><code>Dockerfile</code>, <code>.dockerignore</code> e <code>compose.yaml</code>;</li><li><code>.env.example</code> sem qualquer segredo real.</li></ul></article>
+            <article><h3>Comportamentos obrigatórios</h3><ul><li>fluxo principal do MVP funcionando;</li><li>validação de entrada no servidor;</li><li>status HTTP coerentes;</li><li>feedback de carregamento, sucesso, vazio e erro no front;</li><li>dados persistidos ou estratégia de persistência explicada;</li><li>execução completa por comando documentado.</li></ul></article>
+          </div>
+
+          <h3>Estrutura-base sugerida</h3>
+          <pre class="activity-code-tree"><code>meu-app/
+├─ apps/
+│  ├─ api/                 # Node + Express
+│  │  ├─ src/
+│  │  ├─ package.json
+│  │  └─ Dockerfile
+│  └─ web/                 # HTML + CSS + JavaScript próprio
+├─ docs/                       # pesquisa, negócio, UX e arquitetura
+├─ design/                     # logo, exportações e link do protótipo
+├─ compose.yaml
+├─ .env.example
+├─ .gitignore
+└─ README.md</code></pre>
+
+          <div class="activity-acceptance"><h3><i class="fa-solid fa-circle-check"></i> Pronto quando</h3><p>Uma pessoa que acabou de clonar o repositório consegue iniciar a aplicação pelos comandos documentados, acessar o front-end, executar o fluxo principal e verificar a comunicação com a API sem corrigir arquivos manualmente.</p></div>
+        </section>
+
+        <section class="section activity-stage" id="atividade-3">
+          <div class="activity-stage-header"><span>3</span><div><p class="eyebrow">FRONT-END COM FRAMEWORK</p><h2>Mantenha a API Express e evolua a interface com Angular, Vue ou React/Next.</h2></div></div>
+          <p class="lead">A etapa anterior já usa Express. Agora o desafio é preservar o contrato HTTP e reconstruir o front-end com uma das opções estudadas. Compare a implementação nova com a versão feita diretamente com APIs do navegador.</p>
+
+          <div class="framework-choice-grid">
+            <article><i class="fa-brands fa-angular"></i><h3>Angular</h3><p>Estrutura abrangente com componentes, injeção de dependência, roteamento e ferramentas integradas.</p></article>
+            <article><i class="fa-brands fa-vuejs"></i><h3>Vue</h3><p>Framework progressivo, baseado em componentes, que pode crescer da melhoria incremental para uma SPA completa.</p></article>
+            <article><i class="fa-brands fa-react"></i><h3>React ou Next.js</h3><p>React organiza a interface como componentes; Next.js acrescenta roteamento, renderização e convenções de framework.</p></article>
+          </div>
+
+          <div class="activity-two-columns">
+            <article><h3>A aplicação deve demonstrar</h3><ul><li>componentes reutilizáveis;</li><li>roteamento com URLs navegáveis;</li><li>formulários e validação;</li><li>consumo da API Express;</li><li>estado de carregamento, sucesso e erro;</li><li>configuração por ambiente;</li><li>layout responsivo e navegação por teclado.</li></ul></article>
+            <article><h3>O relatório deve comparar</h3><ul><li>quantidade e organização do código;</li><li>experiência de desenvolvimento;</li><li>tamanho e processo de build;</li><li>gerenciamento de estado;</li><li>testabilidade;</li><li>acessibilidade;</li><li>custos e benefícios reais para este aplicativo.</li></ul></article>
+          </div>
+
+          <div class="activity-acceptance"><h3><i class="fa-solid fa-circle-check"></i> Pronto quando</h3><p>O fluxo principal funciona no framework escolhido, recarregar uma rota válida não produz erro, falhas da API geram feedback útil e a decisão pelo framework está documentada com evidências do próprio projeto.</p></div>
+        </section>
+
+        <section class="section activity-stage" id="atividade-4">
+          <div class="activity-stage-header"><span>4</span><div><p class="eyebrow">SEGURANÇA, ARQUITETURA E CLOUD</p><h2>Organize o back-end por casos de uso, aplique controles de segurança e publique os contêineres.</h2></div></div>
+          <p class="lead">Vertical Slice agrupa o que muda junto. Em vez de espalhar cada funcionalidade apenas entre pastas globais de controller, service e repository, cada caso de uso reúne rota, validação, handler e acesso aos dados necessários. Preocupações realmente transversais permanecem compartilhadas.</p>
+
+          <div class="slice-comparison">
+            <article><p class="eyebrow">ANTES · CAMADAS HORIZONTAIS</p><h3>Arquivos agrupados pelo tipo técnico</h3><code>controllers/</code><code>services/</code><code>repositories/</code><p>Uma funcionalidade simples atravessa várias pastas e pode depender de abstrações compartilhadas.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><p class="eyebrow">DEPOIS · VERTICAL SLICE</p><h3>Arquivos agrupados pelo caso de uso</h3><code>features/criar-projeto/</code><code>features/listar-projetos/</code><code>features/publicar-projeto/</code><p>Cada slice encapsula o caminho necessário para atender uma requisição ou comando.</p></article>
+          </div>
+
+          <pre class="activity-code-tree"><code>apps/api/src/
+├─ features/
+│  ├─ criar-projeto/
+│  │  ├─ route.js
+│  │  ├─ schema.js
+│  │  ├─ handler.js
+│  │  └─ handler.test.js
+│  └─ listar-projetos/
+│     ├─ route.js
+│     ├─ handler.js
+│     └─ handler.test.js
+├─ shared/                     # erros, autenticação, banco, logs
+├─ app.js
+└─ server.js</code></pre>
+
+          <div class="security-check-grid">
+            <article><i class="fa-solid fa-shield-halved"></i><h3>Entrada e saída</h3><p>Validação por schema, limite de payload, serialização segura e mensagens de erro sem detalhes internos.</p></article>
+            <article><i class="fa-solid fa-user-lock"></i><h3>Identidade e acesso</h3><p>Autenticação quando necessária, autorização por recurso e testes contra acesso indevido.</p></article>
+            <article><i class="fa-solid fa-globe"></i><h3>HTTP</h3><p>HTTPS no ambiente publicado, headers de segurança, CORS restrito e cookies configurados conforme o uso.</p></article>
+            <article><i class="fa-solid fa-gauge-high"></i><h3>Abuso</h3><p>Rate limiting nas rotas sensíveis, timeouts, paginação e limites de consumo.</p></article>
+            <article><i class="fa-solid fa-key"></i><h3>Segredos</h3><p>Nenhuma credencial no Git ou na imagem; variáveis e secret manager da plataforma no deploy.</p></article>
+            <article><i class="fa-solid fa-clipboard-list"></i><h3>Evidência</h3><p>Logs estruturados sem dados sensíveis, identificação de requisição, testes e registro das ameaças tratadas.</p></article>
+          </div>
+
+          <h3>Entrega em cloud</h3>
+          <div class="cloud-delivery-flow">
+            <article><span>1</span><strong>Testar</strong><small>testes e build local</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><span>2</span><strong>Construir</strong><small>imagem versionada</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><span>3</span><strong>Publicar</strong><small>registry de imagens</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><span>4</span><strong>Executar</strong><small>serviço cloud via contêiner</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><span>5</span><strong>Observar</strong><small>health check, logs e métricas</small></article>
+          </div>
+
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>“Está em cloud” não é evidência suficiente.</strong> Entregue URL HTTPS, plataforma escolhida, diagrama, configuração das variáveis, estratégia de persistência, health check, logs e instrução de rollback ou nova publicação. Nunca entregue chaves ou senhas.</div></div>
+
+          <div class="activity-acceptance"><h3><i class="fa-solid fa-circle-check"></i> Pronto quando</h3><p>A aplicação responde por HTTPS, reiniciar o serviço não exige alteração manual da imagem, os slices correspondem a casos de uso reconhecíveis e os controles de segurança possuem teste ou demonstração reproduzível.</p></div>
+        </section>
+
+        <section class="section activity-stage" id="atividade-5">
+          <div class="activity-stage-header"><span>5</span><div><p class="eyebrow">APRESENTAÇÃO FINAL</p><h2>Apresente o produto, as decisões e as evidências — não apenas as telas.</h2></div></div>
+          <p class="lead">A apresentação deve contar a evolução do projeto e provar que a equipe compreende o que construiu. Slides apoiam a narrativa; o repositório, o protótipo, os testes e o deploy sustentam as afirmações.</p>
+
+          <ol class="presentation-story">
+            <li><span>1</span><div><h3>Problema e público</h3><p>Quem precisa do produto, qual dor foi priorizada e qual resultado define sucesso.</p></div></li>
+            <li><span>2</span><div><h3>Pesquisa e protótipo</h3><p>Bibliotecas, frameworks, identidade, plano de negócios e mudanças provocadas pelo protótipo.</p></div></li>
+            <li><span>3</span><div><h3>Demonstração</h3><p>Fluxo principal executado ao vivo, incluindo um estado de erro ou recuperação.</p></div></li>
+            <li><span>4</span><div><h3>Arquitetura</h3><p>Front, API, slices, dados, contêineres, cloud e caminho completo de uma requisição.</p></div></li>
+            <li><span>5</span><div><h3>Qualidade e segurança</h3><p>Testes, acessibilidade, controles aplicados, ameaças consideradas e limitações restantes.</p></div></li>
+            <li><span>6</span><div><h3>Aprendizados</h3><p>Decisão que funcionou, decisão que mudaria e próxima evolução do produto.</p></div></li>
+          </ol>
+
+          <div class="activity-two-columns">
+            <article><h3>Evidências para entregar</h3><ul><li>link do repositório e release/tag apresentada;</li><li>link do protótipo;</li><li>URL publicada;</li><li>documentação das etapas;</li><li>diagrama arquitetural;</li><li>resultado dos testes;</li><li>slides ou roteiro final.</li></ul></article>
+            <article><h3>Plano de contingência</h3><ul><li>vídeo curto do fluxo principal;</li><li>capturas da aplicação publicada;</li><li>dados de demonstração preparados;</li><li>branch/tag estável;</li><li>instruções para execução local;</li><li>nenhum segredo exposto nos materiais.</li></ul></article>
+          </div>
+
+          <div class="activity-acceptance"><h3><i class="fa-solid fa-circle-check"></i> Pronto quando</h3><p>A equipe consegue relacionar requisito, tela, endpoint, slice, contêiner, controle de segurança e evidência. Todos participam e conseguem responder por decisões concretas do projeto.</p></div>
+        </section>
+
+        <section class="section" id="rubrica">
+          <p class="eyebrow">RUBRICA SUGERIDA</p>
+          <h2>Avalie o processo, o produto e a capacidade de justificar decisões.</h2>
+          <table class="comparison activity-rubric">
+            <thead><tr><th>Dimensão</th><th>Peso sugerido</th><th>Evidência principal</th></tr></thead>
+            <tbody>
+              <tr><td>Descoberta, pesquisa e protótipo</td><td>20%</td><td>Documento da etapa 1 e protótipo navegável.</td></tr>
+              <tr><td>Base funcional e conteinerizada</td><td>20%</td><td>Repositório, histórico Git e execução via Docker.</td></tr>
+              <tr><td>Front-end com framework</td><td>20%</td><td>Aplicação e comparação com o front próprio.</td></tr>
+              <tr><td>Arquitetura, segurança e cloud</td><td>25%</td><td>Slices, testes, controles, imagem e deploy HTTPS.</td></tr>
+              <tr><td>Apresentação e domínio do projeto</td><td>15%</td><td>Demonstração, narrativa e respostas da equipe.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="referencias-atividades">
+          <p class="eyebrow">REFERÊNCIAS E APOIO</p>
+          <h2>Documentação oficial para executar e justificar o projeto</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Implementação</h3><ul>
+              <li><a href="https://git-scm.com/docs" target="_blank" rel="noopener noreferrer">Git · documentação oficial</a></li>
+              <li><a href="https://expressjs.com/en/5x/starter/installing.html" target="_blank" rel="noopener noreferrer">Express · instalação</a></li>
+              <li><a href="https://docs.docker.com/guides/nodejs/" target="_blank" rel="noopener noreferrer">Docker · guia para Node.js</a></li>
+              <li><a href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">React</a>, <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer">Next.js</a>, <a href="https://vuejs.org/guide/introduction" target="_blank" rel="noopener noreferrer">Vue</a> e <a href="https://angular.dev/overview" target="_blank" rel="noopener noreferrer">Angular</a></li>
+            </ul></section>
+            <section class="resource-card"><h3>Arquitetura, segurança e entrega</h3><ul>
+              <li><a href="https://www.jimmybogard.com/vertical-slice-architecture/" target="_blank" rel="noopener noreferrer">Jimmy Bogard · Vertical Slice Architecture</a></li>
+              <li><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Top 10</a></li>
+              <li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener noreferrer">GitHub · criar repositórios</a></li>
+              <li><a href="https://docs.docker.com/get-started/introduction/build-and-push-first-image/" target="_blank" rel="noopener noreferrer">Docker · construir e publicar imagem</a></li>
+              <li><a href="https://www.figma.com/education/" target="_blank" rel="noopener noreferrer">Figma for Education</a></li>
+            </ul></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="../../index.html">← Voltar ao início</a><a class="primary-button" href="../../assets/templates/modelo-projeto-integrador.md" download>Baixar modelo do projeto ↓</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre HTTP, HTTPS, mensagens, TLS e a evolução de HTTP/0.9 a HTTP/3." />
+    <title>HTTP, HTTPS e versões — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/http.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero http-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">MÓDULO · FUNDAMENTOS DA WEB</p>
+          <h1 id="lesson-title">HTTP: a conversa por trás da Web</h1>
+          <p>URLs indicam recursos, requisições expressam intenções e respostas informam resultados. HTTPS protege essa conversa; as versões modernas a transportam com mais eficiência.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://unsplash.com/photos/a-computer-screen-with-a-plant-on-it-bCOHrXAa0pM" target="_blank" rel="noopener noreferrer">Bernd Dittrich / Unsplash</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="o-que-e-http">
+          <p class="eyebrow">PROTOCOLO DE APLICAÇÃO</p>
+          <h2>HTTP define como pedir e como responder.</h2>
+          <p class="lead"><strong>HTTP</strong> significa <em>Hypertext Transfer Protocol</em>. Ele começou como um protocolo para buscar hipertexto, mas hoje transporta HTML, CSS, JavaScript, imagens, vídeos, fontes, JSON e muitas outras representações. É um protocolo de aplicação baseado no modelo cliente–servidor e em trocas de <strong>requisição e resposta</strong>.</p>
+
+          <div class="concept-grid">
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-link" aria-hidden="true"></i> RECURSO</span><h3>O que possui uma identidade</h3><p>Uma URI identifica o alvo conceitual: um documento, usuário, produto, imagem, relatório ou até uma ação modelada pela aplicação.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-file-code" aria-hidden="true"></i> REPRESENTAÇÃO</span><h3>O estado que atravessa a rede</h3><p>O servidor não envia “o recurso em si”, mas uma representação dele: HTML, JSON, JPEG e outros formatos descritos por metadados.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> TROCA</span><h3>Uma intenção e um resultado</h3><p>O método expressa a intenção do cliente; o status comunica o resultado; headers carregam metadados; o corpo pode carregar conteúdo.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-forward" aria-hidden="true"></i> EXTENSIBILIDADE</span><h3>Intermediários também participam</h3><p>Proxies, gateways, caches e CDNs podem encaminhar ou responder à mensagem sem mudar a semântica esperada pelo cliente.</p></article>
+          </div>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i></span><div><strong>HTTP é sem estado, mas aplicações podem manter estado.</strong> Cada requisição deve ser compreensível isoladamente pelo protocolo. Login, carrinho e preferências são implementados acima disso com cookies, identificadores de sessão, tokens, banco de dados ou outros mecanismos.</div></div>
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-puzzle-piece"></i></span><div><strong>Uma página não corresponde a uma única requisição.</strong> O navegador normalmente solicita primeiro o HTML. Ao interpretá-lo, descobre CSS, JavaScript, imagens e fontes e produz novas requisições, possivelmente para origens diferentes.</div></div>
+        </section>
+
+        <section class="section" id="fluxo-http">
+          <p class="eyebrow">CLIENTE, INTERMEDIÁRIO E SERVIDOR</p>
+          <h2>A requisição vai; a resposta volta.</h2>
+          <p class="lead">O cliente sempre inicia a troca HTTP. Um proxy ou CDN pode participar do caminho, mas continua existindo uma mensagem de requisição e uma mensagem de resposta. Percorra o diagrama para acompanhar o papel de cada componente.</p>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Uma troca HTTP</h3><p>Do endereço digitado até os recursos usados na renderização.</p></div><span class="simulation-badge"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Passo a passo</span></div>
+            <div class="canvas-wrap"><canvas class="http-flow-canvas" id="httpFlowCanvas" width="1050" height="610" role="img" aria-label="Diagrama interativo de uma requisição saindo do navegador, passando por um intermediário, chegando ao servidor e retornando como resposta.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" id="nextHttpStep"><i class="fa-solid fa-forward-step" aria-hidden="true"></i> Próximo passo</button><button class="control-button" type="button" id="playHttpFlow"><i class="fa-solid fa-play" aria-hidden="true"></i> Executar troca</button><button class="control-button" type="button" id="resetHttpFlow"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Reiniciar</button></div>
+            <p class="canvas-caption" id="httpFlowCaption"><strong>Início:</strong> o usuário informa uma URL. Antes da mensagem HTTP, o navegador ainda precisa localizar o endereço do servidor e estabelecer uma comunicação adequada à versão negociada.</p>
+          </div>
+
+          <ol class="flow-list">
+            <li><strong>Interpretar a URL.</strong> O navegador separa esquema, host, porta, caminho, query e fragmento. O fragmento não é enviado na requisição HTTP.</li>
+            <li><strong>Preparar a conexão.</strong> Após DNS, HTTP/1.1 e HTTP/2 normalmente usam TCP; HTTPS acrescenta TLS. HTTP/3 usa QUIC sobre UDP, com segurança integrada.</li>
+            <li><strong>Enviar a requisição.</strong> Método e alvo expressam a intenção; headers dão contexto; algumas requisições também carregam um corpo.</li>
+            <li><strong>Processar no servidor.</strong> Servidor Web, aplicação, cache e banco de dados podem cooperar para produzir a representação.</li>
+            <li><strong>Receber a resposta.</strong> O status informa o resultado, headers descrevem a resposta e o corpo pode conter a representação solicitada.</li>
+            <li><strong>Descobrir dependências.</strong> Ao processar o HTML, o navegador cria outras requisições e combina os recursos para montar a interface.</li>
+          </ol>
+        </section>
+
+        <section class="section" id="mensagens-http">
+          <p class="eyebrow">ANATOMIA DA MENSAGEM</p>
+          <h2>A estrutura é simples; a semântica é precisa.</h2>
+          <p class="lead">A forma textual do HTTP/1.1 é a melhor maneira de aprender. HTTP/2 e HTTP/3 codificam a comunicação em frames binários, mas preservam conceitos como método, alvo, status, campos e conteúdo.</p>
+
+          <div class="http-message-pair">
+            <section class="http-message-card request-message" aria-labelledby="request-title">
+              <div class="message-card-head"><span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Cliente → servidor</span><strong id="request-title">Requisição</strong></div>
+              <pre><code><mark class="line-start">GET /produtos/42?moeda=BRL HTTP/1.1</mark>
+<mark class="line-header">Host: loja.exemplo.com</mark>
+<mark class="line-header">Accept: application/json</mark>
+<mark class="line-header">Accept-Language: pt-BR</mark>
+<mark class="line-header">User-Agent: Navegador/1.0</mark>
+
+<mark class="line-body">[sem corpo nesta requisição GET]</mark></code></pre>
+            </section>
+            <section class="http-message-card response-message" aria-labelledby="response-title">
+              <div class="message-card-head"><span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Servidor → cliente</span><strong id="response-title">Resposta</strong></div>
+              <pre><code><mark class="line-start">HTTP/1.1 200 OK</mark>
+<mark class="line-header">Content-Type: application/json; charset=utf-8</mark>
+<mark class="line-header">Cache-Control: max-age=60</mark>
+<mark class="line-header">Content-Length: 68</mark>
+
+<mark class="line-body">{"id":42,"nome":"Teclado","preco":199.90,"moeda":"BRL"}</mark></code></pre>
+            </section>
+          </div>
+
+          <div class="message-legend" aria-label="Legenda das partes de uma mensagem HTTP"><span><i class="legend-swatch start"></i><strong>Linha inicial:</strong> intenção ou resultado</span><span><i class="legend-swatch header"></i><strong>Headers:</strong> metadados</span><span><i class="legend-swatch body"></i><strong>Corpo:</strong> conteúdo opcional</span></div>
+
+          <table class="comparison">
+            <thead><tr><th>Elemento</th><th>Na requisição</th><th>Na resposta</th><th>Pergunta respondida</th></tr></thead>
+            <tbody>
+              <tr><td>Linha inicial</td><td><code>GET /produto HTTP/1.1</code></td><td><code>HTTP/1.1 200 OK</code></td><td>O que o cliente deseja? Qual foi o resultado?</td></tr>
+              <tr><td>Headers</td><td><code>Accept</code>, <code>Authorization</code>, <code>Cookie</code></td><td><code>Content-Type</code>, <code>Cache-Control</code>, <code>Set-Cookie</code></td><td>Quais condições, formatos e metadados acompanham a troca?</td></tr>
+              <tr><td>Linha vazia</td><td colspan="2">Delimita o final da seção de headers no formato textual.</td><td>Onde terminam os metadados?</td></tr>
+              <tr><td>Corpo</td><td>JSON, formulário ou arquivo enviado, quando aplicável.</td><td>HTML, JSON, imagem ou outro conteúdo, quando aplicável.</td><td>Quais dados acompanham a mensagem?</td></tr>
+            </tbody>
+          </table>
+
+          <div class="concept-grid status-preview">
+            <article class="concept-card"><span class="number status-1xx">1xx · INFORMAÇÃO</span><h3>A troca continua</h3><p>Resposta intermediária. Exemplo: <code>100 Continue</code>.</p></article>
+            <article class="concept-card"><span class="number status-2xx">2xx · SUCESSO</span><h3>A intenção foi atendida</h3><p>Exemplos: <code>200 OK</code>, <code>201 Created</code> e <code>204 No Content</code>.</p></article>
+            <article class="concept-card"><span class="number status-3xx">3xx · REDIRECIONAMENTO</span><h3>Outra ação é necessária</h3><p>Exemplos: <code>301</code>, <code>302</code>, <code>304</code> e <code>308</code>.</p></article>
+            <article class="concept-card"><span class="number status-4xx">4xx · PROBLEMA NA REQUISIÇÃO</span><h3>O servidor não pode atendê-la assim</h3><p>Exemplos: <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code> e <code>429</code>.</p></article>
+            <article class="concept-card"><span class="number status-5xx">5xx · PROBLEMA NO SERVIDOR</span><h3>O servidor falhou ao atender</h3><p>Exemplos: <code>500</code>, <code>502</code>, <code>503</code> e <code>504</code>.</p></article>
+          </div>
+          <p class="body-copy"><strong>Status não é apenas “sucesso ou erro”.</strong> O significado depende do método e da situação. <code>304 Not Modified</code>, por exemplo, não é falha: permite reutilizar uma representação em cache. Métodos, headers, cookies e sessões serão aprofundados em uma página própria.</p>
+        </section>
+
+        <section class="section" id="https-tls">
+          <p class="eyebrow">HTTP PROTEGIDO POR TLS</p>
+          <h2>HTTPS cria um canal protegido antes de enviar HTTP.</h2>
+          <p class="lead">No esquema <code>https://</code>, cliente e servidor estabelecem proteção criptográfica. Em HTTP/1.1 e HTTP/2, isso normalmente significa HTTP sobre TLS sobre TCP. Em HTTP/3, o QUIC incorpora o handshake TLS e oferece os serviços de transporte seguro.</p>
+
+          <div class="concept-grid security-pillars">
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-id-card" aria-hidden="true"></i> AUTENTICAÇÃO</span><h3>“Estou falando com o servidor certo?”</h3><p>O cliente valida a identidade apresentada, normalmente por uma cadeia de certificados ligada a uma autoridade certificadora confiável.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> CONFIDENCIALIDADE</span><h3>“Alguém consegue ler o conteúdo?”</h3><p>Depois do handshake, chaves de sessão protegem requisições e respostas contra leitura por observadores no caminho.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-shield" aria-hidden="true"></i> INTEGRIDADE</span><h3>“A mensagem foi alterada?”</h3><p>A proteção autenticada permite detectar modificações no tráfego antes que dados adulterados sejam aceitos.</p></article>
+          </div>
+
+          <div class="diagram-card tls-lab">
+            <div class="diagram-header"><div><h3>Laboratório visual · HTTP aberto × HTTPS</h3><p>Acompanhe um handshake TLS 1.3 conceitual e observe o que um intermediário consegue ver.</p></div><span class="simulation-badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Canal seguro</span></div>
+            <div class="canvas-wrap tls-canvas-wrap"><canvas class="tls-canvas" id="tlsCanvas" width="1050" height="650" role="img" aria-label="Comparação interativa entre uma mensagem HTTP aberta e uma conexão HTTPS com handshake TLS, certificado e dados criptografados.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls tls-controls"><button class="control-button" type="button" data-tls-mode="http"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Ver HTTP aberto</button><button class="control-button active" type="button" data-tls-mode="https"><i class="fa-solid fa-lock" aria-hidden="true"></i> Ver HTTPS</button><button class="control-button" type="button" id="nextTlsStep"><i class="fa-solid fa-forward-step" aria-hidden="true"></i> Próximo passo</button><button class="control-button" type="button" id="playTls"><i class="fa-solid fa-play" aria-hidden="true"></i> Executar handshake</button><button class="control-button" type="button" id="resetTls"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Reiniciar</button></div>
+            <p class="canvas-caption" id="tlsCaption"><strong>HTTPS · preparação:</strong> antes de enviar a requisição, cliente e servidor precisam negociar parâmetros, autenticar o servidor e estabelecer chaves de sessão.</p>
+          </div>
+
+          <table class="comparison">
+            <thead><tr><th>Aspecto</th><th>HTTP</th><th>HTTPS</th></tr></thead>
+            <tbody>
+              <tr><td>Esquema</td><td><code>http://</code></td><td><code>https://</code></td></tr>
+              <tr><td>Porta padrão</td><td>80</td><td>443</td></tr>
+              <tr><td>Conteúdo no caminho</td><td>Sem confidencialidade ou integridade fornecida pelo próprio esquema.</td><td>Protegido pelo canal TLS ou pela segurança integrada do QUIC.</td></tr>
+              <tr><td>Identidade do servidor</td><td>Não é autenticada criptograficamente pelo HTTP simples.</td><td>Validada pelo cliente usando certificado e regras de identidade.</td></tr>
+              <tr><td>Origem Web</td><td colspan="2"><code>http://exemplo.com</code> e <code>https://exemplo.com</code> são origens diferentes, mesmo com o mesmo host.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>O cadeado não garante que o site seja honesto ou que a aplicação seja segura.</strong> HTTPS protege a comunicação com a identidade validada pelo certificado. Um site malicioso também pode possuir certificado, e falhas como XSS, SQL Injection ou senhas fracas continuam possíveis.</div></div>
+          <div class="callout latency-warning"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></span><div><strong>Criptografia não torna toda a conexão invisível.</strong> Endereços IP, volume e momento dos pacotes continuam observáveis. A exposição do nome do host depende também de DNS, SNI e mecanismos de privacidade como DNS criptografado e ECH. O conteúdo HTTP protegido, porém, não deve ficar legível no caminho.</div></div>
+        </section>
+
+        <section class="section" id="versoes-http">
+          <p class="eyebrow">EVOLUÇÃO DO TRANSPORTE</p>
+          <h2>A linguagem permaneceu; a viagem ficou mais eficiente.</h2>
+          <p class="lead">Métodos como <code>GET</code>, status como <code>200</code> e headers como <code>Content-Type</code> mantêm essencialmente a mesma semântica. As versões modernas alteram a codificação e a maneira de transportar várias trocas simultâneas.</p>
+
+          <div class="http-timeline" aria-label="Linha do tempo das versões HTTP">
+            <article><span>1991</span><h3>HTTP/0.9</h3><p>Pedido extremamente simples, voltado à obtenção de hipertexto. Não possuía a estrutura moderna de headers e status.</p></article>
+            <article><span>1996</span><h3>HTTP/1.0</h3><p>Formalizou versões, status, headers, tipos de conteúdo e mensagens mais gerais. Conexões normalmente não eram persistentes.</p></article>
+            <article><span>1997 → atual</span><h3>HTTP/1.1</h3><p>Conexões persistentes, <code>Host</code>, cache e transferências mais eficientes. A especificação atual está consolidada na RFC 9112.</p></article>
+            <article><span>2015 → atual</span><h3>HTTP/2</h3><p>Frames binários, multiplexação de streams e compressão de headers sobre uma conexão, preservando a semântica HTTP.</p></article>
+            <article><span>2022 → atual</span><h3>HTTP/3</h3><p>Leva a semântica HTTP ao QUIC sobre UDP, com streams independentes e segurança integrada.</p></article>
+          </div>
+
+          <div class="diagram-card version-lab">
+            <div class="diagram-header"><div><h3>Laboratório visual · Como os recursos viajam</h3><p>Compare filas, multiplexação e o efeito didático de uma perda de pacote.</p></div><span class="simulation-badge"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Multiplexação</span></div>
+            <div class="canvas-wrap"><canvas class="version-canvas" id="versionCanvas" width="1050" height="650" role="img" aria-label="Comparação visual entre HTTP 1.1, HTTP 2 e HTTP 3, mostrando requisições, streams multiplexados e o impacto de perda de pacote.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls version-controls"><button class="control-button active" type="button" data-http-version="h1">HTTP/1.1</button><button class="control-button" type="button" data-http-version="h2">HTTP/2</button><button class="control-button" type="button" data-http-version="h3">HTTP/3</button><button class="control-button" type="button" id="togglePacketLoss"><i class="fa-solid fa-burst" aria-hidden="true"></i> Simular perda</button><button class="control-button" type="button" id="playVersion"><i class="fa-solid fa-play" aria-hidden="true"></i> Animar fluxo</button></div>
+            <p class="canvas-caption" id="versionCaption"><strong>HTTP/1.1:</strong> em uma única conexão, as respostas ocupam a sequência de bytes. Navegadores costumam abrir múltiplas conexões para obter paralelismo, pagando o custo e a disputa entre elas.</p>
+          </div>
+
+          <table class="comparison version-table">
+            <thead><tr><th>Versão</th><th>Transporte típico</th><th>Formato</th><th>Concorrência</th><th>Limitação importante</th></tr></thead>
+            <tbody>
+              <tr><td>HTTP/1.1</td><td>TCP; TLS quando HTTPS</td><td>Mensagens textuais</td><td>Sem multiplexação nativa; paralelismo costuma usar várias conexões.</td><td>Fila por conexão e custo de múltiplas conexões.</td></tr>
+              <tr><td>HTTP/2</td><td>TCP; navegadores usam amplamente TLS</td><td>Frames binários e compressão HPACK</td><td>Vários streams intercalados em uma conexão.</td><td>Perda de um segmento TCP segura os bytes posteriores da conexão, afetando os streams.</td></tr>
+              <tr><td>HTTP/3</td><td>QUIC sobre UDP, com TLS integrado</td><td>Frames binários e compressão QPACK</td><td>Vários streams independentes em uma conexão QUIC.</td><td>Mais complexo e pode enfrentar redes que bloqueiam ou degradam UDP.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-equals"></i></span><div><strong>HTTP/3 não substitui os significados do HTTP/1.1.</strong> A aplicação continua pedindo recursos com métodos, recebendo status e interpretando headers. O que muda é a representação no fio e como conexão, streams, perdas e segurança são tratados.</div></div>
+        </section>
+
+        <section class="section" id="laboratorio-devtools">
+          <p class="eyebrow">OBSERVE A WEB REAL</p>
+          <h2>Abra a aba Network e encontre o protocolo em ação.</h2>
+          <p class="lead">O DevTools reconstrói os conceitos HTTP mesmo quando os dados viajaram em frames binários ou criptografados. Isso permite estudar a troca sem montar mensagens manualmente.</p>
+          <ol class="flow-list">
+            <li><strong>Abra o DevTools.</strong> Pressione <code>F12</code> ou <code>Ctrl+Shift+I</code> e escolha a aba <strong>Network</strong>.</li>
+            <li><strong>Recarregue a página.</strong> Marque “Disable cache” apenas durante o experimento se quiser observar novas transferências.</li>
+            <li><strong>Selecione o documento HTML.</strong> Identifique Request URL, Request Method, Status Code e Remote Address.</li>
+            <li><strong>Compare Headers e Response.</strong> Separe metadados do conteúdo e procure <code>content-type</code>, <code>cache-control</code> e <code>content-encoding</code>.</li>
+            <li><strong>Exiba a coluna Protocol.</strong> Compare <code>http/1.1</code>, <code>h2</code> e <code>h3</code> em sites diferentes. A versão é negociada; ela não aparece obrigatoriamente na URL.</li>
+            <li><strong>Observe o waterfall.</strong> Relacione DNS, conexão, TLS, espera pelo primeiro byte e transferência com as etapas aprendidas.</li>
+          </ol>
+          <a class="explore-link single-study-link" href="https://developer.chrome.com/docs/devtools/network" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-brands fa-chrome" aria-hidden="true"></i></span><span><strong>Tutorial oficial do painel Network</strong><small>Pratique a inspeção de headers, respostas, tamanhos, iniciadores e tempos de uma requisição.</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </section>
+
+        <section class="section knowledge-check" id="checar-http">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Um site migrou de HTTP/1.1 para HTTP/3. O endpoint <code>GET /produtos</code> precisa mudar para continuar significando “obter a representação da coleção”?</h2>
+          <p>Separe semântica da aplicação, codificação da mensagem e transporte.</p>
+          <button class="control-button" type="button" id="revealHttpAnswer">Ver raciocínio</button>
+          <div class="answer" id="httpAnswer"><strong>Não.</strong> A semântica de <code>GET</code>, o recurso identificado e o significado dos status permanecem. HTTP/3 muda a forma como essa troca é codificada e transportada usando QUIC, frames e streams. Implementação, infraestrutura e negociação precisam suportar a versão, mas o contrato conceitual do endpoint não deve mudar apenas por isso.</div>
+        </section>
+
+        <section class="section" id="referencias-http">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p>
+          <h2>Referências e estudos adicionais</h2>
+          <p class="lead">As RFCs atuais separam a semântica comum do HTTP das especificações de cada versão de mensagem e transporte. Essa divisão é a base conceitual desta aula.</p>
+          <div class="resources">
+            <section class="resource-card" aria-labelledby="http-sources-title">
+              <h3 id="http-sources-title">Referências técnicas</h3>
+              <p>Especificações oficiais e registros usados como base.</p>
+              <ul>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110 · HTTP Semantics</a> — arquitetura, métodos, status, campos e conceitos compartilhados.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9112.html" target="_blank" rel="noopener noreferrer">RFC 9112 · HTTP/1.1</a> — sintaxe textual, framing e gerenciamento da conexão.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9113.html" target="_blank" rel="noopener noreferrer">RFC 9113 · HTTP/2</a> — frames, streams, multiplexação e compressão de headers.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">RFC 9114 · HTTP/3</a> — mapeamento das semânticas HTTP sobre QUIC.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9000.html" target="_blank" rel="noopener noreferrer">RFC 9000 · QUIC</a> — transporte seguro e multiplexado baseado em UDP.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9846.html" target="_blank" rel="noopener noreferrer">RFC 9846 · TLS 1.3</a> — especificação atualizada do canal seguro, publicada em 2026.</li>
+                <li><a href="https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml" target="_blank" rel="noopener noreferrer">IANA · HTTP Status Code Registry</a> — registro oficial dos códigos de resposta.</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="http-study-title">
+              <h3 id="http-study-title">Itens adicionais de estudo</h3>
+              <p>Atividades para transformar os diagramas em observação prática.</p>
+              <ul>
+                <li>Leia a <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview" target="_blank" rel="noopener noreferrer">visão geral do HTTP na MDN</a> e monte um glossário de cliente, servidor, proxy, recurso e representação.</li>
+                <li>Use <code>curl -v https://example.com</code> e identifique a negociação, a linha de requisição, os headers e a resposta.</li>
+                <li>No DevTools, compare o documento HTML com uma imagem e uma chamada JSON. Observe método, tipo, tamanho, cache e iniciador.</li>
+                <li>Explique por que <code>https://exemplo.com</code> e <code>http://exemplo.com</code> são origens diferentes.</li>
+                <li>Desenhe três recursos atravessando HTTP/1.1, HTTP/2 e HTTP/3 e marque o efeito de uma perda em cada caso.</li>
+                <li>Pesquise ALPN e Alt-Svc e descreva como cliente e servidor descobrem uma versão compatível sem colocá-la na URL.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="dns-hospedagem-tls.html">← Anterior: DNS, hospedagem e TLS</a>
+          <a class="primary-button" href="http-live-streaming.html">Próxima: HTTP Live Streaming →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

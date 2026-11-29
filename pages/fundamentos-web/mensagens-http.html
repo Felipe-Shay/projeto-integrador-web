@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre a estrutura de requisições e respostas HTTP: linha inicial, headers, linha vazia, conteúdo e framing." />
+    <title>Estrutura das mensagens HTTP — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero messages-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">REQUISIÇÃO · RESPOSTA · REPRESENTAÇÃO</p>
+          <h1 id="lesson-title">A anatomia de uma mensagem HTTP</h1>
+          <p>Método e alvo expressam a intenção do cliente. Status expressa o resultado. Campos acrescentam contexto; o conteúdo carrega uma representação opcional. Essa semântica permanece mesmo quando HTTP/2 e HTTP/3 usam frames binários.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Server_Rack_with_Spaghetti-Like_Mass_of_Network_Cables.jpg" target="_blank" rel="noopener noreferrer">Kim Scarborough / Wikimedia Commons, CC BY-SA 2.0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="modelo-mensagem">
+          <p class="eyebrow">QUATRO PARTES</p>
+          <h2>Leia a mensagem de cima para baixo: intenção, contexto, separação e conteúdo.</h2>
+          <p class="lead">Em HTTP/1.1, a representação textual torna a anatomia visível. A requisição começa com método e alvo; a resposta começa com status. Depois vêm os campos, uma linha vazia e, quando permitido e necessário, o conteúdo.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Requisição e resposta lado a lado</h3><p>Destaque uma parte e compare sua função nas duas mensagens.</p></div><span class="simulation-badge"><i class="fa-solid fa-envelope-open-text"></i> anatomia HTTP</span></div>
+            <div class="canvas-wrap"><canvas class="web-foundation-canvas" id="httpMessageCanvas" width="1100" height="680" role="img" aria-label="Duas mensagens HTTP com linha inicial, headers, linha vazia e corpo destacados interativamente.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" data-message-part="start">Linha inicial</button><button class="control-button" type="button" data-message-part="headers">Headers</button><button class="control-button" type="button" data-message-part="blank">Linha vazia</button><button class="control-button" type="button" data-message-part="body">Conteúdo</button></div>
+            <p class="canvas-caption" id="httpMessageCaption"><strong>Linha inicial:</strong> o pedido identifica método e alvo; a resposta informa versão e status.</p>
+          </div>
+          <div class="message-anatomy">
+            <div class="message-part"><strong>Linha inicial</strong><span>Request line: método, request target e versão. Status line: versão, status code e reason phrase opcional na representação HTTP/1.1.</span></div>
+            <div class="message-part"><strong>Campos</strong><span>Metadados e instruções em nomes e valores: tipo, preferências, autenticação, cache, tamanho, origem e muito mais.</span></div>
+            <div class="message-part"><strong>Linha vazia</strong><span>Na sintaxe textual do HTTP/1.1, marca o fim da seção de campos. Não é um detalhe decorativo.</span></div>
+            <div class="message-part"><strong>Conteúdo</strong><span>Sequência opcional de bytes associada à mensagem. “Body” é o termo comum; a semântica atual das RFCs usa “content”.</span></div>
+          </div>
+        </section>
+
+        <section class="section" id="requisicao">
+          <p class="eyebrow">O CLIENTE EXPRESSA UMA INTENÇÃO</p>
+          <h2>Método + alvo identificam o que o cliente quer fazer e onde.</h2>
+          <div class="code-window">
+            <div class="code-window-head"><span><i class="fa-solid fa-arrow-right"></i> Requisição HTTP/1.1</span><span>cliente → servidor</span></div>
+            <pre><code><span class="code-method">POST</span> /pedidos?notificar=true HTTP/1.1
+<span class="code-field">Host:</span> <span class="code-value">api.exemplo.com</span>
+<span class="code-field">Content-Type:</span> <span class="code-value">application/json; charset=utf-8</span>
+<span class="code-field">Accept:</span> <span class="code-value">application/json</span>
+<span class="code-field">Authorization:</span> <span class="code-value">Bearer •••</span>
+<span class="code-field">Content-Length:</span> <span class="code-value">36</span>
+
+{"produtoId":42,"quantidade":2}</code></pre>
+          </div>
+          <ol class="flow-list">
+            <li><strong><code>POST</code>:</strong> o método define a semântica geral — submeter conteúdo para processamento pelo recurso.</li>
+            <li><strong><code>/pedidos?notificar=true</code>:</strong> o alvo combina caminho e query. O caminho identifica o recurso; a query acrescenta parâmetros definidos pela aplicação.</li>
+            <li><strong><code>Host</code>:</strong> identifica a autoridade desejada, permitindo vários sites no mesmo endereço.</li>
+            <li><strong><code>Content-Type</code>:</strong> descreve a mídia do conteúdo enviado; neste caso, JSON em UTF-8.</li>
+            <li><strong><code>Accept</code>:</strong> informa quais tipos de representação o cliente prefere receber.</li>
+            <li><strong><code>Authorization</code>:</strong> carrega credenciais do esquema escolhido. HTTPS protege o header em trânsito; logs ainda precisam evitar expô-lo.</li>
+          </ol>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-circle-info"></i></span><div><strong>URL e request target não são exatamente a mesma escrita.</strong> O usuário vê uma URL completa; no HTTP/1.1 para uma origem, a linha normalmente leva caminho e query, enquanto esquema e autoridade são representados pelo contexto e por <code>Host</code>. Em HTTP/2 e HTTP/3, pseudo-headers codificam esses componentes.</div></div>
+        </section>
+
+        <section class="section" id="resposta">
+          <p class="eyebrow">O SERVIDOR EXPRESSA UM RESULTADO</p>
+          <h2>Status, campos e conteúdo contam histórias diferentes.</h2>
+          <div class="code-window">
+            <div class="code-window-head"><span><i class="fa-solid fa-arrow-left"></i> Resposta HTTP/1.1</span><span>servidor → cliente</span></div>
+            <pre><code>HTTP/1.1 <span class="code-method">201 Created</span>
+<span class="code-field">Content-Type:</span> <span class="code-value">application/json; charset=utf-8</span>
+<span class="code-field">Location:</span> <span class="code-value">/pedidos/981</span>
+<span class="code-field">Cache-Control:</span> <span class="code-value">no-store</span>
+<span class="code-field">Content-Length:</span> <span class="code-value">26</span>
+
+{"id":981,"status":"novo"}</code></pre>
+          </div>
+          <div class="concept-grid status-preview">
+            <article class="concept-card"><span class="number status-2xx"><i class="fa-solid fa-check"></i> 201 CREATED</span><h3>Resultado</h3><p>A requisição criou um novo recurso. O status comunica a classe e o resultado principal sem obrigar a interpretar o body.</p></article>
+            <article class="concept-card"><span class="number status-3xx"><i class="fa-solid fa-location-arrow"></i> LOCATION</span><h3>Referência</h3><p>Indica o URI do recurso criado. Não é automaticamente uma ordem de redirecionamento neste status.</p></article>
+            <article class="concept-card"><span class="number status-1xx"><i class="fa-solid fa-file-code"></i> JSON</span><h3>Representação</h3><p>O conteúdo mostra dados úteis ao cliente. Outro cliente poderia negociar uma representação diferente do mesmo recurso.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="conteudo-framing">
+          <p class="eyebrow">CONTEÚDO NÃO É DELIMITADO POR “ATÉ FECHAR” SEMPRE</p>
+          <h2>O receptor precisa saber quantos bytes pertencem à mensagem.</h2>
+          <p class="lead">Em HTTP/1.1, regras de framing determinam o limite: <code>Content-Length</code>, codificação de transferência chunked em situações permitidas, semântica do método/status ou fechamento da conexão em casos específicos. Interpretar limites de forma divergente é também um problema de segurança.</p>
+          <table class="comparison">
+            <thead><tr><th>Situação</th><th>Há conteúdo?</th><th>Como pensar</th></tr></thead>
+            <tbody>
+              <tr><td>GET bem-sucedido</td><td>Normalmente sim.</td><td>A representação pode ser HTML, JSON, imagem ou bytes de outro tipo.</td></tr>
+              <tr><td>HEAD</td><td>Não há conteúdo de resposta.</td><td>Os campos descrevem o que um GET correspondente teria, sem transferir a representação.</td></tr>
+              <tr><td>204 No Content</td><td>Não.</td><td>O status declara ausência de conteúdo; não se deve anexar JSON vazio por hábito.</td></tr>
+              <tr><td>304 Not Modified</td><td>Não.</td><td>O cliente reutiliza uma representação armazenada após revalidação.</td></tr>
+              <tr><td>POST com JSON</td><td>Pode ter.</td><td><code>Content-Type</code> explica o formato; o método, sozinho, não define JSON.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-shield-halved"></i></span><div><strong>Framing ambíguo pode causar request smuggling.</strong> Proxies e servidores precisam concordar sobre onde uma mensagem termina e a próxima começa. Não aceite combinações inválidas ou contraditórias de delimitadores.</div></div>
+        </section>
+
+        <section class="section" id="versoes-mensagem">
+          <p class="eyebrow">SEMÂNTICA ESTÁVEL, REPRESENTAÇÃO DIFERENTE</p>
+          <h2>HTTP/2 e HTTP/3 não enviam estas linhas literalmente.</h2>
+          <p class="lead">A forma textual é excelente para aprender a semântica e observar HTTP/1.1. Nas versões modernas, campos e conteúdo são codificados em frames e streams. O significado de método, alvo, status e headers continua existindo.</p>
+          <table class="comparison">
+            <thead><tr><th>Aspecto</th><th>HTTP/1.1</th><th>HTTP/2</th><th>HTTP/3</th></tr></thead>
+            <tbody>
+              <tr><td>Representação no fio</td><td>Linhas e bytes de conteúdo.</td><td>Frames binários em streams.</td><td>Frames binários em streams QUIC.</td></tr>
+              <tr><td>Linha inicial</td><td>Visível como texto.</td><td>Pseudo-headers como <code>:method</code>, <code>:path</code> e <code>:status</code>.</td><td>Pseudo-headers equivalentes.</td></tr>
+              <tr><td>Campos</td><td>Nome e valor textuais.</td><td>Comprimidos com HPACK.</td><td>Comprimidos com QPACK.</td></tr>
+              <tr><td>Multiplexação</td><td>Não nativa na mesma conexão.</td><td>Vários streams sobre TCP.</td><td>Vários streams independentes sobre QUIC.</td></tr>
+            </tbody>
+          </table>
+          <p class="body-copy">DevTools, proxies e bibliotecas apresentam uma visão reconstruída e amigável da mensagem. Por isso você continuará vendo “Request Method”, “Status Code” e headers mesmo quando nenhum bloco textual idêntico atravessou a rede.</p>
+        </section>
+
+        <section class="section knowledge-check" id="checar-mensagem">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Uma resposta informa <code>Content-Type: application/json</code>, mas envia HTML. O cliente deve confiar na extensão da URL ou no header?</h2>
+          <p>Separe nome do recurso, metadado da representação e bytes realmente recebidos.</p>
+          <button class="control-button" type="button" data-reveal="messageAnswer">Ver raciocínio</button>
+          <div class="answer" id="messageAnswer"><strong>A resposta está inconsistente.</strong> <code>Content-Type</code> declara o tipo da representação e deve corresponder aos bytes. A extensão da URL não define o tipo em HTTP. O cliente pode falhar ao interpretar, aplicar tratamento defensivo ou bloquear em certos contextos; a correção pertence ao servidor.</div>
+        </section>
+
+        <section class="section" id="referencias-mensagem">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p><h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências técnicas</h3><p>Documentos normativos para semântica e codificação.</p><ul>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110 · HTTP Semantics</a> — mensagens, conteúdo, métodos, status e campos.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9112.html" target="_blank" rel="noopener noreferrer">RFC 9112 · HTTP/1.1</a> — sintaxe textual e framing.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9113.html" target="_blank" rel="noopener noreferrer">RFC 9113 · HTTP/2</a> — frames, streams e HPACK.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">RFC 9114 · HTTP/3</a> — HTTP sobre QUIC e QPACK.</li>
+              <li><a href="https://www.iana.org/assignments/http-fields/http-fields.xhtml" target="_blank" rel="noopener noreferrer">IANA · HTTP Field Name Registry</a> — registro oficial de campos.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Exercícios de leitura de mensagens.</p><ul>
+              <li>Execute <code>curl.exe -v https://example.com</code> e separe o que é diagnóstico do curl do que é HTTP.</li>
+              <li>Use <code>curl.exe -I</code> e explique por que HEAD pode mostrar <code>Content-Length</code> sem baixar o conteúdo.</li>
+              <li>No DevTools, compare document, stylesheet, image e fetch por método, tipo e initiator.</li>
+              <li>Transforme a requisição desta aula em pseudo-headers HTTP/2.</li>
+              <li>Pesquise <a href="https://www.rfc-editor.org/rfc/rfc9457.html" target="_blank" rel="noopener noreferrer">Problem Details (RFC 9457)</a> e modele um erro JSON interoperável.</li>
+            </ul></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="cliente-servidor.html">← Anterior: Cliente e servidor</a><a class="primary-button" href="http-metodos-estado.html">Próxima: Métodos e estado HTTP →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

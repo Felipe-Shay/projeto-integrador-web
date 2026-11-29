@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula didática sobre arquitetura cliente-servidor, responsabilidades, estado, concorrência, proxies e escalabilidade." />
+    <title>Cliente e servidor — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero client-server-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">ARQUITETURA · RESPONSABILIDADES · ESCALA</p>
+          <h1 id="lesson-title">Cliente e servidor são papéis em uma conversa</h1>
+          <p>O cliente inicia uma interação porque precisa de um recurso ou serviço. O servidor recebe pedidos e oferece respostas. Em produção, esses papéis atravessam navegadores, proxies, réplicas, caches, aplicações e bancos de dados.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg" target="_blank" rel="noopener noreferrer">Abigor / Wikimedia Commons, CC BY-SA 3.0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="papeis">
+          <p class="eyebrow">MODELO MENTAL</p>
+          <h2>Cliente pede; servidor atende — mas nenhum deles precisa ser uma única máquina.</h2>
+          <p class="lead">“Cliente” e “servidor” descrevem o papel exercido em uma interação. Um navegador é cliente de uma API. A própria API pode agir como cliente de um banco, de um serviço de pagamentos ou de outra API.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Da troca simples à infraestrutura real</h3><p>Alterne o nível de detalhe sem perder o modelo básico.</p></div><span class="simulation-badge"><i class="fa-solid fa-diagram-project"></i> papéis lógicos</span></div>
+            <div class="canvas-wrap"><canvas class="web-foundation-canvas" id="clientServerCanvas" width="1100" height="650" role="img" aria-label="Diagrama interativo de arquitetura cliente-servidor simples, com múltiplos clientes e com proxy e réplicas.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" data-client-view="basic"><i class="fa-solid fa-arrow-right-arrow-left"></i> Troca básica</button><button class="control-button" type="button" data-client-view="many"><i class="fa-solid fa-users"></i> Muitos clientes</button><button class="control-button" type="button" data-client-view="proxy"><i class="fa-solid fa-network-wired"></i> Proxy + réplicas</button></div>
+            <p class="canvas-caption" id="clientServerCaption"><strong>Modelo básico:</strong> cliente inicia a troca e servidor responde. Os nomes descrevem responsabilidades, não o tamanho ou o endereço da máquina.</p>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-lightbulb"></i></span><div><strong>Servidor não é sinônimo de computador físico.</strong> Uma URL pode chegar a um ponto de presença da CDN, passar por um balanceador e ser atendida por uma entre várias instâncias da aplicação.</div></div>
+        </section>
+
+        <section class="section" id="responsabilidades">
+          <p class="eyebrow">DIVISÃO DE TRABALHO</p>
+          <h2>Boa arquitetura separa experiência local de autoridade sobre o negócio.</h2>
+          <div class="responsibility-grid">
+            <article class="responsibility-card"><i class="fa-solid fa-display"></i><h3>No cliente</h3><p>Interface, interação imediata, acessibilidade, validação para ajudar a pessoa, estado visual, cache local controlado e apresentação dos dados.</p></article>
+            <article class="responsibility-card"><i class="fa-solid fa-server"></i><h3>No servidor</h3><p>Validação confiável, autenticação, autorização, regras de negócio, transações, persistência, auditoria, limitação de abuso e integração segura.</p></article>
+            <article class="responsibility-card"><i class="fa-solid fa-handshake"></i><h3>No contrato</h3><p>URLs, métodos, formatos, versões, erros, paginação, idempotência, limites e expectativas de compatibilidade entre as partes.</p></article>
+          </div>
+          <p class="body-copy">Validar um campo no navegador melhora a experiência, mas o usuário controla o cliente e pode alterar JavaScript, forjar requisições ou chamar a API diretamente. Por isso, <strong>toda regra que protege dados, dinheiro ou permissão precisa ser aplicada novamente no servidor</strong>.</p>
+          <table class="comparison">
+            <thead><tr><th>Decisão</th><th>Cliente</th><th>Servidor</th><th>Por quê?</th></tr></thead>
+            <tbody>
+              <tr><td>Campo obrigatório</td><td>Avisa antes do envio.</td><td>Rejeita se ausente.</td><td>Experiência local não cria confiança.</td></tr>
+              <tr><td>Preço final</td><td>Exibe uma estimativa.</td><td>Calcula com regra oficial.</td><td>O valor não pode depender de dados manipuláveis.</td></tr>
+              <tr><td>Permissão</td><td>Oculta ações não disponíveis.</td><td>Autoriza cada operação.</td><td>Esconder botão não impede chamada direta.</td></tr>
+              <tr><td>Formatação</td><td>Adapta idioma e layout.</td><td>Entrega dado estável e metadados.</td><td>Apresentação varia por dispositivo e pessoa.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="caminho-requisicao">
+          <p class="eyebrow">UMA URL, MUITAS CAMADAS</p>
+          <h2>A resposta pode atravessar intermediários antes de chegar à aplicação.</h2>
+          <ol class="flow-list">
+            <li><strong>Descoberta:</strong> DNS converte o hostname em um endereço associado à CDN, proxy ou origem.</li>
+            <li><strong>Canal:</strong> cliente estabelece TCP ou QUIC e, no HTTPS, negocia TLS.</li>
+            <li><strong>Intermediário:</strong> CDN ou proxy pode responder do cache, aplicar limites, terminar TLS ou encaminhar.</li>
+            <li><strong>Balanceamento:</strong> uma instância saudável é escolhida entre várias réplicas.</li>
+            <li><strong>Aplicação:</strong> rota, autenticação, validação e regra de negócio são executadas.</li>
+            <li><strong>Dados:</strong> a aplicação consulta bancos, caches, filas ou serviços externos.</li>
+            <li><strong>Resposta:</strong> o caminho retorna com status, headers e conteúdo; intermediários podem armazenar representações autorizadas.</li>
+          </ol>
+          <div class="protocol-strip"><span><i class="fa-solid fa-book-atlas"></i> DNS</span><span><i class="fa-solid fa-link"></i> TCP ou QUIC</span><span><i class="fa-solid fa-lock"></i> TLS</span><span><i class="fa-solid fa-envelope-open-text"></i> HTTP</span><span><i class="fa-solid fa-box-archive"></i> cache</span></div>
+        </section>
+
+        <section class="section" id="estado-concorrencia">
+          <p class="eyebrow">ESTADO E CONCORRÊNCIA</p>
+          <h2>Requisições independentes podem disputar o mesmo dado.</h2>
+          <p class="lead">HTTP permite tratar cada requisição com contexto suficiente, mas a aplicação pode manter estado em sessão, banco ou cache. Quando muitos clientes atuam juntos, aparecem corridas: dois usuários compram o último item ou atualizam a mesma versão de um documento.</p>
+          <div class="decision-grid">
+            <article class="decision-card"><i class="fa-solid fa-fingerprint"></i><h3>Identidade</h3><p>Cookies, tokens ou certificados ajudam a reconhecer o chamador; autorização decide o que ele pode fazer.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-database"></i><h3>Consistência</h3><p>Transações, bloqueios, versões e restrições preservam invariantes quando operações concorrem.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-repeat"></i><h3>Repetição</h3><p>Timeouts geram retries. Operações críticas precisam ser idempotentes ou usar chaves de idempotência.</p></article>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-hourglass-half"></i></span><div><strong>Timeout não prova que a operação falhou.</strong> O servidor pode ter concluído a compra e a resposta se perdido. Repetir cegamente um POST pode duplicar o efeito; o contrato precisa tratar essa incerteza.</div></div>
+        </section>
+
+        <section class="section" id="variacoes">
+          <p class="eyebrow">VARIAÇÕES DO MODELO</p>
+          <h2>“Cliente-servidor” continua válido em SPA, mobile e microsserviços.</h2>
+          <table class="comparison">
+            <thead><tr><th>Cenário</th><th>Cliente</th><th>Servidor</th><th>Observação</th></tr></thead>
+            <tbody>
+              <tr><td>Página renderizada no servidor</td><td>Navegador pede documentos e recursos.</td><td>Produz HTML pronto para navegação.</td><td>Interações posteriores ainda podem chamar APIs.</td></tr>
+              <tr><td>SPA</td><td>JavaScript gerencia interface e rotas locais.</td><td>Expõe dados e operações via API.</td><td>Não transfere autoridade de negócio para o browser.</td></tr>
+              <tr><td>Aplicativo mobile</td><td>App instalado consome endpoints.</td><td>Compartilha regras e dados com outros clientes.</td><td>Versões antigas do app podem permanecer em uso.</td></tr>
+              <tr><td>Microsserviços</td><td>Um serviço chama outro.</td><td>O serviço chamado atende o contrato.</td><td>A mesma aplicação assume papéis diferentes em chamadas diferentes.</td></tr>
+              <tr><td>Peer-to-peer</td><td>Cada participante pode oferecer e consumir.</td><td>Os papéis se alternam entre pares.</td><td>Não significa ausência de protocolos ou coordenação.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section knowledge-check" id="checar-cliente-servidor">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>A interface escondeu o botão “Excluir usuário” para quem não é administrador. A API está protegida?</h2>
+          <p>Pense no que aconteceria se alguém reproduzisse a requisição manualmente.</p>
+          <button class="control-button" type="button" data-reveal="clientServerAnswer">Ver raciocínio</button>
+          <div class="answer" id="clientServerAnswer"><strong>Não.</strong> Ocultar o botão é uma decisão de interface. A API precisa autenticar o chamador e autorizar a operação no servidor, independentemente de qual cliente montou a requisição. Também deve registrar a ação e evitar revelar dados desnecessários no erro.</div>
+        </section>
+
+        <section class="section" id="referencias-cliente-servidor">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p><h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências técnicas</h3><p>Padrões que definem os papéis e a troca Web.</p><ul>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110 · HTTP Semantics</a> — cliente, servidor, origem, intermediários e mensagens.</li>
+              <li><a href="https://fetch.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG · Fetch Standard</a> — requisições, respostas e integração do navegador com a rede.</li>
+              <li><a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG · HTML Living Standard</a> — navegação, documentos e plataforma Web.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noopener noreferrer">RFC 9111 · HTTP Caching</a> — cache em clientes e intermediários.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Atividades de arquitetura.</p><ul>
+              <li>Escolha uma compra on-line e divida cada responsabilidade entre cliente, servidor e contrato.</li>
+              <li>No DevTools, identifique requests atendidos por memória, disco, service worker, CDN e origem.</li>
+              <li>Desenhe a mesma aplicação como uma instância e como três réplicas atrás de balanceador.</li>
+              <li>Pesquise optimistic concurrency e explique como um ETag pode evitar sobrescrita perdida.</li>
+              <li>Liste quais dados jamais deveriam ser confiados apenas ao JavaScript do navegador.</li>
+            </ul></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="websocket-mqtt.html">← Anterior: WebSocket e MQTT</a><a class="primary-button" href="mensagens-http.html">Próxima: Mensagens HTTP →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

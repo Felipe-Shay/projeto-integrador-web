@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula sobre o nascimento da World Wide Web, URL, HTTP, HTML, navegadores, servidores, versões do HTML e padrões abertos." />
+    <title>WWW, HTML e padrões abertos — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+    <script defer src="../../assets/js/historia-padroes.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero www-history-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">URL · HTTP · HTML · NAVEGADOR</p>
+          <h1 id="lesson-title">A Web transformou a Internet em um espaço de documentos ligados</h1>
+          <p>Tim Berners-Lee combinou identificação, transferência e hipertexto em um sistema simples o bastante para crescer entre computadores e organizações diferentes.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg" target="_blank" rel="noopener noreferrer">Coolcaesar / Wikimedia Commons, CC BY-SA 3.0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="problema-cern">
+          <p class="eyebrow">O PROBLEMA ANTES DA TECNOLOGIA</p>
+          <h2>Informações importantes estavam espalhadas por sistemas incompatíveis.</h2>
+          <p class="lead">No CERN, equipes, experimentos e equipamentos mudavam continuamente. Documentos e bancos de dados viviam em computadores distintos. Em março de 1989, Tim Berners-Lee propôs um sistema distribuído de hipertexto que pudesse conectar informações sem exigir um banco central único.</p>
+          <div class="history-problem-grid">
+            <article><i class="fa-solid fa-database"></i><h3>Dados fragmentados</h3><p>Cada grupo possuía formatos, sistemas e estruturas próprias. Descobrir onde estava uma informação já era parte do problema.</p></article>
+            <article><i class="fa-solid fa-link"></i><h3>Relações atravessavam sistemas</h3><p>Pessoas precisavam conectar documentos, projetos, equipamentos e responsáveis mesmo quando estavam armazenados separadamente.</p></article>
+            <article><i class="fa-solid fa-globe"></i><h3>A Internet já existia</h3><p>A infraestrutura de rede podia transportar dados. Faltava um sistema comum para identificar, publicar, pedir e navegar por documentos.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-circle-info"></i></span><div><strong>A Web não substituiu a Internet.</strong> Ela utilizou a conectividade existente e acrescentou um modelo de recursos identificados, transferidos por protocolo e conectados por hyperlinks.</div></div>
+        </section>
+
+        <section class="section" id="tres-pilares-web">
+          <p class="eyebrow">TRÊS IDEIAS QUE FUNCIONAM JUNTAS</p>
+          <h2>Identificar, transferir e representar.</h2>
+          <p class="lead">Separadamente, URL, HTTP e HTML resolvem problemas diferentes. Juntos, permitem que um navegador localize um recurso, converse com um servidor e interprete um documento com links para novos recursos.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Construindo a primeira experiência Web</h3><p>Avance do endereço até a página renderizada e acompanhe a responsabilidade de cada padrão.</p></div><span class="simulation-badge"><i class="fa-solid fa-globe"></i> arquitetura da Web</span></div>
+            <div class="canvas-wrap history-canvas-wrap"><canvas class="www-stack-canvas" id="wwwStackCanvas" width="1200" height="720" role="img" aria-label="Diagrama em quatro etapas mostrando URL, HTTP, HTML e hyperlinks conectando navegador e servidor Web.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls www-stage-controls" aria-label="Etapas da arquitetura Web">
+              <button class="control-button active" type="button" data-www-stage="0" aria-pressed="true"><i class="fa-solid fa-location-dot"></i> URL</button>
+              <button class="control-button" type="button" data-www-stage="1" aria-pressed="false"><i class="fa-solid fa-arrow-right-arrow-left"></i> HTTP</button>
+              <button class="control-button" type="button" data-www-stage="2" aria-pressed="false"><i class="fa-solid fa-code"></i> HTML</button>
+              <button class="control-button" type="button" data-www-stage="3" aria-pressed="false"><i class="fa-solid fa-link"></i> Hyperlinks</button>
+            </div>
+            <p class="canvas-caption" id="wwwStackCaption" aria-live="polite"><strong>URL:</strong> fornece um identificador/endereço para o recurso, incluindo esquema, host, porta quando necessária, caminho, consulta e fragmento.</p>
+          </div>
+          <div class="web-pillar-grid">
+            <article><span>URL</span><h3>Onde está?</h3><p>Um Uniform Resource Locator identifica um recurso por meio de um esquema e componentes de localização. Na arquitetura moderna, URL é um tipo de URI.</p><code>https://info.cern.ch/hypertext/WWW/</code></article>
+            <article><span>HTTP</span><h3>Como pedir e responder?</h3><p>Define a semântica de requisições, respostas, métodos, status e metadados. O protocolo evoluiu, mas preservou o modelo de recursos identificados.</p><code>GET /hypertext/WWW/ HTTP/1.1</code></article>
+            <article><span>HTML</span><h3>Como estruturar?</h3><p>Representa títulos, parágrafos, listas e âncoras. O navegador analisa a marcação e cria uma árvore de objetos para apresentar e interagir.</p><code>&lt;a href="History.html"&gt;História&lt;/a&gt;</code></article>
+          </div>
+        </section>
+
+        <section class="section" id="nascimento-www">
+          <p class="eyebrow">1989–1994</p>
+          <h2>Proposta, protótipo, abertura e padronização.</h2>
+          <div class="historical-timeline">
+            <article><span>1989</span><div><h3>Uma proposta de gestão de informação</h3><p>Berners-Lee descreve um sistema distribuído de hipertexto para conectar informações no CERN.</p></div></article>
+            <article><span>1990</span><div><h3>Servidor, navegador/editor e primeira página</h3><p>No NeXT, são implementados o servidor <code>httpd</code>, o navegador-editor WorldWideWeb e as primeiras versões de HTTP e HTML.</p></div></article>
+            <article><span>1991</span><div><h3>A Web alcança pessoas fora do CERN</h3><p>O software e as instruções passam a circular pela Internet. Outros grupos conseguem executar servidores e construir navegadores.</p></div></article>
+            <article><span>1993</span><div><h3>CERN disponibiliza a tecnologia livremente</h3><p>A decisão de colocar o software da Web no domínio público favorece adoção sem cobrança de royalties. Mosaic ajuda a popularizar navegação gráfica.</p></div></article>
+            <article><span>1994</span><div><h3>Fundação do W3C</h3><p>O World Wide Web Consortium é criado para coordenar padrões que preservem interoperabilidade e evolução aberta.</p></div></article>
+          </div>
+
+          <div class="media-gallery">
+            <figure class="media-card"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/First%20Web%20Server.jpg?width=1400" alt="Computador NeXT usado por Tim Berners-Lee como primeiro servidor Web no CERN." loading="lazy" /><figcaption><strong>O primeiro servidor Web</strong>O adesivo na máquina avisava que ela era um servidor e não deveria ser desligada. O mesmo computador foi usado no desenvolvimento inicial da Web. <a href="https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg" target="_blank" rel="noopener noreferrer">Abrir original e licença</a>.</figcaption></figure>
+            <figure class="media-card"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/NCSA%20Mosaic%20Browser%20Screenshot.png?width=1400" alt="Captura do navegador gráfico NCSA Mosaic mostrando texto, links e uma imagem." loading="lazy" /><figcaption><strong>NCSA Mosaic</strong>Lançado em 1993, ajudou a tornar a Web gráfica e mais acessível a públicos fora dos ambientes de pesquisa. <a href="https://commons.wikimedia.org/wiki/File:NCSA_Mosaic_Browser_Screenshot.png" target="_blank" rel="noopener noreferrer">Abrir original, CC0</a>.</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="section" id="padroes-abertos">
+          <p class="eyebrow">INTEROPERABILIDADE, NÃO UNIFORMIDADE VISUAL</p>
+          <h2>Um padrão aberto permite implementações independentes conversarem.</h2>
+          <p class="lead">A Web cresceu porque publicar um documento não dependia de um navegador ou servidor específico. Especificações públicas descrevem sintaxe, processamento e comportamento esperado; implementadores testam compatibilidade e corrigem diferenças.</p>
+          <div class="standards-loop">
+            <article><span>1</span><h3>Necessidade e proposta</h3><p>Um problema recorrente motiva uma nova capacidade ou correção.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>2</span><h3>Especificação</h3><p>Casos, algoritmos, conformidade, segurança e acessibilidade são discutidos.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>3</span><h3>Implementações e testes</h3><p>Motores independentes revelam ambiguidades e diferenças reais.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>4</span><h3>Interoperabilidade</h3><p>Autores podem usar a capacidade sem programar uma página por navegador.</p></article>
+          </div>
+          <div class="open-standard-grid">
+            <article><i class="fa-solid fa-file-contract"></i><h3>Especificação pública</h3><p>O comportamento pode ser lido, discutido, testado e implementado por organizações diferentes.</p></article>
+            <article><i class="fa-solid fa-scale-balanced"></i><h3>Políticas de propriedade intelectual</h3><p>Organizações de padrões estabelecem regras para reduzir barreiras de patentes e permitir adoção ampla.</p></article>
+            <article><i class="fa-solid fa-vials"></i><h3>Testes compartilhados</h3><p>Suites de testes ajudam a medir se navegadores interpretam a mesma entrada de forma compatível.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-code-fork"></i></span><div><strong>Aberto não significa congelado.</strong> HTML e APIs da plataforma continuam evoluindo. A estabilidade vem de compatibilidade, especificação, testes e cuidado para não quebrar conteúdo existente — não da ausência de mudanças.</div></div>
+        </section>
+
+        <section class="section" id="versoes-html">
+          <p class="eyebrow">DA MARCAÇÃO INICIAL AO LIVING STANDARD</p>
+          <h2>As “versões do HTML” refletem mudanças de processo e de plataforma.</h2>
+          <p class="lead">Os primeiros documentos descreviam um conjunto pequeno de elementos. Depois vieram especificações formais, integração com CSS e scripting, a experiência XHTML e o desenvolvimento do HTML5. Hoje, o WHATWG mantém o HTML como <strong>Living Standard</strong>, atualizado continuamente.</p>
+          <table class="comparison html-version-table">
+            <thead><tr><th>Marco</th><th>Ano</th><th>O que representa</th><th>Leitura correta</th></tr></thead>
+            <tbody>
+              <tr><td>HTML Tags</td><td>1991</td><td>Descrição pública inicial de elementos usados na Web.</td><td>A linguagem ainda era pequena e ligada ao protótipo.</td></tr>
+              <tr><td>HTML 2.0</td><td>1995</td><td>RFC 1866 documenta prática interoperável acumulada.</td><td>Não foi a segunda implementação real, mas uma consolidação.</td></tr>
+              <tr><td>HTML 3.2</td><td>1997</td><td>Primeira Recommendation HTML do W3C.</td><td>Registrou recursos amplamente implementados naquele período.</td></tr>
+              <tr><td>HTML 4.01</td><td>1999</td><td>Semântica mais madura, estilos separados e acessibilidade.</td><td>Frames e apresentações antigas ainda faziam parte do contexto.</td></tr>
+              <tr><td>XHTML 1.0</td><td>2000</td><td>Reformulação do HTML 4 como aplicação XML.</td><td>Exigia regras sintáticas mais estritas quando servido como XML.</td></tr>
+              <tr><td>HTML5</td><td>2014</td><td>Elementos semânticos, mídia, formulários e APIs para aplicações.</td><td>Resultado de anos de desenvolvimento e experiência dos navegadores.</td></tr>
+              <tr><td>HTML Living Standard</td><td>contínuo</td><td>Especificação mantida pelo WHATWG e atualizada sem “HTML 6”.</td><td>Recursos chegam por compatibilidade e implementação, não por caixas fechadas de versão.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-ban"></i></span><div><strong>Não escolha uma “versão” com <code>&lt;!doctype html&gt;</code>.</strong> O doctype moderno aciona o modo de padrões. Suporte a um recurso deve ser verificado pela especificação, compatibilidade dos navegadores e testes, não pela ideia de que o documento “usa HTML5 inteiro”.</div></div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-www">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Uma página pode usar Internet sem usar a Web? E a Web pode existir sem Internet?</h2>
+          <p>Separe protocolo, serviço e alcance da rede.</p>
+          <button class="control-button" type="button" data-reveal="wwwAnswer">Ver raciocínio</button>
+          <div class="answer" id="wwwAnswer"><strong>Sim para as duas perguntas, com contexto.</strong> E-mail ou SSH usam Internet sem serem Web. Uma Web privada pode funcionar numa intranet sem acesso à Internet pública, usando navegador, HTTP, URLs e HTML. Na prática, a Web pública depende da Internet para alcançar pessoas globalmente.</div>
+        </section>
+
+        <section class="section" id="referencias-www">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p><h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências históricas e padrões</h3><p>Documentos originais e organizações responsáveis.</p><ul>
+              <li><a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/" target="_blank" rel="noopener noreferrer">CERN · A short history of the Web</a> — proposta de 1989, implementação e primeiro servidor.</li>
+              <li><a href="https://www.w3.org/History/1989/proposal.html" target="_blank" rel="noopener noreferrer">Information Management: A Proposal</a> — proposta original de Tim Berners-Lee em HTML.</li>
+              <li><a href="http://info.cern.ch/hypertext/WWW/TheProject.html" target="_blank" rel="noopener noreferrer">The World Wide Web project</a> — reconstrução do primeiro site.</li>
+              <li><a href="https://www.w3.org/about/history/" target="_blank" rel="noopener noreferrer">W3C · History</a> — criação do consórcio e evolução de padrões.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc1866.html" target="_blank" rel="noopener noreferrer">RFC 1866 · HTML 2.0</a> — primeira especificação HTML publicada como RFC.</li>
+              <li><a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG · HTML Living Standard</a> — especificação atual do HTML.</li>
+              <li><a href="https://www.w3.org/policies/patent-policy/" target="_blank" rel="noopener noreferrer">W3C Patent Policy</a> — política para Recommendations implementáveis sem royalties.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Experimentos históricos e técnicos.</p><ul>
+              <li>Navegue pela reconstrução do primeiro site e liste quais ideias permanecem na Web atual.</li>
+              <li>Leia a proposta de 1989 e destaque o problema organizacional antes da solução técnica.</li>
+              <li>Compare uma requisição HTTP/0.9 conceitual com uma mensagem HTTP/1.1 moderna.</li>
+              <li>Escolha cinco elementos do documento “HTML Tags” e encontre seus equivalentes atuais.</li>
+              <li>Pesquise por que HTML5 retomou uma evolução compatível com páginas existentes.</li>
+              <li>Abra o Web Platform Tests e identifique testes compartilhados por navegadores.</li>
+            </ul></section>
+          </div>
+          <div class="explore-grid">
+            <a class="explore-link" href="https://home.cern/science/computing/the-birth-of-the-web/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-atom"></i></span><span><strong>O nascimento da Web no CERN</strong><small>Acervo, cronologia, documentos e restauração do primeiro site.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="explore-link" href="https://web-platform-tests.org/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-vial-circle-check"></i></span><span><strong>Web Platform Tests</strong><small>Veja como implementações independentes verificam interoperabilidade.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="historia-internet.html">← Anterior: Internet e ARPANET</a><a class="primary-button" href="geracoes-web.html">Próxima: Gerações da Web →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

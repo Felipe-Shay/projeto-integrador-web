@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre métodos, status codes, headers, cookies e sessões HTTP, com segurança e semântica." />
+    <title>Métodos, status, headers, cookies e sessões — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero state-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">SEMÂNTICA · RESULTADO · CONTEXTO · ESTADO</p>
+          <h1 id="lesson-title">Métodos, status, headers, cookies e sessões</h1>
+          <p>Uma API compreensível usa o método para declarar intenção, o status para declarar resultado, os headers para transportar contexto e mecanismos explícitos para relacionar requisições que o HTTP trata separadamente.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Datacenter_Rack.jpg" target="_blank" rel="noopener noreferrer">Edmondo / Wikimedia Commons, CC BY-SA 3.0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="semantica">
+          <p class="eyebrow">INTENÇÃO E RESULTADO</p>
+          <h2>O endpoint é uma frase: método + recurso → status.</h2>
+          <p class="lead">O caminho identifica o recurso; o método diz qual semântica a requisição pretende. O servidor executa a operação permitida e escolhe um status que comunique o resultado. O conteúdo pode detalhar, mas não deveria contradizer esse status.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Quatro histórias HTTP</h3><p>Compare leitura, criação, substituição e recurso ausente.</p></div><span class="simulation-badge"><i class="fa-solid fa-route"></i> método → status</span></div>
+            <div class="canvas-wrap"><canvas class="web-foundation-canvas" id="httpSemanticsCanvas" width="1100" height="620" role="img" aria-label="Diagrama interativo que relaciona métodos HTTP, recursos, respostas, segurança e idempotência.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" data-http-scenario="read">GET · ler</button><button class="control-button" type="button" data-http-scenario="create">POST · criar</button><button class="control-button" type="button" data-http-scenario="replace">PUT · substituir</button><button class="control-button" type="button" data-http-scenario="missing">GET · ausente</button></div>
+            <p class="canvas-caption" id="httpSemanticsCaption"><strong>GET:</strong> obtém uma representação sem pedir alteração do recurso.</p>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-arrows-spin"></i></span><div><strong>Idempotente não significa “a mesma resposta”.</strong> Significa que repetir a mesma intenção tem o mesmo efeito pretendido que executá-la uma vez. Um GET pode devolver horários diferentes; um DELETE repetido pode responder 204 e depois 404, sem recriar o recurso.</div></div>
+        </section>
+
+        <section class="section" id="metodos">
+          <p class="eyebrow">MÉTODOS MAIS ENCONTRADOS</p>
+          <h2>Escolha pela semântica, não pela conveniência do framework.</h2>
+          <table class="comparison">
+            <thead><tr><th>Método</th><th>Intenção</th><th>Seguro?</th><th>Idempotente?</th><th>Exemplo</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td>Obter a representação atual do recurso.</td><td>Sim</td><td>Sim</td><td><code>GET /produtos/42</code></td></tr>
+              <tr><td>HEAD</td><td>Obter os campos de um GET equivalente sem conteúdo.</td><td>Sim</td><td>Sim</td><td>Testar metadados e cache.</td></tr>
+              <tr><td>POST</td><td>Submeter conteúdo para processamento conforme o recurso.</td><td>Não</td><td>Não</td><td><code>POST /pedidos</code></td></tr>
+              <tr><td>PUT</td><td>Criar ou substituir o estado do recurso no URI conhecido.</td><td>Não</td><td>Sim</td><td><code>PUT /perfis/7</code></td></tr>
+              <tr><td>PATCH</td><td>Aplicar modificações parciais descritas pelo conteúdo.</td><td>Não</td><td>Não por definição</td><td><code>PATCH /perfis/7</code></td></tr>
+              <tr><td>DELETE</td><td>Remover a associação do recurso com seu URI.</td><td>Não</td><td>Sim</td><td><code>DELETE /itens/9</code></td></tr>
+              <tr><td>OPTIONS</td><td>Descobrir opções de comunicação para o alvo.</td><td>Sim</td><td>Sim</td><td>Também participa do preflight CORS.</td></tr>
+            </tbody>
+          </table>
+          <p class="body-copy"><strong>Seguro</strong> significa que o cliente não pediu alteração de estado; métricas e logs podem acontecer como efeito colateral. <strong>Idempotente</strong> orienta retries e intermediários, mas não elimina a necessidade de controlar concorrência e efeitos externos.</p>
+        </section>
+
+        <section class="section" id="status">
+          <p class="eyebrow">STATUS CODES</p>
+          <h2>A classe dá a direção; o código específico explica o desfecho.</h2>
+          <div class="status-ribbon">
+            <div><strong>1xx</strong><span>informação provisória; a troca continua</span></div><div><strong>2xx</strong><span>requisição processada com sucesso</span></div><div><strong>3xx</strong><span>redirecionamento ou uso de outra representação</span></div><div><strong>4xx</strong><span>o pedido não pode ser atendido como enviado</span></div><div><strong>5xx</strong><span>o servidor falhou ao cumprir um pedido aparentemente válido</span></div>
+          </div>
+          <table class="comparison">
+            <thead><tr><th>Código</th><th>Use quando</th><th>Não confunda</th></tr></thead>
+            <tbody>
+              <tr><td>200 OK</td><td>Operação concluída e há uma representação útil.</td><td>Não usar 200 com <code>{"erro":true}</code> para toda falha.</td></tr>
+              <tr><td>201 Created</td><td>Um ou mais recursos foram criados.</td><td>Use <code>Location</code> quando puder apontar o principal recurso.</td></tr>
+              <tr><td>204 No Content</td><td>Sucesso sem conteúdo de resposta.</td><td>Não enviar JSON ou espaço no body.</td></tr>
+              <tr><td>304 Not Modified</td><td>A representação armazenada continua válida após requisição condicional.</td><td>Não é “redirecionar para outra URL”.</td></tr>
+              <tr><td>400 Bad Request</td><td>O servidor não consegue processar o pedido por problema do cliente.</td><td>Forneça detalhes seguros e acionáveis.</td></tr>
+              <tr><td>401 Unauthorized</td><td>Faltam credenciais válidas para o recurso.</td><td>Na prática significa “não autenticado”; pode usar <code>WWW-Authenticate</code>.</td></tr>
+              <tr><td>403 Forbidden</td><td>O servidor entendeu, mas recusa autorizar.</td><td>Não revelar informação sensível na justificativa.</td></tr>
+              <tr><td>404 Not Found</td><td>Não há representação atual ou o servidor não quer revelar sua existência.</td><td>Não implica erro de sintaxe da URL.</td></tr>
+              <tr><td>409 Conflict</td><td>O pedido conflita com o estado atual do recurso.</td><td>Útil para conflito de versão ou unicidade conhecido.</td></tr>
+              <tr><td>429 Too Many Requests</td><td>O cliente excedeu uma política de taxa.</td><td>Pode orientar espera com <code>Retry-After</code>.</td></tr>
+              <tr><td>500 / 503</td><td>Falha inesperada / indisponibilidade temporária.</td><td>503 pode usar <code>Retry-After</code>; retry precisa de limite e jitter.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="headers">
+          <p class="eyebrow">HEADERS SÃO CAMPOS DE CONTEXTO</p>
+          <h2>Alguns descrevem a representação; outros controlam a troca.</h2>
+          <div class="decision-grid">
+            <article class="decision-card"><i class="fa-solid fa-file-code"></i><h3>Representação</h3><p><code>Content-Type</code>, <code>Content-Length</code>, <code>Content-Encoding</code> e <code>Content-Language</code> descrevem os bytes transferidos.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-shuffle"></i><h3>Negociação</h3><p><code>Accept</code>, <code>Accept-Encoding</code> e <code>Accept-Language</code> expressam preferências do cliente.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-box-archive"></i><h3>Cache</h3><p><code>Cache-Control</code>, <code>ETag</code>, <code>Last-Modified</code>, <code>If-None-Match</code> e <code>Vary</code> coordenam reuso.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-user-shield"></i><h3>Autenticação</h3><p><code>Authorization</code>, <code>WWW-Authenticate</code>, <code>Cookie</code> e <code>Set-Cookie</code> participam de credenciais e estado.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-location-arrow"></i><h3>Navegação</h3><p><code>Location</code>, <code>Referer</code> e políticas de redirecionamento ajudam a entender o caminho da interação.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-shield-halved"></i><h3>Políticas</h3><p>CSP, HSTS, CORS e outros campos influenciam como navegadores permitem conteúdo, canal e acesso entre origens.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-code"></i></span><div><strong>Nomes de campos não diferenciam maiúsculas e minúsculas.</strong> Valores podem ter gramáticas próprias. Não divida tudo por vírgula sem consultar a especificação — <code>Set-Cookie</code>, por exemplo, não deve ser combinado como uma lista comum.</div></div>
+        </section>
+
+        <section class="section" id="cookies-sessoes">
+          <p class="eyebrow">ADICIONANDO CONTEXTO ENTRE REQUISIÇÕES</p>
+          <h2>Cookie fica no agente do usuário; sessão costuma guardar estado no servidor.</h2>
+          <p class="lead">O servidor envia <code>Set-Cookie</code>. O navegador armazena nome, valor e atributos e, em requisições futuras, calcula quais cookies são aplicáveis. Uma sessão tradicional guarda apenas um identificador opaco no cookie e associa esse ID a dados mantidos no servidor.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Ciclo de uma sessão</h3><p>Avance do login até a invalidação.</p></div><span class="simulation-badge"><i class="fa-solid fa-cookie-bite"></i> estado controlado</span></div>
+            <div class="canvas-wrap"><canvas class="web-foundation-canvas" id="sessionCanvas" width="1100" height="600" role="img" aria-label="Ciclo de autenticação com criação de sessão, Set-Cookie, Cookie em requisições futuras e logout.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button" id="nextSessionStep" type="button"><i class="fa-solid fa-forward-step"></i> Próxima etapa</button><button class="control-button" id="resetSessionStep" type="button"><i class="fa-solid fa-arrow-rotate-left"></i> Reiniciar</button></div>
+            <p class="canvas-caption" id="sessionCaption"><strong>Antes do login:</strong> o navegador ainda não possui um identificador de sessão aplicável ao site.</p>
+          </div>
+          <div class="code-window"><div class="code-window-head"><span><i class="fa-solid fa-cookie-bite"></i> Resposta de login</span><span>identificador opaco</span></div><pre><code><span class="code-field">Set-Cookie:</span> <span class="code-value">__Host-sid=a8f2…; Path=/; Secure; HttpOnly; SameSite=Lax</span></code></pre></div>
+          <div class="cookie-attributes"><code>Secure</code><code>HttpOnly</code><code>SameSite=Lax</code><code>Path=/</code><code>Max-Age=1800</code><code>__Host-</code></div>
+          <table class="comparison">
+            <thead><tr><th>Elemento</th><th>Função</th><th>Limite importante</th></tr></thead>
+            <tbody>
+              <tr><td>Secure</td><td>Restringe o envio a conexões seguras.</td><td>Não torna o valor criptografado dentro do navegador.</td></tr>
+              <tr><td>HttpOnly</td><td>Impede acesso pelo <code>document.cookie</code>.</td><td>Ajuda contra roubo via XSS, mas não impede requisições feitas pelo script malicioso.</td></tr>
+              <tr><td>SameSite</td><td>Restringe envio em contextos cross-site segundo a política.</td><td>É defesa importante contra CSRF, não substitui todas as medidas.</td></tr>
+              <tr><td>Path e Domain</td><td>Definem escopo de envio.</td><td>Path não é barreira de confidencialidade entre páginas da mesma origem.</td></tr>
+              <tr><td>Max-Age / Expires</td><td>Controlam persistência do cookie.</td><td>A sessão no servidor também deve expirar e poder ser revogada.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="cookie-token-storage">
+          <p class="eyebrow">NÃO CONFUNDA RECIPIENTE COM MODELO</p>
+          <h2>Cookie, sessão e token respondem a perguntas diferentes.</h2>
+          <table class="comparison">
+            <thead><tr><th>Conceito</th><th>Onde fica</th><th>Como viaja</th><th>Cuidado</th></tr></thead>
+            <tbody>
+              <tr><td>Cookie</td><td>Cookie store do navegador.</td><td>O navegador anexa automaticamente quando aplicável.</td><td>CSRF, escopo, atributos, tamanho e privacidade.</td></tr>
+              <tr><td>Sessão server-side</td><td>Memória, cache ou banco do servidor.</td><td>Um ID costuma viajar em cookie.</td><td>Expiração, revogação, fixação e compartilhamento entre réplicas.</td></tr>
+              <tr><td>Token bearer</td><td>Depende do cliente e da arquitetura.</td><td>Frequentemente em <code>Authorization: Bearer</code>.</td><td>Quem possui o token pode usá-lo; armazenamento e logs são críticos.</td></tr>
+              <tr><td>localStorage</td><td>Armazenamento por origem acessível a JavaScript.</td><td>Não é enviado automaticamente; o script precisa lê-lo.</td><td>Um XSS pode ler os dados; não é substituto automático de cookie seguro.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section knowledge-check" id="checar-estado">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Se <code>HttpOnly</code> impede JavaScript de ler o cookie de sessão, então XSS deixou de ser perigoso?</h2>
+          <button class="control-button" type="button" data-reveal="stateAnswer">Ver raciocínio</button>
+          <div class="answer" id="stateAnswer"><strong>Não.</strong> HttpOnly reduz o roubo direto do valor, mas um script executado na origem pode enviar requisições que levam o cookie automaticamente, ler conteúdo acessível, alterar a interface e capturar dados digitados. Previna XSS com saída codificada, APIs seguras, CSP, validação contextual e redução de código de terceiros.</div>
+        </section>
+
+        <section class="section" id="referencias-estado">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p><h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências técnicas</h3><p>Registros e padrões atuais.</p><ul>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110 · HTTP Semantics</a> — métodos, status e campos.</li>
+              <li><a href="https://www.iana.org/assignments/http-methods/http-methods.xhtml" target="_blank" rel="noopener noreferrer">IANA · HTTP Method Registry</a> — propriedades oficiais dos métodos.</li>
+              <li><a href="https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml" target="_blank" rel="noopener noreferrer">IANA · HTTP Status Code Registry</a> — códigos registrados.</li>
+              <li><a href="https://www.iana.org/assignments/http-fields/http-fields.xhtml" target="_blank" rel="noopener noreferrer">IANA · HTTP Field Name Registry</a> — campos permanentes e provisórios.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc10025.html" target="_blank" rel="noopener noreferrer">RFC 10025 · Cookies</a> — padrão atual, publicado em 2026 e substituto da RFC 6265.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc5789.html" target="_blank" rel="noopener noreferrer">RFC 5789 · PATCH Method</a> — modificações parciais.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Prática guiada.</p><ul>
+              <li>Modele CRUD sem assumir uma correspondência mecânica: justifique método, recurso e status de cada operação.</li>
+              <li>No DevTools, localize <code>Set-Cookie</code>, o cookie armazenado e seu envio posterior.</li>
+              <li>Compare uma resposta 200 baixada, 304 revalidada e servida diretamente do cache.</li>
+              <li>Estude <a href="https://owasp.org/www-community/attacks/csrf" target="_blank" rel="noopener noreferrer">CSRF</a> e <a href="https://owasp.org/www-community/attacks/xss/" target="_blank" rel="noopener noreferrer">XSS</a> e relacione cada defesa ao ataque correto.</li>
+              <li>Projete logout em todos os dispositivos e rotação de ID após autenticação.</li>
+            </ul></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="mensagens-http.html">← Anterior: Mensagens HTTP</a><a class="primary-button" href="renderizacao-dom.html">Próxima: HTML, DOM e renderização →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

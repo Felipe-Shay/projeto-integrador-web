@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Da criação da WWW aos padrões abertos e às gerações Web: HTML, Web 1.0, plataformas, feeds, recomendação, Big Data, ciência de dados, Web 3.0, IA, IoT e Web 4.0." />
+    <title>WWW, padrões e gerações da Web — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+    <script defer src="../../assets/js/historia-padroes.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero web-generations-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">WWW · PADRÕES ABERTOS · DADOS · ALGORITMOS · OBJETOS</p>
+          <h1 id="lesson-title">Da primeira página à Web orientada por dados, IA e objetos</h1>
+          <p>A mesma história conecta URL, HTTP e HTML à Web 1.0, às plataformas sociais, aos feeds personalizados, à ciência de dados, à Web Semântica, aos agentes e à Internet das Coisas. As “gerações” são lentes didáticas — não versões instaladas.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:NCSA_Mosaic_Browser_Screenshot.png" target="_blank" rel="noopener noreferrer">Charles Severance / Wikimedia Commons, CC0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="problema-cern">
+          <p class="eyebrow">O PROBLEMA ANTES DA TECNOLOGIA</p>
+          <h2>Informações importantes estavam espalhadas por sistemas incompatíveis.</h2>
+          <p class="lead">No CERN, equipes, experimentos e equipamentos mudavam continuamente. Documentos e bancos de dados viviam em computadores distintos. Em março de 1989, Tim Berners-Lee propôs um sistema distribuído de hipertexto que pudesse conectar informações sem exigir um banco central único.</p>
+          <div class="history-problem-grid">
+            <article><i class="fa-solid fa-database"></i><h3>Dados fragmentados</h3><p>Cada grupo possuía formatos, sistemas e estruturas próprias. Descobrir onde estava uma informação já era parte do problema.</p></article>
+            <article><i class="fa-solid fa-link"></i><h3>Relações atravessavam sistemas</h3><p>Pessoas precisavam conectar documentos, projetos, equipamentos e responsáveis mesmo quando estavam armazenados separadamente.</p></article>
+            <article><i class="fa-solid fa-globe"></i><h3>A Internet já existia</h3><p>A infraestrutura de rede podia transportar dados. Faltava um sistema comum para identificar, publicar, pedir e navegar por documentos.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-circle-info"></i></span><div><strong>A Web não substituiu a Internet.</strong> Ela utilizou a conectividade existente e acrescentou um modelo de recursos identificados, transferidos por protocolo e conectados por hyperlinks.</div></div>
+        </section>
+
+        <section class="section" id="tres-pilares-web">
+          <p class="eyebrow">TRÊS IDEIAS QUE FUNCIONAM JUNTAS</p>
+          <h2>Identificar, transferir e representar.</h2>
+          <p class="lead">Separadamente, URL, HTTP e HTML resolvem problemas diferentes. Juntos, permitem que um navegador localize um recurso, converse com um servidor e interprete um documento com links para novos recursos.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Construindo a primeira experiência Web</h3><p>Avance do endereço até a página renderizada e acompanhe a responsabilidade de cada padrão.</p></div><span class="simulation-badge"><i class="fa-solid fa-globe"></i> arquitetura da Web</span></div>
+            <div class="canvas-wrap history-canvas-wrap"><canvas class="www-stack-canvas" id="wwwStackCanvas" width="1200" height="720" role="img" aria-label="Diagrama em quatro etapas mostrando URL, HTTP, HTML e hyperlinks conectando navegador e servidor Web.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls www-stage-controls" aria-label="Etapas da arquitetura Web">
+              <button class="control-button active" type="button" data-www-stage="0" aria-pressed="true"><i class="fa-solid fa-location-dot"></i> URL</button>
+              <button class="control-button" type="button" data-www-stage="1" aria-pressed="false"><i class="fa-solid fa-arrow-right-arrow-left"></i> HTTP</button>
+              <button class="control-button" type="button" data-www-stage="2" aria-pressed="false"><i class="fa-solid fa-code"></i> HTML</button>
+              <button class="control-button" type="button" data-www-stage="3" aria-pressed="false"><i class="fa-solid fa-link"></i> Hyperlinks</button>
+            </div>
+            <p class="canvas-caption" id="wwwStackCaption" aria-live="polite"><strong>URL:</strong> fornece um identificador/endereço para o recurso, incluindo esquema, host, porta quando necessária, caminho, consulta e fragmento.</p>
+          </div>
+          <div class="web-pillar-grid">
+            <article><span>URL</span><h3>Onde está?</h3><p>Um Uniform Resource Locator identifica um recurso por meio de um esquema e componentes de localização. Na arquitetura moderna, URL é um tipo de URI.</p><code>https://info.cern.ch/hypertext/WWW/</code></article>
+            <article><span>HTTP</span><h3>Como pedir e responder?</h3><p>Define a semântica de requisições, respostas, métodos, status e metadados. O protocolo evoluiu, mas preservou o modelo de recursos identificados.</p><code>GET /hypertext/WWW/ HTTP/1.1</code></article>
+            <article><span>HTML</span><h3>Como estruturar?</h3><p>Representa títulos, parágrafos, listas e âncoras. O navegador analisa a marcação e cria uma árvore de objetos para apresentar e interagir.</p><code>&lt;a href="History.html"&gt;História&lt;/a&gt;</code></article>
+          </div>
+        </section>
+
+        <section class="section" id="nascimento-www">
+          <p class="eyebrow">1989–1994</p>
+          <h2>Proposta, protótipo, abertura e padronização.</h2>
+          <div class="historical-timeline">
+            <article><span>1989</span><div><h3>Uma proposta de gestão de informação</h3><p>Berners-Lee descreve um sistema distribuído de hipertexto para conectar informações no CERN.</p></div></article>
+            <article><span>1990</span><div><h3>Servidor, navegador/editor e primeira página</h3><p>No NeXT, são implementados o servidor <code>httpd</code>, o navegador-editor WorldWideWeb e as primeiras versões de HTTP e HTML.</p></div></article>
+            <article><span>1991</span><div><h3>A Web alcança pessoas fora do CERN</h3><p>O software e as instruções passam a circular pela Internet. Outros grupos conseguem executar servidores e construir navegadores.</p></div></article>
+            <article><span>1993</span><div><h3>CERN disponibiliza a tecnologia livremente</h3><p>A decisão de colocar o software da Web no domínio público favorece adoção sem cobrança de royalties. Mosaic ajuda a popularizar navegação gráfica.</p></div></article>
+            <article><span>1994</span><div><h3>Fundação do W3C</h3><p>O World Wide Web Consortium é criado para coordenar padrões que preservem interoperabilidade e evolução aberta.</p></div></article>
+          </div>
+
+          <div class="media-gallery">
+            <figure class="media-card"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/First%20Web%20Server.jpg?width=1400" alt="Computador NeXT usado por Tim Berners-Lee como primeiro servidor Web no CERN." loading="lazy" /><figcaption><strong>O primeiro servidor Web</strong>O adesivo na máquina avisava que ela era um servidor e não deveria ser desligada. O mesmo computador foi usado no desenvolvimento inicial da Web. <a href="https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg" target="_blank" rel="noopener noreferrer">Abrir original e licença</a>.</figcaption></figure>
+            <figure class="media-card"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/NCSA%20Mosaic%20Browser%20Screenshot.png?width=1400" alt="Captura do navegador gráfico NCSA Mosaic mostrando texto, links e uma imagem." loading="lazy" /><figcaption><strong>NCSA Mosaic</strong>Lançado em 1993, ajudou a tornar a Web gráfica e mais acessível a públicos fora dos ambientes de pesquisa. <a href="https://commons.wikimedia.org/wiki/File:NCSA_Mosaic_Browser_Screenshot.png" target="_blank" rel="noopener noreferrer">Abrir original, CC0</a>.</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="section" id="padroes-abertos">
+          <p class="eyebrow">INTEROPERABILIDADE, NÃO UNIFORMIDADE VISUAL</p>
+          <h2>Um padrão aberto permite implementações independentes conversarem.</h2>
+          <p class="lead">A Web cresceu porque publicar um documento não dependia de um navegador ou servidor específico. Especificações públicas descrevem sintaxe, processamento e comportamento esperado; implementadores testam compatibilidade e corrigem diferenças.</p>
+          <div class="standards-loop">
+            <article><span>1</span><h3>Necessidade e proposta</h3><p>Um problema recorrente motiva uma nova capacidade ou correção.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>2</span><h3>Especificação</h3><p>Casos, algoritmos, conformidade, segurança e acessibilidade são discutidos.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>3</span><h3>Implementações e testes</h3><p>Motores independentes revelam ambiguidades e diferenças reais.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>4</span><h3>Interoperabilidade</h3><p>Autores podem usar a capacidade sem programar uma página por navegador.</p></article>
+          </div>
+          <div class="open-standard-grid">
+            <article><i class="fa-solid fa-file-contract"></i><h3>Especificação pública</h3><p>O comportamento pode ser lido, discutido, testado e implementado por organizações diferentes.</p></article>
+            <article><i class="fa-solid fa-scale-balanced"></i><h3>Políticas de propriedade intelectual</h3><p>Organizações de padrões estabelecem regras para reduzir barreiras de patentes e permitir adoção ampla.</p></article>
+            <article><i class="fa-solid fa-vials"></i><h3>Testes compartilhados</h3><p>Suites de testes ajudam a medir se navegadores interpretam a mesma entrada de forma compatível.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-code-fork"></i></span><div><strong>Aberto não significa congelado.</strong> HTML e APIs da plataforma continuam evoluindo. A estabilidade vem de compatibilidade, especificação, testes e cuidado para não quebrar conteúdo existente — não da ausência de mudanças.</div></div>
+        </section>
+
+        <section class="section" id="versoes-html">
+          <p class="eyebrow">DA MARCAÇÃO INICIAL AO LIVING STANDARD</p>
+          <h2>As “versões do HTML” refletem mudanças de processo e de plataforma.</h2>
+          <p class="lead">Os primeiros documentos descreviam um conjunto pequeno de elementos. Depois vieram especificações formais, integração com CSS e scripting, a experiência XHTML e o desenvolvimento do HTML5. Hoje, o WHATWG mantém o HTML como <strong>Living Standard</strong>, atualizado continuamente.</p>
+          <table class="comparison html-version-table">
+            <thead><tr><th>Marco</th><th>Ano</th><th>O que representa</th><th>Leitura correta</th></tr></thead>
+            <tbody>
+              <tr><td>HTML Tags</td><td>1991</td><td>Descrição pública inicial de elementos usados na Web.</td><td>A linguagem ainda era pequena e ligada ao protótipo.</td></tr>
+              <tr><td>HTML 2.0</td><td>1995</td><td>RFC 1866 documenta prática interoperável acumulada.</td><td>Não foi a segunda implementação real, mas uma consolidação.</td></tr>
+              <tr><td>HTML 3.2</td><td>1997</td><td>Primeira Recommendation HTML do W3C.</td><td>Registrou recursos amplamente implementados naquele período.</td></tr>
+              <tr><td>HTML 4.01</td><td>1999</td><td>Semântica mais madura, estilos separados e acessibilidade.</td><td>Frames e apresentações antigas ainda faziam parte do contexto.</td></tr>
+              <tr><td>XHTML 1.0</td><td>2000</td><td>Reformulação do HTML 4 como aplicação XML.</td><td>Exigia regras sintáticas mais estritas quando servido como XML.</td></tr>
+              <tr><td>HTML5</td><td>2014</td><td>Elementos semânticos, mídia, formulários e APIs para aplicações.</td><td>Resultado de anos de desenvolvimento e experiência dos navegadores.</td></tr>
+              <tr><td>HTML Living Standard</td><td>contínuo</td><td>Especificação mantida pelo WHATWG e atualizada sem “HTML 6”.</td><td>Recursos chegam por compatibilidade e implementação, não por caixas fechadas de versão.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-ban"></i></span><div><strong>Não escolha uma “versão” com <code>&lt;!doctype html&gt;</code>.</strong> O doctype moderno aciona o modo de padrões. Suporte a um recurso deve ser verificado pela especificação, compatibilidade dos navegadores e testes, não pela ideia de que o documento “usa HTML5 inteiro”.</div></div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-www">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Uma página pode usar Internet sem usar a Web? E a Web pode existir sem Internet?</h2>
+          <p>Separe protocolo, serviço e alcance da rede.</p>
+          <button class="control-button" type="button" data-reveal="wwwAnswer">Ver raciocínio</button>
+          <div class="answer" id="wwwAnswer"><strong>Sim para as duas perguntas, com contexto.</strong> E-mail ou SSH usam Internet sem serem Web. Uma Web privada pode funcionar numa intranet sem acesso à Internet pública, usando navegador, HTTP, URLs e HTML. Na prática, a Web pública depende da Internet para alcançar pessoas globalmente.</div>
+        </section>
+
+        <section class="section" id="tecnologias-geracoes-web">
+          <p class="eyebrow">A PILHA POR TRÁS DE CADA ÉPOCA</p>
+          <h2>As gerações mudaram não só as telas, mas a divisão de trabalho entre navegador, servidor e dados.</h2>
+          <p class="lead">HTML estrutura o documento, CSS apresenta, JavaScript reage no navegador e o backend executa regras que não devem depender do cliente. Entre uma ponta e outra, HTTP transporta requisições e respostas. O que mudou ao longo do tempo foi quanto trabalho cada lado realiza e se o servidor devolve um documento completo, um fragmento ou dados para a interface montar.</p>
+
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-layer-group"></i></span><div><strong>“Web 1.0”, “Web 2.0” e “HTML5” não são a mesma classificação.</strong> As gerações descrevem tendências de uso e organização. HTML 4, XHTML e HTML5 são marcos de uma linguagem. PHP é tecnologia de backend. AJAX é uma técnica de comunicação e atualização da interface. Elas se cruzam historicamente, mas pertencem a categorias diferentes.</div></div>
+
+          <div class="web-runtime-layers">
+            <article><span><i class="fa-solid fa-window-maximize"></i></span><p class="eyebrow">NAVEGADOR</p><h3>HTML + CSS + JavaScript</h3><p>Analisa documentos, constrói DOM e CSSOM, apresenta pixels, captura eventos e pode iniciar novas requisições.</p></article>
+            <article><span><i class="fa-solid fa-server"></i></span><p class="eyebrow">SERVIDOR WEB</p><h3>Apache, Nginx, IIS...</h3><p>Escuta HTTP/HTTPS, entrega arquivos estáticos, aplica configurações e encaminha requisições dinâmicas ao runtime da aplicação.</p></article>
+            <article><span><i class="fa-solid fa-gears"></i></span><p class="eyebrow">BACKEND</p><h3>PHP, Java, .NET, Ruby, Node...</h3><p>Valida entrada, autentica, aplica regras de negócio, acessa dados e produz HTML, XML, JSON ou outra representação.</p></article>
+            <article><span><i class="fa-solid fa-database"></i></span><p class="eyebrow">DADOS E SERVIÇOS</p><h3>Banco, cache, filas e APIs</h3><p>Mantêm estado e integração. Normalmente não ficam expostos diretamente ao JavaScript do navegador.</p></article>
+          </div>
+
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-circle-exclamation"></i></span><div><strong>Servidor Web e backend não são obrigatoriamente a mesma coisa.</strong> Apache ou Nginx podem receber a conexão e servir CSS e imagens, enquanto PHP-FPM, uma aplicação Java ou um processo Node executa a lógica. Em projetos menores, um único processo pode acumular mais de um papel.</div></div>
+
+          <h3>Linha do tempo das tecnologias que sustentaram as gerações</h3>
+          <table class="comparison generation-stack-table">
+            <thead><tr><th>Período didático</th><th>Navegador e interface</th><th>Servidor e backend</th><th>Dados e comunicação</th><th>Experiência predominante</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1990–1994</strong><br />Web inicial</td><td>HTML inicial, hyperlinks, imagens; apresentação ainda muito ligada à marcação.</td><td>Servidores como CERN httpd e NCSA httpd; arquivos estáticos e CGI para executar programas.</td><td>HTTP inicial, formulários e arquivos; bancos podiam ser acessados por programas CGI.</td><td>Clicar, pedir outro documento e substituir a página inteira.</td></tr>
+              <tr><td><strong>1995–1999</strong><br />Web dinâmica</td><td>HTML 2/3.2/4, CSS1/CSS2, JavaScript, cookies e DOM ainda fragmentado pelas “guerras dos navegadores”.</td><td>Apache e IIS; CGI, Perl, PHP, ASP, Java Servlets/JSP e templates gerando páginas.</td><td>Bancos relacionais, sessões no servidor e formulários HTTP.</td><td>O documento chega pronto, mas pode ter sido calculado para cada usuário.</td></tr>
+              <tr><td><strong>2000–2004</strong><br />Padronização e aplicações</td><td>HTML 4.01 ou XHTML 1.0, CSS2, JavaScript e DOM padronizado; XML aparece em muitos contratos.</td><td>PHP 4/5, Java, ASP.NET e frameworks de aplicação; stacks como LAMP tornam sites dinâmicos acessíveis.</td><td>MySQL/PostgreSQL, XML, SOAP, RSS e sessões autenticadas.</td><td>Portais e sistemas completos, ainda baseados principalmente em navegação de página inteira.</td></tr>
+              <tr><td><strong>2005–2012</strong><br />Web 2.0 e AJAX</td><td>HTML 4/XHTML durante a transição ao HTML5, CSS, JavaScript, DOM e <code>XMLHttpRequest</code>; bibliotecas como jQuery reduzem diferenças entre navegadores.</td><td>PHP, Java, .NET, Ruby on Rails e outros backends passam a oferecer endpoints para a própria interface e para terceiros.</td><td>XML continua presente; JSON se torna comum em APIs; REST ganha adoção; cache e CDN sustentam escala.</td><td>Partes da tela mudam sem substituir o documento inteiro; interfaces se aproximam de aplicações desktop.</td></tr>
+              <tr><td><strong>2014–hoje</strong><br />Plataforma Web</td><td>HTML5/Living Standard, CSS modular, JavaScript moderno, <code>fetch</code>, Canvas, áudio/vídeo, WebSocket, Service Worker e componentes.</td><td>APIs, Node.js, microsserviços, funções serverless e também renderização no servidor; várias linguagens continuam válidas.</td><td>JSON, streams, eventos, bancos SQL/NoSQL, cloud, edge e pipelines de dados.</td><td>MPA, SPA, PWA, SSR e CSR coexistem; a arquitetura é escolhida conforme o problema.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="html-family-story">
+            <article><span>HTML 4.01</span><h3>Estrutura madura para documentos</h3><p>Consolidou formulários, tabelas, scripting, style sheets, acessibilidade e internacionalização. Ainda era uma aplicação SGML e oferecia DTDs Strict, Transitional e Frameset.</p><code>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"&gt;</code></article>
+            <article><span>XHTML 1.0</span><h3>HTML 4 reformulado como XML</h3><p>Exigia marcação bem formada: elementos fechados, atributos entre aspas e aninhamento correto. Quando enviado como <code>text/html</code>, muitos sites dependiam das regras de compatibilidade; como XML, erros podiam impedir a renderização.</p><code>&lt;br /&gt; &lt;img alt="..." /&gt;</code></article>
+            <article><span>HTML5</span><h3>Evolução compatível com a Web existente</h3><p>Definiu parsing interoperável, elementos como <code>main</code>, <code>video</code> e <code>canvas</code>, formulários melhores e integração com APIs de aplicações. O doctype ficou curto.</p><code>&lt;!doctype html&gt;</code></article>
+            <article><span>Living Standard</span><h3>Uma plataforma continuamente mantida</h3><p>Hoje HTML evolui de modo contínuo. CSS também é desenvolvido em módulos; portanto, “CSS3” funciona melhor como rótulo histórico do que como uma versão única instalada.</p><code>HTML + DOM + APIs do navegador</code></article>
+          </div>
+
+          <h3>Backend clássico: o servidor monta o documento</h3>
+          <div class="backend-request-flow classic-request-flow" aria-label="Fluxo clássico em que o backend gera uma página HTML completa">
+            <article><i class="fa-solid fa-arrow-pointer"></i><strong>Clique ou formulário</strong><small>navegador solicita <code>/produto/42</code></small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-server"></i><strong>Servidor Web</strong><small>recebe HTTP e encaminha</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-brands fa-php"></i><strong>PHP / backend</strong><small>valida, aplica regras e consulta dados</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-database"></i><strong>Banco de dados</strong><small>devolve registros</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-file-code"></i><strong>HTML completo</strong><small>navegador troca o documento</small></article>
+          </div>
+
+          <div class="php-execution-card">
+            <div><p class="eyebrow">O QUE REALMENTE ACONTECE</p><h3>O navegador não recebe o código PHP.</h3><p>O runtime executa o arquivo no servidor e transforma seu resultado em bytes da resposta HTTP. O cliente recebe HTML ou dados — exceto se o servidor estiver configurado incorretamente e expuser o arquivo-fonte.</p></div>
+            <pre><code>&lt;?php
+$nome = buscarNomeDoBanco($id);
+echo "&lt;h1&gt;Olá, " . htmlspecialchars($nome) . "&lt;/h1&gt;";
+?&gt;
+
+Resposta → &lt;h1&gt;Olá, Ana&lt;/h1&gt;</code></pre>
+          </div>
+
+          <h3>AJAX: o documento permanece e JavaScript pede dados em segundo plano</h3>
+          <div class="backend-request-flow ajax-request-flow" aria-label="Fluxo AJAX em que JavaScript busca dados e atualiza parte do DOM">
+            <article><i class="fa-solid fa-hand-pointer"></i><strong>Evento na interface</strong><small>buscar, filtrar ou salvar</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-brands fa-js"></i><strong>JavaScript</strong><small><code>XMLHttpRequest</code> ou <code>fetch</code></small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-gears"></i><strong>Endpoint backend</strong><small>PHP, Java, .NET, Ruby, Node...</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-code"></i><strong>XML, JSON ou HTML</strong><small>resposta menor e focada</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-code-branch"></i><strong>Atualização do DOM</strong><small>só a região necessária muda</small></article>
+          </div>
+
+          <div class="ajax-explanation-grid">
+            <article><p class="eyebrow">AJAX HISTÓRICO</p><h3><code>XMLHttpRequest</code></h3><pre><code>const xhr = new XMLHttpRequest();
+xhr.open('GET', '/api/produtos');
+xhr.onload = () =&gt; atualizarTela(xhr.responseText);
+xhr.send();</code></pre></article>
+            <article><p class="eyebrow">FORMA MODERNA</p><h3><code>fetch</code> + JSON</h3><pre><code>const resposta = await fetch('/api/produtos');
+const produtos = await resposta.json();
+atualizarTela(produtos);</code></pre></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-arrows-rotate"></i></span><div><strong>AJAX não é linguagem nem protocolo novo — e XML não é obrigatório.</strong> É o nome dado a uma combinação de tecnologias já existentes: HTML/CSS, DOM, JavaScript, comunicação assíncrona e um formato de dados. Hoje é comum usar <code>fetch</code> e JSON, mas a ideia central permanece: comunicar-se com o backend sem recarregar a página inteira.</div></div>
+        </section>
+
+        <section class="section" id="taxonomia-didatica">
+          <p class="eyebrow">RESSALVA ACADÊMICA</p>
+          <h2>A Web não recebeu atualizações oficiais chamadas 1.0, 2.0, 3.0 e 4.0.</h2>
+          <p class="lead">Esses nomes agrupam tendências sociais, econômicas e técnicas. “Web 1.0” foi aplicado retrospectivamente à Web inicial. “Web 2.0” ganhou força para descrever a Web como plataforma participativa. “Web 3.0” é ambíguo: pode apontar para a <strong>Web Semântica</strong> ou, em uso recente, para a <strong>Web3 baseada em blockchain</strong>. “Web 4.0” é ainda mais prospectivo e costuma reunir Web ubíqua, agentes de IA, dispositivos conectados e experiências físico-digitais.</p>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-flask"></i></span><div><strong>Use como síntese didática, não como taxonomia oficial.</strong> Um blog atual pode funcionar como publicação “1.0”; uma aplicação social de 2006 pode ter recursos sofisticados; dados semânticos e tecnologias descentralizadas podem aparecer dentro de aplicações centralizadas.</div></div>
+          <div class="generation-axis">
+            <article><span>1.0</span><div><h3>Publicação conectada</h3><p>Documentos, hyperlinks, diretórios, portais e leitura predominante.</p></div></article>
+            <i class="fa-solid fa-plus"></i>
+            <article><span>2.0</span><div><h3>Participação e seleção algorítmica</h3><p>Conteúdo de usuários, APIs, feeds, Big Data, recomendação e software como serviço.</p></div></article>
+            <i class="fa-solid fa-plus"></i>
+            <article><span>3?</span><div><h3>Significados disputados</h3><p>Dados legíveis por máquinas, descentralização, identidade e propriedade digital.</p></div></article>
+            <i class="fa-solid fa-plus"></i>
+            <article><span>4?</span><div><h3>Convergência proposta</h3><p>Agentes, contexto, dispositivos e ambientes físicos e virtuais conectados.</p></div></article>
+          </div>
+        </section>
+
+        <section class="section" id="grandes-marcos">
+          <p class="eyebrow">STORYTELLING · DA PÁGINA AO AGENTE</p>
+          <h2>Uma história em cinco atos: publicar, participar, selecionar, conectar dados e agir.</h2>
+          <p class="lead">Use os capítulos para percorrer os grandes marcos. A curva não mede uma suposta “evolução” objetiva: ela organiza a narrativa pela <strong>capacidade de participação e coordenação</strong>. Tecnologias antigas continuam vivas, e as datas marcam lançamentos — não fronteiras entre gerações.</p>
+          <div class="diagram-card milestone-story-card">
+            <div class="diagram-header"><div><h3>Grandes marcos da Web</h3><p>O fio azul conta a história; o capítulo selecionado aproxima os acontecimentos e explica a mudança central.</p></div><span class="simulation-badge"><i class="fa-solid fa-book-open"></i> narrativa interativa</span></div>
+            <div class="canvas-wrap history-canvas-wrap"><canvas class="web-milestones-canvas" id="webMilestonesCanvas" width="1200" height="790" role="img" aria-label="Linha do tempo narrativa com os grandes marcos da Web entre 1990 e 2023.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls milestone-controls" aria-label="Capítulos da história da Web">
+              <button class="control-button active" type="button" data-web-chapter="documents" aria-pressed="true"><i class="fa-solid fa-file-lines"></i> 1990–1998 · Documentos</button>
+              <button class="control-button" type="button" data-web-chapter="participation" aria-pressed="false"><i class="fa-solid fa-users"></i> 2001–2006 · Participação</button>
+              <button class="control-button" type="button" data-web-chapter="algorithms" aria-pressed="false"><i class="fa-solid fa-brain"></i> 2006–2019 · Feeds e IA</button>
+              <button class="control-button" type="button" data-web-chapter="data" aria-pressed="false"><i class="fa-solid fa-share-nodes"></i> 2007–2015 · Dados e redes</button>
+              <button class="control-button" type="button" data-web-chapter="agents" aria-pressed="false"><i class="fa-solid fa-robot"></i> 2020–2023+ · Convergência</button>
+            </div>
+            <p class="canvas-caption" id="webMilestonesCaption" aria-live="polite"><strong>Ato 1 · documentos conectados:</strong> o primeiro site mostrou que documentos poderiam ter endereços globais e links. Mosaic tornou a navegação gráfica mais acessível; Amazon e Google mostraram que a Web também poderia organizar catálogos e descoberta em escala.</p>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-layer-group"></i></span><div><strong>Leia como acúmulo de capacidades.</strong> A Web 2.0 não desligou os documentos; a Web Semântica não substituiu as plataformas; agentes e objetos conectados continuam dependendo de URL, HTTP, HTML, APIs e padrões abertos construídos antes.</div></div>
+        </section>
+
+        <section class="section" id="comparador-geracoes">
+          <p class="eyebrow">QUEM PUBLICA, QUEM CONTROLA, COMO O VALOR CIRCULA</p>
+          <h2>Compare modelos sem transformar história em caricatura.</h2>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Cinco lentes para a evolução da Web</h3><p>Troque a lente e acompanhe autores, plataformas, dados, agentes e mecanismos de confiança.</p></div><span class="simulation-badge"><i class="fa-solid fa-timeline"></i> modelos coexistentes</span></div>
+            <div class="canvas-wrap history-canvas-wrap"><canvas class="web-generation-canvas" id="webGenerationCanvas" width="1200" height="730" role="img" aria-label="Diagrama comparativo da Web 1.0, Web 2.0, Web Semântica, Web3 descentralizada e propostas de Web 4.0.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls generation-controls" aria-label="Modelos de geração da Web">
+              <button class="control-button active" type="button" data-generation="web1" aria-pressed="true"><i class="fa-solid fa-file-lines"></i> Web 1.0</button>
+              <button class="control-button" type="button" data-generation="web2" aria-pressed="false"><i class="fa-solid fa-users"></i> Web 2.0</button>
+              <button class="control-button" type="button" data-generation="semantic" aria-pressed="false"><i class="fa-solid fa-diagram-project"></i> Web Semântica</button>
+              <button class="control-button" type="button" data-generation="web3" aria-pressed="false"><i class="fa-solid fa-cubes"></i> Web3</button>
+              <button class="control-button" type="button" data-generation="web4" aria-pressed="false"><i class="fa-solid fa-robot"></i> Web 4.0</button>
+            </div>
+            <p class="canvas-caption" id="webGenerationCaption" aria-live="polite"><strong>Web 1.0:</strong> poucos publicadores mantêm documentos que muitas pessoas leem e percorrem por hyperlinks. Isso descreve uma tendência, não a ausência total de formulários ou interação.</p>
+          </div>
+        </section>
+
+        <section class="section" id="web-um">
+          <p class="eyebrow">WEB 1.0 · DOCUMENTOS E PORTAIS</p>
+          <h2>Publicar para muitos leitores era a grande ruptura.</h2>
+          <p class="lead">Na década de 1990, colocar um documento globalmente acessível e conectá-lo a outros documentos já era revolucionário. A experiência típica se apoiava em páginas entregues pelo servidor, navegação por links, diretórios e mecanismos de busca em formação.</p>
+          <div class="era-feature-grid">
+            <article><i class="fa-solid fa-file-code"></i><h3>Documento como unidade</h3><p>Cada URL normalmente correspondia a um HTML. Clicar em um link solicitava outro documento e substituía a página visível.</p></article>
+            <article><i class="fa-solid fa-user-pen"></i><h3>Publicação concentrada</h3><p>Administradores e autores editavam arquivos ou sistemas de conteúdo; a maioria das pessoas consumia.</p></article>
+            <article><i class="fa-solid fa-folder-tree"></i><h3>Diretórios e portais</h3><p>Catálogos organizados por pessoas ajudavam a descobrir sites antes que buscas algorítmicas dominassem.</p></article>
+            <article><i class="fa-solid fa-bolt"></i><h3>Não era necessariamente estática</h3><p>CGI, formulários, cookies e bancos de dados já permitiam páginas geradas dinamicamente. “1.0 = somente HTML parado” é simplificação.</p></article>
+          </div>
+          <div class="era-site-showcase web1-showcase">
+            <div class="era-site-heading"><div><span class="era-number">1.0</span><div><p class="eyebrow">COMO ESSA WEB APARECIA NA TELA</p><h3>Links azuis, documentos leves e busca ainda nascendo.</h3></div></div><p>As capturas são evidências visuais da época, não um modelo obrigatório de design.</p></div>
+            <div class="era-site-gallery">
+              <figure class="site-era-card"><a class="site-era-image" href="https://commons.wikimedia.org/wiki/File:W3_First_Website.png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/W3%20First%20Website.png?width=1400" alt="Captura da reconstrução do primeiro site da World Wide Web, com texto preto e links azuis." loading="lazy" /></a><figcaption><span>1990 · info.cern.ch</span><strong>O primeiro site explicava a própria Web.</strong><small>Captura: CERN/W3C via Wikimedia Commons · domínio público.</small></figcaption></figure>
+              <figure class="site-era-card"><a class="site-era-image" href="https://commons.wikimedia.org/wiki/File:Google_Main_Page_in_1998.png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Google%20Main%20Page%20in%201998.png?width=1400" alt="Página inicial do Google em 1998, com logotipo, caixa de pesquisa e poucos links." loading="lazy" /></a><figcaption><span>1998 · Google</span><strong>A interface mínima escondia um problema enorme: encontrar páginas.</strong><small>Captura histórica via Internet Archive/Wikimedia Commons · PD-textlogo.</small></figcaption></figure>
+            </div>
+            <div class="site-birth-strip" aria-label="Sites criados durante a Web 1.0">
+              <a href="https://home.cern/science/computing/birth-web/short-history-web" target="_blank" rel="noopener noreferrer"><time>1990</time><strong>info.cern.ch</strong><span>documenta e distribui o projeto WWW</span></a>
+              <a href="https://www.yahoo.com/" target="_blank" rel="noopener noreferrer"><time>1994</time><strong>Yahoo!</strong><span>diretório humano para descobrir sites</span></a>
+              <a href="https://press.aboutamazon.com/1995/10/worlds-largest-bookseller-opens-on-the-web" target="_blank" rel="noopener noreferrer"><time>1995</time><strong>Amazon.com</strong><span>catálogo e comércio sem limite de prateleira</span></a>
+              <a href="https://about.google/company-info/our-story/" target="_blank" rel="noopener noreferrer"><time>1998</time><strong>Google</strong><span>links ajudam a ordenar a descoberta</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="web-dois">
+          <p class="eyebrow">WEB 2.0 · A REDE COMO PLATAFORMA</p>
+          <h2>Usuários passaram de audiência a participantes — dentro de plataformas.</h2>
+          <p class="lead">O termo se popularizou nos anos 2000 para destacar serviços continuamente atualizados, conteúdo produzido por usuários, APIs, colaboração, interfaces mais responsivas e efeitos de rede. Blogs, wikis, redes sociais, mapas interativos e software como serviço exemplificam a mudança.</p>
+          <div class="participation-loop">
+            <article><span><i class="fa-solid fa-user"></i></span><h3>Pessoa cria</h3><p>Publica texto, foto, avaliação, vídeo ou código.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span><i class="fa-solid fa-server"></i></span><h3>Plataforma organiza</h3><p>Armazena, modera, recomenda e oferece APIs.</p></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span><i class="fa-solid fa-people-group"></i></span><h3>Rede reage</h3><p>Comenta, compartilha, remixa e produz novos sinais.</p></article>
+            <i class="fa-solid fa-arrow-rotate-right"></i>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-scale-unbalanced-flip"></i></span><div><strong>Participação não significa controle distribuído.</strong> Plataformas podem concentrar dados, identidade, moderação, algoritmos, publicidade e capacidade de encerrar contas. O mesmo efeito de rede que aumenta utilidade pode elevar dependência.</div></div>
+          <div class="era-site-showcase web2-showcase">
+            <div class="era-site-heading"><div><span class="era-number">2.0</span><div><p class="eyebrow">A PÁGINA GANHA VOZES</p><h3>A interface passa a mostrar edições, perfis, uploads, comentários e reações.</h3></div></div><p>O conteúdo deixa de chegar somente da equipe do site: a comunidade alimenta o serviço continuamente.</p></div>
+            <div class="era-site-gallery">
+              <figure class="site-era-card"><a class="site-era-image" href="https://commons.wikimedia.org/wiki/File:English_Wikipedia_HomePage_2001-02-19.png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/English%20Wikipedia%20HomePage%202001-02-19.png?width=1400" alt="Página inicial da Wikipedia em fevereiro de 2001, com listas de artigos e convites para editar." loading="lazy" /></a><figcaption><span>2001 · Wikipedia</span><strong>O leitor também pode corrigir e ampliar a enciclopédia.</strong><small>Wikimedia Commons · captura de projeto Wikimedia, licenças livres.</small></figcaption></figure>
+              <figure class="site-era-card"><a class="site-era-image" href="https://commons.wikimedia.org/wiki/File:Me_at_the_zoo_(screenshot).png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Me%20at%20the%20zoo%20%28screenshot%29.png?width=1400" alt="Captura do vídeo Me at the zoo, primeiro vídeo publicado no YouTube." loading="lazy" /></a><figcaption><span>2005 · YouTube</span><strong>Uma pessoa com uma câmera se torna publicadora de vídeo global.</strong><small>Jawed Karim/YouTube via Wikimedia Commons · captura licenciada.</small></figcaption></figure>
+            </div>
+            <div class="site-birth-strip" aria-label="Sites e plataformas criados durante a Web 2.0">
+              <a href="https://wikimediafoundation.org/news/2016/01/14/wikipedia-15-foundation-endowment/" target="_blank" rel="noopener noreferrer"><time>2001</time><strong>Wikipedia</strong><span>conhecimento editado colaborativamente</span></a>
+              <a href="https://wordpress.org/news/2003/05/wordpress-now-available/" target="_blank" rel="noopener noreferrer"><time>2003</time><strong>WordPress</strong><span>publicação aberta por blogs e plugins</span></a>
+              <a href="https://about.fb.com/br/company%20info/" target="_blank" rel="noopener noreferrer"><time>2004</time><strong>Facebook</strong><span>perfil, grafo social e feed</span></a>
+              <a href="https://blog.youtube/intl/pt-br/inside-youtube/15-anos-de-youtube-meu-percurso-pessoal/" target="_blank" rel="noopener noreferrer"><time>2005</time><strong>YouTube</strong><span>upload, compartilhamento e cultura de criadores</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="feeds-recomendacao">
+          <p class="eyebrow">WEB 2.0 EM ESCALA · QUEM ESCOLHE O QUE APARECE?</p>
+          <h2>O feed transformou uma coleção de publicações em uma sequência calculada para cada pessoa.</h2>
+          <p class="lead">Quando poucas páginas publicavam, diretórios e links ajudavam a navegar. Quando milhões de pessoas passaram a produzir conteúdo continuamente, mostrar “tudo em ordem” deixou de ser suficiente. O feed virou uma decisão algorítmica: formar um conjunto de candidatos, estimar o valor de cada item para aquela pessoa e ordenar o resultado em poucos milissegundos.</p>
+
+          <div class="feed-evolution-strip">
+            <article><span>1</span><div><h3>Lista cronológica</h3><p>O item mais recente aparece primeiro. A regra é simples e previsível, mas publicadores muito frequentes dominam a tela.</p></div></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>2</span><div><h3>Feed por regras</h3><p>Recência, relacionamento, popularidade e filtros editoriais recebem pesos definidos pelo produto.</p></div></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>3</span><div><h3>Ranking com aprendizado de máquina</h3><p>Modelos aprendem padrões históricos para prever ações ou satisfação e combinam várias previsões em um score.</p></div></article>
+          </div>
+
+          <div class="diagram-card algorithm-feed-lab">
+            <div class="diagram-header"><div><p class="eyebrow">LABORATÓRIO VISUAL</p><h3>Do inventário ao feed personalizado</h3><p>Troque o objetivo e observe como os mesmos candidatos mudam de posição.</p></div><span class="simulation-badge">MODELO DIDÁTICO</span></div>
+            <div class="canvas-wrap"><canvas id="recommendationFeedCanvas" class="recommendation-feed-canvas" width="1200" height="720" role="img" aria-label="Diagrama interativo de um algoritmo de feed, da coleta de candidatos ao ranking e ao ciclo de feedback."></canvas></div>
+            <div class="diagram-controls feed-objective-controls" aria-label="Objetivo usado pelo algoritmo didático">
+              <button class="control-button active" type="button" data-feed-objective="relevance" aria-pressed="true"><i class="fa-solid fa-bullseye"></i> Relevância</button>
+              <button class="control-button" type="button" data-feed-objective="freshness" aria-pressed="false"><i class="fa-solid fa-clock"></i> Novidade</button>
+              <button class="control-button" type="button" data-feed-objective="diversity" aria-pressed="false"><i class="fa-solid fa-shuffle"></i> Diversidade</button>
+            </div>
+            <p class="canvas-caption" id="recommendationFeedCaption"><strong>Relevância:</strong> o ranking estima quais candidatos têm maior afinidade com o perfil e o contexto desta requisição. O score não é uma verdade: ele representa o objetivo, os dados e as regras escolhidos pelo produto.</p>
+          </div>
+
+          <h3>O caminho real é um funil, não uma fórmula mágica</h3>
+          <ol class="ranking-funnel">
+            <li><span>1</span><div><strong>Inventário</strong><p>Publicações de contas seguidas, grupos, buscas, anúncios e conteúdo recomendado formam o universo possível.</p></div></li>
+            <li><span>2</span><div><strong>Recuperação de candidatos</strong><p>Índices, grafos, similaridade e modelos rápidos reduzem milhões de itens para centenas ou milhares.</p></div></li>
+            <li><span>3</span><div><strong>Features</strong><p>O sistema reúne sinais da pessoa, do conteúdo, do contexto e da relação entre ambos: tema, recência, idioma, dispositivo e histórico, por exemplo.</p></div></li>
+            <li><span>4</span><div><strong>Predições</strong><p>Modelos estimam probabilidades ou valores: abrir, assistir, comentar, ocultar, considerar útil ou abandonar.</p></div></li>
+            <li><span>5</span><div><strong>Score e regras</strong><p>O produto combina previsões, objetivos, integridade, diversidade, limites de repetição e políticas.</p></div></li>
+            <li><span>6</span><div><strong>Exibição e feedback</strong><p>O feed é renderizado; impressões, ações e ausência de ação retornam ao sistema e influenciam medições e novos modelos.</p></div></li>
+          </ol>
+
+          <div class="recommendation-method-grid">
+            <article><i class="fa-solid fa-tags"></i><h3>Baseada em conteúdo</h3><p>Compara características dos itens e preferências inferidas. Ajuda a encontrar conteúdo semelhante, inclusive quando outros usuários ainda interagiram pouco.</p></article>
+            <article><i class="fa-solid fa-people-arrows"></i><h3>Filtragem colaborativa</h3><p>Usa padrões coletivos: pessoas com comportamentos parecidos consumiram itens relacionados. É poderosa, mas sofre com usuários e itens novos.</p></article>
+            <article><i class="fa-solid fa-brain"></i><h3>Modelos híbridos e neurais</h3><p>Combinam conteúdo, colaboração, embeddings, sequências e contexto. Sistemas grandes normalmente usam modelos diferentes em várias etapas do funil.</p></article>
+            <article><i class="fa-solid fa-sliders"></i><h3>Regras de produto</h3><p>Moderação, segurança, diversidade, publicidade e obrigações legais alteram a lista. Nem toda decisão do feed vem de inteligência artificial.</p></article>
+          </div>
+
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-code"></i></span><div><strong>Algoritmo não é sinônimo de IA.</strong> Ordenar por data já é um algoritmo. Um conjunto de regras ponderadas também é. Falamos em aprendizado de máquina quando os parâmetros ou representações são aprendidos a partir de dados, e em redes neurais quando esse aprendizado usa arquiteturas neurais.</div></div>
+
+          <div class="algorithm-consequence-grid">
+            <article><i class="fa-solid fa-thumbs-up"></i><h3>Benefício</h3><p>Descoberta personalizada, redução de sobrecarga, conteúdos de nicho e adaptação a idioma, momento e dispositivo.</p></article>
+            <article><i class="fa-solid fa-rotate"></i><h3>Feedback loop</h3><p>O sistema mostra o que prevê que será consumido; o consumo gera novos dados; esses dados podem reforçar a previsão inicial.</p></article>
+            <article><i class="fa-solid fa-chart-line"></i><h3>Viés de popularidade</h3><p>Itens já populares recebem mais exposição e, por isso, mais oportunidades de produzir os sinais usados pelo ranking.</p></article>
+            <article><i class="fa-solid fa-filter-circle-xmark"></i><h3>Bolhas e homogeneização</h3><p>Otimizar apenas semelhança ou engajamento pode reduzir diversidade, novidade e contato com perspectivas diferentes.</p></article>
+            <article><i class="fa-solid fa-eye"></i><h3>Assimetria de informação</h3><p>A plataforma conhece objetivos, métricas e experimentos; a pessoa vê a sequência final, mas raramente toda a lógica que a formou.</p></article>
+            <article><i class="fa-solid fa-scale-balanced"></i><h3>Objetivo é uma escolha de valor</h3><p>Tempo de tela, satisfação, segurança, receita e diversidade podem entrar em conflito. Não existe ranking “neutro”.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="big-data-ciencia-dados">
+          <p class="eyebrow">DADOS COMO INFRAESTRUTURA DA WEB</p>
+          <h2>Big Data tornou possível observar a Web em escala; ciência de dados transformou registros em perguntas, modelos e decisões.</h2>
+          <p class="lead">Cliques, buscas, compras, uploads, localização aproximada, tempo de exibição, sensores e falhas produzem eventos continuamente. O salto não foi apenas “guardar muitos dados”, mas criar arquiteturas capazes de coletar, processar e analisar dados cujo volume, velocidade ou variedade ultrapassam abordagens convencionais.</p>
+
+          <div class="big-data-dimensions">
+            <article><span>V</span><h3>Volume</h3><p>Quantidade de eventos, arquivos, perfis, relações e mídia acumulada.</p></article>
+            <article><span>V</span><h3>Velocidade</h3><p>Dados chegam e perdem atualidade rapidamente; alguns precisam ser processados em tempo real.</p></article>
+            <article><span>V</span><h3>Variedade</h3><p>Tabelas, textos, imagens, vídeos, grafos, logs e telemetria exigem representações distintas.</p></article>
+            <article><span>+</span><h3>Veracidade e valor</h3><p>Extensões didáticas lembram que dados podem conter erros e só produzem valor quando respondem a uma necessidade.</p></article>
+          </div>
+
+          <div class="data-intelligence-pipeline" aria-label="Do evento do usuário à decisão baseada em dados">
+            <article><i class="fa-solid fa-hand-pointer"></i><strong>Evento</strong><small>clique · busca · sensor</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-tower-broadcast"></i><strong>Coleta</strong><small>logs · filas · streams</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-database"></i><strong>Armazenamento</strong><small>lake · warehouse · bancos</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-broom"></i><strong>Preparação</strong><small>qualidade · união · contexto</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-chart-column"></i><strong>Análise</strong><small>métricas · hipóteses · modelos</small></article><i class="fa-solid fa-arrow-right"></i>
+            <article><i class="fa-solid fa-rocket"></i><strong>Decisão</strong><small>produto · experimento · automação</small></article>
+          </div>
+
+          <div class="data-role-grid">
+            <article><p class="eyebrow">ENGENHARIA DE DADOS</p><h3>Faz o dado chegar com qualidade</h3><p>Instrumentação, contratos, pipelines, armazenamento, catálogo, processamento batch/stream e confiabilidade.</p></article>
+            <article><p class="eyebrow">ANÁLISE DE DADOS</p><h3>Descreve e acompanha o produto</h3><p>Métricas, consultas, painéis, segmentações e explicação do que aconteceu.</p></article>
+            <article><p class="eyebrow">CIÊNCIA DE DADOS</p><h3>Investiga, estima e experimenta</h3><p>Perguntas, estatística, inferência, previsão, experimentos e comunicação da incerteza.</p></article>
+            <article><p class="eyebrow">MACHINE LEARNING</p><h3>Aprende padrões operacionalizáveis</h3><p>Treinamento, avaliação, implantação e monitoramento de modelos usados em busca, recomendação, fraude e moderação.</p></article>
+          </div>
+
+          <h3>Ciência de dados não começa pelo modelo</h3>
+          <div class="data-science-cycle">
+            <span>pergunta</span><i class="fa-solid fa-arrow-right"></i><span>medição</span><i class="fa-solid fa-arrow-right"></i><span>qualidade</span><i class="fa-solid fa-arrow-right"></i><span>exploração</span><i class="fa-solid fa-arrow-right"></i><span>hipótese/modelo</span><i class="fa-solid fa-arrow-right"></i><span>experimento</span><i class="fa-solid fa-arrow-right"></i><span>monitoramento</span><i class="fa-solid fa-arrow-rotate-right"></i>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>Correlação não prova causa e dado abundante não corrige uma pergunta ruim.</strong> Eventos refletem a interface, o público alcançado e o próprio algoritmo. Privacidade, consentimento, retenção, representatividade e finalidade precisam fazer parte da arquitetura — não de uma revisão tardia.</div></div>
+        </section>
+
+        <section class="section" id="web-tres-significados">
+          <p class="eyebrow">WEB 3.0 ≠ UM ÚNICO PROJETO</p>
+          <h2>Web Semântica e Web3 descentralizada partem de perguntas diferentes.</h2>
+          <div class="web3-meaning-grid">
+            <article class="semantic-card"><span><i class="fa-solid fa-share-nodes"></i></span><p class="eyebrow">WEB SEMÂNTICA</p><h3>Como conectar dados com significado explícito?</h3><p>A visão associada ao W3C busca dados identificáveis, relacionados e processáveis por máquinas. Tecnologias como RDF, vocabulários e dados ligados ajudam sistemas diferentes a combinar conhecimento.</p><ul><li>identificadores globais;</li><li>relações expressas como dados;</li><li>vocabulários compartilhados;</li><li>consultas e inferências.</li></ul></article>
+            <article class="decentral-card"><span><i class="fa-solid fa-link"></i></span><p class="eyebrow">WEB3</p><h3>Como reduzir dependência de intermediários centrais?</h3><p>No uso popular recente, Web3 descreve aplicações apoiadas em blockchain, carteiras, tokens e contratos inteligentes. A proposta enfatiza posse e coordenação descentralizadas, mas envolve custos, riscos e compromissos próprios.</p><ul><li>estado replicado em redes;</li><li>chaves controlando contas;</li><li>contratos programáveis;</li><li>governança e ativos digitais.</li></ul></article>
+          </div>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>Web Semântica</th><th>Web3 descentralizada</th></tr></thead>
+            <tbody>
+              <tr><td>Problema central</td><td>Interoperabilidade e significado dos dados.</td><td>Controle, propriedade e coordenação sem autoridade única.</td></tr>
+              <tr><td>Tecnologias associadas</td><td>RDF, RDFS, OWL, SPARQL, Linked Data, JSON-LD.</td><td>Blockchain, carteiras, tokens, contratos inteligentes, redes P2P.</td></tr>
+              <tr><td>Confiança</td><td>Proveniência, vocabulários, assinaturas e contexto.</td><td>Consenso da rede, criptografia e regras do protocolo.</td></tr>
+              <tr><td>Limitação importante</td><td>Modelar significado e alinhar vocabulários exige governança.</td><td>Escala, custo, privacidade, segurança de chaves e experiência de uso.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-equals"></i></span><div><strong>As duas ideias podem se cruzar, mas não são sinônimas.</strong> Uma aplicação pode usar JSON-LD sem blockchain; outra pode usar contratos inteligentes sem publicar dados semanticamente interoperáveis.</div></div>
+          <div class="era-site-showcase web3-showcase">
+            <div class="era-site-heading"><div><span class="era-number">3?</span><div><p class="eyebrow">DUAS HISTÓRIAS SOB O MESMO RÓTULO</p><h3>De um lado, entidades e relações legíveis por máquinas; do outro, aplicações ligadas a redes descentralizadas.</h3></div></div><p>As duas capturas foram colocadas lado a lado justamente para evitar a confusão entre Web Semântica e Web3.</p></div>
+            <div class="era-site-gallery">
+              <figure class="site-era-card"><a class="site-era-image site-era-image-tall" href="https://commons.wikimedia.org/wiki/File:Wikidata_main_page_screenshot.png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Wikidata%20main%20page%20screenshot.png?width=1400" alt="Captura da página principal do Wikidata, base colaborativa de dados estruturados." loading="lazy" /></a><figcaption><span>Web Semântica · Wikidata</span><strong>Pessoas e programas compartilham uma base de entidades estruturadas.</strong><small>Wikidata contributors/Wikimedia Commons · CC BY-SA 4.0 e GFDL.</small></figcaption></figure>
+              <figure class="site-era-card"><a class="site-era-image" href="https://commons.wikimedia.org/wiki/File:Aave_Screenshot.png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Aave%20Screenshot.png?width=1400" alt="Captura da interface Web da aplicação descentralizada Aave, mostrando mercados de ativos." loading="lazy" /></a><figcaption><span>Web3 · interface de uma dApp</span><strong>A tela Web conecta a carteira a contratos e estado mantido pela rede.</strong><small>Unaveraged/Wikimedia Commons · CC BY-SA 4.0.</small></figcaption></figure>
+            </div>
+            <div class="site-birth-strip" aria-label="Projetos e serviços associados à Web 3.0 e Web3">
+              <a href="https://www.dbpedia.org/about/" target="_blank" rel="noopener noreferrer"><time>2007</time><strong>DBpedia</strong><span>extrai e liga conhecimento estruturado</span></a>
+              <a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer"><time>2012</time><strong>Wikidata</strong><span>base colaborativa legível por pessoas e máquinas</span></a>
+              <a href="https://blog.ethereum.org/2015/07/30/ethereum-launches" target="_blank" rel="noopener noreferrer"><time>2015</time><strong>Ethereum</strong><span>contratos inteligentes programáveis</span></a>
+              <a href="https://aave.com/" target="_blank" rel="noopener noreferrer"><time>2017</time><strong>ETHLend / Aave</strong><span>serviço financeiro descentralizado via interface Web</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="web-quatro">
+          <p class="eyebrow">WEB 4.0 · UMA VISÃO EM CONSTRUÇÃO</p>
+          <h2>Da página que responde ao agente que percebe contexto, combina serviços e pode agir.</h2>
+          <p class="lead">Não existe uma definição universal de Web 4.0. Em 2023, a Comissão Europeia adotou o termo em uma estratégia sobre a próxima transição tecnológica, enfatizando a integração entre mundos físico e virtual. Em pesquisas e discursos do setor, aparecem também as expressões <strong>Web simbiótica</strong>, <strong>Web ubíqua</strong> e <strong>Web orientada por agentes</strong>.</p>
+
+          <div class="era-feature-grid web4-feature-grid">
+            <article><i class="fa-solid fa-robot"></i><h3>Agentes orientados por objetivos</h3><p>Em vez de apenas clicar em telas, a pessoa expressa uma intenção. Um agente pode planejar etapas, consultar fontes, chamar serviços e solicitar confirmação antes de executar ações.</p></article>
+            <article><i class="fa-solid fa-glasses"></i><h3>Experiências imersivas e multimodais</h3><p>Voz, imagem, gestos, realidade aumentada, realidade virtual e ambientes 3D ampliam a interface além do documento bidimensional.</p></article>
+            <article><i class="fa-solid fa-house-signal"></i><h3>Web presente nos objetos</h3><p>Sensores, veículos, edifícios e dispositivos expõem propriedades, ações e eventos. A Web of Things busca interoperabilidade entre ecossistemas de IoT.</p></article>
+            <article><i class="fa-solid fa-arrows-to-circle"></i><h3>Convergência físico-digital</h3><p>Gêmeos digitais e dados em tempo real representam sistemas físicos. Uma decisão digital pode produzir efeitos no ambiente e retornar novos sinais.</p></article>
+          </div>
+
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-ban"></i></span><div><strong>Um chatbot dentro de um site não transforma automaticamente a aplicação em Web 4.0.</strong> A visão envolve integração contextual e interoperável entre agentes, dados, serviços, dispositivos e ambientes. Mesmo assim, continua sendo uma classificação prospectiva, não um teste de conformidade.</div></div>
+
+          <h3>Do clique explícito à delegação controlada</h3>
+          <table class="comparison web4-delegation-table">
+            <thead><tr><th>Etapa</th><th>Exemplo</th><th>Questão arquitetural</th></tr></thead>
+            <tbody>
+              <tr><td>Intenção</td><td>“Organize uma viagem acessível dentro deste orçamento.”</td><td>Como registrar objetivo, limites e preferências sem coletar contexto excessivo?</td></tr>
+              <tr><td>Planejamento</td><td>O agente divide a tarefa em transporte, hospedagem e agenda.</td><td>Como explicar o plano, as fontes e as suposições?</td></tr>
+              <tr><td>Descoberta</td><td>Serviços e dispositivos anunciam capacidades legíveis por máquinas.</td><td>Como garantir interoperabilidade, identidade e procedência?</td></tr>
+              <tr><td>Autorização</td><td>A pessoa permite consultar agenda, mas exige confirmação para pagar.</td><td>Como limitar escopo, valor, duração e capacidade de delegar novamente?</td></tr>
+              <tr><td>Ação e retorno</td><td>Reservas são realizadas e a agenda é atualizada.</td><td>Como auditar, cancelar, compensar erros e atribuir responsabilidade?</td></tr>
+            </tbody>
+          </table>
+
+          <div class="web4-risk-grid">
+            <article><i class="fa-solid fa-key"></i><h3>Autoridade</h3><p>Quem autorizou o agente, para qual ação, com quais limites e por quanto tempo?</p></article>
+            <article><i class="fa-solid fa-user-shield"></i><h3>Privacidade contextual</h3><p>Localização, voz, ambiente e hábitos podem revelar mais do que uma requisição tradicional.</p></article>
+            <article><i class="fa-solid fa-shield-virus"></i><h3>Segurança física</h3><p>Uma saída incorreta deixa de ser apenas texto quando controla fechaduras, veículos ou equipamentos.</p></article>
+            <article><i class="fa-solid fa-magnifying-glass-chart"></i><h3>Procedência</h3><p>Agentes precisam indicar fontes, transformações, incertezas e conteúdo sintético.</p></article>
+            <article><i class="fa-solid fa-scale-balanced"></i><h3>Responsabilidade</h3><p>Logs, confirmações e mecanismos de reparação precisam acompanhar decisões automatizadas.</p></article>
+            <article><i class="fa-solid fa-puzzle-piece"></i><h3>Interoperabilidade</h3><p>Sem contratos e padrões abertos, a “Web ubíqua” pode virar uma coleção de ecossistemas fechados.</p></article>
+          </div>
+          <div class="era-site-showcase web4-showcase">
+            <div class="era-site-heading"><div><span class="era-number">4?</span><div><p class="eyebrow">SINAIS DE UMA VISÃO EMERGENTE</p><h3>Conversas com agentes e descrições de objetos conectados apontam além da página tradicional.</h3></div></div><p>Não existem “sites Web 4.0 oficiais”. Estes exemplos mostram componentes que pesquisadores, indústria e políticas públicas associam à próxima transição.</p></div>
+            <div class="era-site-gallery">
+              <figure class="site-era-card"><a class="site-era-image" href="https://commons.wikimedia.org/wiki/File:ChatGPT_screenshot.png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/ChatGPT%20screenshot.png?width=1400" alt="Captura da interface do ChatGPT mostrando uma conversa em linguagem natural." loading="lazy" /></a><figcaption><span>Agentes e linguagem · ChatGPT</span><strong>A interface recebe intenções abertas, preserva contexto e produz respostas.</strong><small>Wikimedia Commons · CC BY-SA 3.0; marcas pertencem aos titulares.</small></figcaption></figure>
+              <figure class="site-era-card"><a class="site-era-image site-era-image-contain" href="https://commons.wikimedia.org/wiki/File:Layers_of_the_Web_of_Things_Architecture.png" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Layers%20of%20the%20Web%20of%20Things%20Architecture.png?width=1400" alt="Diagrama em camadas da arquitetura Web of Things conectando dispositivos, Web e aplicações." loading="lazy" /></a><figcaption><span>Objetos conectados · Web of Things</span><strong>Dispositivos anunciam propriedades, ações e eventos de forma interoperável.</strong><small>Dominique Guinard/Wikimedia Commons · CC BY 4.0.</small></figcaption></figure>
+            </div>
+            <div class="site-birth-strip" aria-label="Serviços e marcos associados à proposta de Web 4.0">
+              <a href="https://www.w3.org/TR/2020/REC-wot-architecture-20200409/" target="_blank" rel="noopener noreferrer"><time>2020</time><strong>W3C WoT 1.0</strong><span>recomendação para interoperabilidade de coisas</span></a>
+              <a href="https://nvidianews.nvidia.com/news/nvidia-launches-omniverse-design-collaboration-and-simulation-platform-for-enterprises" target="_blank" rel="noopener noreferrer"><time>2021</time><strong>Omniverse</strong><span>colaboração 3D e simulação compartilhada</span></a>
+              <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener noreferrer"><time>2022</time><strong>ChatGPT</strong><span>interação conversacional orientada por intenção</span></a>
+              <a href="https://digital-strategy.ec.europa.eu/en/news/towards-next-technological-transition-commission-presents-eu-strategy-lead-web-40-and-virtual" target="_blank" rel="noopener noreferrer"><time>2023</time><strong>Estratégia Web 4.0 da UE</strong><span>integra mundos físico e virtual como agenda pública</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="internet-das-coisas">
+          <p class="eyebrow">IOT E WEB OF THINGS · QUANDO A REDE ENCONTRA O MUNDO FÍSICO</p>
+          <h2>Na Internet das Coisas, sensores publicam estado e atuadores transformam comandos digitais em efeitos físicos.</h2>
+          <p class="lead">IoT conecta objetos capazes de perceber, comunicar, processar ou agir: termostatos, máquinas industriais, tratores, relógios, veículos e equipamentos médicos. A <strong>Web of Things</strong> não substitui todos os protocolos de IoT; ela usa princípios e tecnologias Web para descrever capacidades e tornar ecossistemas diferentes mais interoperáveis.</p>
+
+          <div class="iot-distinction-grid">
+            <article><span><i class="fa-solid fa-wifi"></i></span><p class="eyebrow">INTERNET OF THINGS</p><h3>Conectividade e operação dos objetos</h3><p>Inclui hardware, sensores, atuadores, redes locais, gateways, protocolos, processamento na borda, cloud e aplicações.</p></article>
+            <article><span><i class="fa-solid fa-globe"></i></span><p class="eyebrow">WEB OF THINGS</p><h3>Uma camada comum de descrição e interação</h3><p>A W3C WoT descreve propriedades, ações e eventos de uma “coisa” com metadados processáveis, preservando soluções IoT existentes por baixo.</p></article>
+          </div>
+
+          <div class="diagram-card iot-lab">
+            <div class="diagram-header"><div><p class="eyebrow">LABORATÓRIO VISUAL</p><h3>O caminho do sensor ao atuador</h3><p>Observe onde o dado nasce, onde é interpretado e como um comando retorna ao mundo físico.</p></div><span class="simulation-badge">FLUXO BIDIRECIONAL</span></div>
+            <div class="canvas-wrap"><canvas id="iotJourneyCanvas" class="iot-journey-canvas" width="1200" height="700" role="img" aria-label="Diagrama do fluxo de IoT conectando sensor, dispositivo, gateway, cloud, aplicação e atuador."></canvas></div>
+            <div class="diagram-controls iot-scenario-controls" aria-label="Cenário do laboratório IoT">
+              <button class="control-button active" type="button" data-iot-scenario="home" aria-pressed="true"><i class="fa-solid fa-house"></i> Casa conectada</button>
+              <button class="control-button" type="button" data-iot-scenario="industry" aria-pressed="false"><i class="fa-solid fa-industry"></i> Indústria</button>
+              <button class="control-button" type="button" data-iot-scenario="agriculture" aria-pressed="false"><i class="fa-solid fa-seedling"></i> Agricultura</button>
+            </div>
+            <p class="canvas-caption" id="iotJourneyCaption"><strong>Casa conectada:</strong> o sensor mede a temperatura, o dispositivo publica telemetria, uma regra compara o valor desejado e um comando retorna ao atuador. Parte desse ciclo pode continuar localmente mesmo sem cloud.</p>
+          </div>
+
+          <h3>O percurso completo de uma mensagem IoT</h3>
+          <div class="iot-path-grid">
+            <article><span>1</span><h3>Perceber</h3><p>Um sensor converte uma grandeza física — temperatura, vibração, luz ou posição — em dado.</p></article>
+            <article><span>2</span><h3>Conectar</h3><p>O dispositivo usa rede cabeada ou sem fio. Nem toda rede local chega diretamente à Internet.</p></article>
+            <article><span>3</span><h3>Traduzir</h3><p>Um gateway pode agregar, filtrar e converter protocolos específicos para IP, HTTP, MQTT ou outro contrato.</p></article>
+            <article><span>4</span><h3>Processar</h3><p>Edge ou cloud validam eventos, mantêm estado, detectam condições e alimentam análises.</p></article>
+            <article><span>5</span><h3>Decidir</h3><p>Regras, pessoas ou modelos de IA determinam se existe uma ação necessária.</p></article>
+            <article><span>6</span><h3>Agir e confirmar</h3><p>O atuador altera o ambiente; um novo evento confirma o resultado ou revela uma falha.</p></article>
+          </div>
+
+          <table class="comparison iot-protocol-table">
+            <thead><tr><th>Necessidade</th><th>Tecnologia possível</th><th>Por que aparece em IoT</th></tr></thead>
+            <tbody>
+              <tr><td>Telemetria publish/subscribe</td><td><a href="websocket-mqtt.html">MQTT</a></td><td>Produtores e consumidores ficam desacoplados por tópicos e broker; funciona bem com mensagens pequenas.</td></tr>
+              <tr><td>API e configuração</td><td><a href="http-https-versoes.html">HTTP/HTTPS</a></td><td>Integra dispositivos, gateways e serviços ao ecossistema Web com autenticação e contratos conhecidos.</td></tr>
+              <tr><td>Atualização em tempo real na interface</td><td><a href="websocket-mqtt.html">WebSocket</a></td><td>Mantém um canal bidirecional entre dashboard e servidor para eventos e comandos com baixa latência.</td></tr>
+              <tr><td>Descoberta ou transmissão local</td><td><a href="udp-datagramas.html">UDP e multicast</a></td><td>Permitem mensagens sem conexão e descoberta de vários participantes na rede local.</td></tr>
+              <tr><td>Descrição interoperável da coisa</td><td>W3C Thing Description</td><td>Expõe metadados sobre propriedades, ações, eventos, segurança e formas de acesso.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="edge-cloud-grid">
+            <article><i class="fa-solid fa-microchip"></i><h3>Edge: decidir perto do objeto</h3><p>Reduz latência e tráfego, continua funcionando em falhas de conexão e pode preservar dados localmente. Tem energia e processamento limitados e exige atualização segura de muitos dispositivos.</p></article>
+            <article><i class="fa-solid fa-cloud"></i><h3>Cloud: combinar a visão global</h3><p>Centraliza histórico, treinamento de modelos, coordenação de frotas e análises amplas. Depende de conectividade e exige controle de custo, privacidade, disponibilidade e residência dos dados.</p></article>
+          </div>
+
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-shield-halved"></i></span><div><strong>Em IoT, segurança digital pode ser segurança física.</strong> Identidade única por dispositivo, inicialização confiável, atualização assinada, criptografia, menor privilégio, segmentação de rede, inventário e possibilidade de operação segura durante falhas são requisitos de projeto.</div></div>
+        </section>
+
+        <section class="section" id="coexistencia-geracoes">
+          <p class="eyebrow">A MESMA WEB, MUITAS CAMADAS HISTÓRICAS</p>
+          <h2>Novas práticas se acumulam em vez de apagar completamente as anteriores.</h2>
+          <table class="comparison generation-comparison-table">
+            <thead><tr><th>Dimensão</th><th>Web 1.0</th><th>Web 2.0</th><th>Web 3.0 / Web3</th><th>Web 4.0 proposta</th></tr></thead>
+            <tbody>
+              <tr><td>Metáfora dominante</td><td>Biblioteca de documentos.</td><td>Plataforma participativa.</td><td>Web de dados ou infraestrutura descentralizada.</td><td>Ambiente inteligente conectado ao mundo físico.</td></tr>
+              <tr><td>Produção</td><td>Autores e organizações.</td><td>Usuários e comunidades em plataformas.</td><td>Agentes, comunidades e participantes de redes.</td><td>Pessoas, agentes, sensores, serviços e objetos.</td></tr>
+              <tr><td>Unidade de valor</td><td>Página e hyperlink.</td><td>Perfil, conteúdo, evento, feed, interação e API.</td><td>Dado relacionado, identidade, token ou contrato.</td><td>Intenção, contexto, capacidade e ação coordenada.</td></tr>
+              <tr><td>Controle típico</td><td>Responsável por cada site.</td><td>Grandes plataformas e seus ecossistemas.</td><td>Distribuição pretendida, com graus variados na prática.</td><td>Delegação entre pessoas, agentes e infraestruturas.</td></tr>
+              <tr><td>Risco recorrente</td><td>Baixa participação e descoberta difícil.</td><td>Concentração, vigilância, feedback loops, viés de ranking e dependência.</td><td>Complexidade, governança, fraude e expectativas exageradas.</td><td>Autonomia excessiva, vigilância contextual e efeitos físicos.</td></tr>
+            </tbody>
+          </table>
+          <p class="body-copy">Um jornal moderno ilustra a coexistência: publica documentos acessíveis por URL, recebe comentários e distribui conteúdo em redes sociais, oferece dados estruturados para buscadores, talvez experimente identidade descentralizada e use agentes para personalizar ou resumir conteúdo. Classificá-lo em uma única “geração” esconde mais do que explica.</p>
+        </section>
+
+        <section class="section knowledge-check" id="checar-geracoes">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Adicionar um assistente de IA transforma automaticamente um site em “Web 4.0”?</h2>
+          <p>Observe se o rótulo descreve uma tecnologia isolada ou uma visão mais ampla de agentes, contexto e interoperabilidade.</p>
+          <button class="control-button" type="button" data-reveal="generationsAnswer">Ver raciocínio</button>
+          <div class="answer" id="generationsAnswer"><strong>Não.</strong> Um assistente pode ser apenas mais um componente da interface. A visão chamada Web 4.0 costuma envolver agentes capazes de combinar serviços, contexto, objetos e ambientes físico-digitais com autorização e interoperabilidade. Além disso, o termo não possui especificação oficial ou certificado técnico.</div>
+        </section>
+
+        <section class="section" id="referencias-www">
+          <p class="eyebrow">REFERÊNCIAS · PARTE I</p><h2>WWW, HTML e padrões abertos</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências históricas e padrões</h3><p>Documentos originais e organizações responsáveis.</p><ul>
+              <li><a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/" target="_blank" rel="noopener noreferrer">CERN · A short history of the Web</a> — proposta de 1989, implementação e primeiro servidor.</li>
+              <li><a href="https://www.w3.org/History/1989/proposal.html" target="_blank" rel="noopener noreferrer">Information Management: A Proposal</a> — proposta original de Tim Berners-Lee em HTML.</li>
+              <li><a href="http://info.cern.ch/hypertext/WWW/TheProject.html" target="_blank" rel="noopener noreferrer">The World Wide Web project</a> — reconstrução do primeiro site.</li>
+              <li><a href="https://www.w3.org/about/history/" target="_blank" rel="noopener noreferrer">W3C · History</a> — criação do consórcio e evolução de padrões.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc1866.html" target="_blank" rel="noopener noreferrer">RFC 1866 · HTML 2.0</a> — primeira especificação HTML publicada como RFC.</li>
+              <li><a href="https://www.w3.org/TR/html401/" target="_blank" rel="noopener noreferrer">W3C · HTML 4.01</a> — linguagem de publicação, style sheets, scripting, acessibilidade e internacionalização.</li>
+              <li><a href="https://www.w3.org/TR/xhtml1/" target="_blank" rel="noopener noreferrer">W3C · XHTML 1.0</a> — reformulação do HTML 4 em XML 1.0 e regras de compatibilidade.</li>
+              <li><a href="https://www.w3.org/Style/CSS/history.html" target="_blank" rel="noopener noreferrer">W3C · história do CSS</a> — propostas iniciadas em 1994 e CSS1 como Recommendation em 1996.</li>
+              <li><a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG · HTML Living Standard</a> — especificação atual do HTML.</li>
+              <li><a href="https://www.php.net/manual/en/history.php.php" target="_blank" rel="noopener noreferrer">PHP Manual · história do PHP</a> — CGI, formulários, HTML incorporado e páginas dinâmicas desde meados dos anos 1990.</li>
+              <li><a href="https://httpd.apache.org/ABOUT_APACHE" target="_blank" rel="noopener noreferrer">Apache HTTP Server · história do projeto</a> — servidor HTTP aberto lançado publicamente em 1995.</li>
+              <li><a href="https://jessejamesgarrett.com/2025/02/18/ajax-at-20/" target="_blank" rel="noopener noreferrer">Jesse James Garrett · Ajax at 20</a> — retrospectiva do autor que nomeou a abordagem AJAX em 2005.</li>
+              <li><a href="https://www.w3.org/policies/patent-policy/" target="_blank" rel="noopener noreferrer">W3C Patent Policy</a> — política para Recommendations implementáveis sem royalties.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Experimentos históricos e técnicos.</p><ul>
+              <li>Navegue pela reconstrução do primeiro site e liste quais ideias permanecem na Web atual.</li>
+              <li>Leia a proposta de 1989 e destaque o problema organizacional antes da solução técnica.</li>
+              <li>Compare uma requisição HTTP/0.9 conceitual com uma mensagem HTTP/1.1 moderna.</li>
+              <li>Escolha cinco elementos do documento “HTML Tags” e encontre seus equivalentes atuais.</li>
+              <li>Pesquise por que HTML5 retomou uma evolução compatível com páginas existentes.</li>
+              <li>Implemente o mesmo formulário de duas formas: resposta HTML completa produzida por PHP e atualização parcial usando <code>fetch</code>.</li>
+              <li>Inspecione uma aplicação no DevTools e classifique cada resposta como documento, CSS, JavaScript, imagem, HTML parcial ou dados JSON.</li>
+              <li>Compare a função do servidor HTTP, do runtime de backend e do banco de dados no caminho de uma única requisição.</li>
+              <li>Abra o Web Platform Tests e identifique testes compartilhados por navegadores.</li>
+            </ul></section>
+          </div>
+          <div class="explore-grid">
+            <a class="explore-link" href="https://home.cern/science/computing/the-birth-of-the-web/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-atom"></i></span><span><strong>O nascimento da Web no CERN</strong><small>Acervo, cronologia, documentos e restauração do primeiro site.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="explore-link" href="https://web-platform-tests.org/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-vial-circle-check"></i></span><span><strong>Web Platform Tests</strong><small>Veja como implementações independentes verificam interoperabilidade.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </section>
+
+
+
+        <section class="section" id="referencias-geracoes">
+          <p class="eyebrow">REFERÊNCIAS · PARTE II</p><h2>Gerações, algoritmos, dados e Internet das Coisas</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências conceituais</h3><p>Textos que originaram ou consolidaram os termos.</p><ul>
+              <li><a href="https://www.oreilly.com/pub/a/web2/archive/what-is-web-20.html?page=all" target="_blank" rel="noopener noreferrer">Tim O'Reilly · What Is Web 2.0</a> — plataforma, participação, serviços e efeitos de rede.</li>
+              <li><a href="https://www.w3.org/2001/04/30-tbl" target="_blank" rel="noopener noreferrer">Tim Berners-Lee · Services and Semantics</a> — visão arquitetural da Web Semântica.</li>
+              <li><a href="https://www.w3.org/standards/semanticweb/" target="_blank" rel="noopener noreferrer">W3C · Semantic Web</a> — padrões para dados ligados e interoperáveis.</li>
+              <li><a href="https://www.w3.org/TR/rdf11-concepts/" target="_blank" rel="noopener noreferrer">W3C · RDF 1.1 Concepts</a> — modelo de dados baseado em grafos.</li>
+              <li><a href="https://ethereum.org/web3/" target="_blank" rel="noopener noreferrer">Ethereum.org · What is Web3?</a> — apresentação da visão Web3 descentralizada.</li>
+              <li><a href="https://www.w3.org/DesignIssues/LinkedData.html" target="_blank" rel="noopener noreferrer">Tim Berners-Lee · Linked Data</a> — princípios para publicar dados relacionados na Web.</li>
+              <li><a href="https://digital-strategy.ec.europa.eu/en/policies/virtual-worlds" target="_blank" rel="noopener noreferrer">Comissão Europeia · Web 4.0 and virtual worlds</a> — visão estratégica de integração entre mundos físico e virtual.</li>
+              <li><a href="https://www.w3.org/TR/wot-architecture/" target="_blank" rel="noopener noreferrer">W3C · Web of Things Architecture</a> — interoperabilidade entre dispositivos e ecossistemas de IoT.</li>
+              <li><a href="https://arxiv.org/abs/2507.21206" target="_blank" rel="noopener noreferrer">Agentic Web: Weaving the Next Web with AI Agents</a> — proposta acadêmica sobre uma Web orientada por agentes autônomos.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Algoritmos, dados e Internet das Coisas</h3><p>Fontes técnicas para aprofundar os novos capítulos.</p><ul>
+              <li><a href="https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/" target="_blank" rel="noopener noreferrer">Google Research · Deep Neural Networks for YouTube Recommendations</a> — arquitetura em geração de candidatos e ranking.</li>
+              <li><a href="https://engineering.fb.com/2021/01/26/core-infra/news-feed-ranking/" target="_blank" rel="noopener noreferrer">Meta Engineering · News Feed ranking</a> — inventário, predições, score e múltiplos passes.</li>
+              <li><a href="https://research.google/pubs/wide-deep-learning-for-recommender-systems/" target="_blank" rel="noopener noreferrer">Google Research · Wide &amp; Deep Learning</a> — memorização e generalização em recomendação.</li>
+              <li><a href="https://www.nist.gov/publications/nist-big-data-interoperability-framework-volume-1-definitions" target="_blank" rel="noopener noreferrer">NIST · Big Data Interoperability Framework</a> — definições, características e arquitetura de referência.</li>
+              <li><a href="https://www.w3.org/TR/wot-architecture/" target="_blank" rel="noopener noreferrer">W3C · Web of Things Architecture 1.1</a> — dispositivos, consumidores, intermediários e interoperabilidade.</li>
+              <li><a href="https://www.w3.org/TR/wot-thing-description11/" target="_blank" rel="noopener noreferrer">W3C · Thing Description 1.1</a> — metadados para propriedades, ações e eventos.</li>
+              <li><a href="https://www.nist.gov/document/nist-iot-cybersecurity-program-iot-definitions" target="_blank" rel="noopener noreferrer">NIST · IoT definitions</a> — características de dispositivos IoT e interfaces com os mundos físico e digital.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Fontes dos marcos e das capturas</h3><p>Histórias institucionais e páginas de licença das imagens usadas nesta aula.</p><ul>
+              <li><a href="https://home.cern/science/computing/birth-web/short-history-web" target="_blank" rel="noopener noreferrer">CERN · A short history of the Web</a> — primeiro servidor, site e Mosaic.</li>
+              <li><a href="https://wikimediafoundation.org/news/2016/01/14/wikipedia-15-foundation-endowment/" target="_blank" rel="noopener noreferrer">Wikimedia Foundation · Wikipedia at 15</a> — lançamento e colaboração.</li>
+              <li><a href="https://wordpress.org/about/history/" target="_blank" rel="noopener noreferrer">WordPress · History</a> e <a href="https://about.fb.com/br/company%20info/" target="_blank" rel="noopener noreferrer">Meta · Nossa história</a>.</li>
+              <li><a href="https://blog.youtube/news-and-events/youtube-to-z-happybirthdayyoutube/" target="_blank" rel="noopener noreferrer">YouTube · A to Z</a> — primeiro upload e cultura de participação.</li>
+              <li><a href="https://www.dbpedia.org/about/" target="_blank" rel="noopener noreferrer">DBpedia · About</a> e <a href="https://blog.ethereum.org/2015/07/30/ethereum-launches" target="_blank" rel="noopener noreferrer">Ethereum Foundation · Ethereum Launches</a>.</li>
+              <li><a href="https://schema.org/docs/howwework.html" target="_blank" rel="noopener noreferrer">Schema.org · How we work</a> — origem do vocabulário compartilhado em 2011.</li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:W3_First_Website.png" target="_blank" rel="noopener noreferrer">Primeiro site</a>, <a href="https://commons.wikimedia.org/wiki/File:Google_Main_Page_in_1998.png" target="_blank" rel="noopener noreferrer">Google 1998</a>, <a href="https://commons.wikimedia.org/wiki/File:English_Wikipedia_HomePage_2001-02-19.png" target="_blank" rel="noopener noreferrer">Wikipedia 2001</a> e <a href="https://commons.wikimedia.org/wiki/File:Me_at_the_zoo_(screenshot).png" target="_blank" rel="noopener noreferrer">YouTube 2005</a>.</li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Wikidata_main_page_screenshot.png" target="_blank" rel="noopener noreferrer">Wikidata</a>, <a href="https://commons.wikimedia.org/wiki/File:Aave_Screenshot.png" target="_blank" rel="noopener noreferrer">Aave</a>, <a href="https://commons.wikimedia.org/wiki/File:ChatGPT_screenshot.png" target="_blank" rel="noopener noreferrer">ChatGPT</a> e <a href="https://commons.wikimedia.org/wiki/File:Layers_of_the_Web_of_Things_Architecture.png" target="_blank" rel="noopener noreferrer">Web of Things</a>.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Atividades críticas e comparativas.</p><ul>
+              <li>Escolha três sites atuais e identifique características associadas a mais de uma geração.</li>
+              <li>Compare a definição compacta de Web 2.0 de O'Reilly com uma rede social atual.</li>
+              <li>Modele três fatos simples como sujeito, predicado e objeto em RDF.</li>
+              <li>Compare uma conta de plataforma com uma carteira baseada em chave privada.</li>
+              <li>Pesquise federação, como ActivityPub, e discuta onde ela entra nessa classificação.</li>
+              <li>Escreva uma crítica de cinco linhas à ideia de progresso linear “1.0 → 2.0 → 3.0 → 4.0”.</li>
+              <li>Compare as definições de Web 4.0 como Web simbiótica, Web ubíqua e convergência físico-digital.</li>
+              <li>Monte um feed com dez itens, escolha três objetivos conflitantes e explique como cada objetivo muda o ranking.</li>
+              <li>Identifique um possível feedback loop em uma plataforma e proponha uma métrica de diversidade ou satisfação.</li>
+              <li>Desenhe um pipeline que transforme eventos Web em uma hipótese testável, sem confundir correlação com causalidade.</li>
+              <li>Modele permissões mínimas para um agente que consulta agenda, pesquisa preços e realiza uma compra.</li>
+              <li>Desenhe um fluxo Web of Things em que sensor, gêmeo digital, agente e pessoa compartilham decisões.</li>
+            </ul></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="historia-internet.html">← Anterior: história da Internet</a><a class="primary-button" href="mpa-spa-pwa.html">Próxima: MPA, SPA e PWA →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

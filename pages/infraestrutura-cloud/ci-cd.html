@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula sobre integração contínua, entrega contínua, pipelines e implantação segura." />
+    <title>CI/CD — Programação para Internet</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">7.9 · INFRAESTRUTURA E CLOUD</p>
+          <h1 id="lesson-title">CI/CD reduz risco ao transformar entrega em um processo repetível.</h1>
+          <p>Automatize verificações e implantação para que cada mudança atravesse critérios claros antes de alcançar pessoas usuárias.</p>
+        </div>
+      </section>
+      <article class="article">
+        <section class="section">
+          <p class="eyebrow">INTEGRAÇÃO CONTÍNUA</p>
+          <h2>Integrar cedo revela conflitos e regressões enquanto ainda são baratos.</h2>
+          <p class="lead">A cada alteração, um pipeline pode instalar dependências, verificar estilo, executar testes, analisar segurança e gerar um artefato. O objetivo não é apenas deixar verde, mas oferecer evidência suficiente para decidir se a mudança pode avançar.</p>
+          <div class="infrastructure-grid">
+            <article><i class="fa-solid fa-vial-circle-check"></i><h3>Verificar</h3><p>Lint, tipos, testes e análise estática tornam expectativas executáveis.</p></article><article><i class="fa-solid fa-box-archive"></i><h3>Empacotar</h3><p>Um artefato imutável deve ser identificado e promovido entre ambientes.</p></article><article><i class="fa-solid fa-rocket"></i><h3>Implantar</h3><p>Automação entrega versões com estratégia de rollback e observação.</p></article>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">PRÁTICA COM CONTEXTO</p>
+          <h2>Crie uma sequência que proteja o caminho entre ideia e produção.</h2>
+          <ol class="infrastructure-steps">
+            <li><strong>Valide pull requests.</strong> O pipeline verifica a mudança antes da integração com a branch principal.</li><li><strong>Faça build e testes.</strong> Gere artefatos reprodutíveis e teste as regras mais críticas.</li><li><strong>Use staging com propósito.</strong> Valide configuração e integrações em um ambiente semelhante ao de produção.</li><li><strong>Implante gradualmente.</strong> Use canary, blue-green ou rollout progressivo quando o risco justificar.</li><li><strong>Monitore e reverta.</strong> A entrega só termina quando métricas e experiência permanecem saudáveis.</li>
+          </ol>
+          
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">DECISÕES RESPONSÁVEIS</p>
+          <h2>O pipeline tem acesso privilegiado e deve ser tratado como parte do sistema.</h2>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-user-shield"></i></span><div><strong>Use segredos de curta duração e menor privilégio.</strong> Não imprima valores secretos nos logs, não os copie para artefatos e restrinja quem pode alterar workflows e aprovar implantações.</div></div>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>Por que importa</th></tr></thead>
+            <tbody><tr><td>O mesmo artefato chega a todos os ambientes?</td><td>Promover a mesma versão reduz diferenças e facilita rastrear regressões.</td></tr><tr><td>O rollback já foi testado?</td><td>Descobrir como voltar apenas durante um incidente aumenta o impacto.</td></tr><tr><td>O pipeline é confiável e rápido?</td><td>Pipelines lentos ou instáveis incentivam atalhos e diminuem a confiança.</td></tr></tbody>
+          </table>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="cloud-serverless.html">← Anterior: Cloud e Serverless</a>
+          <a class="primary-button" href="observabilidade.html">Próxima: Observabilidade →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>
+

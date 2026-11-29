@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa e visual sobre TCP, UDP, handshake, unicast, multicast e sua relação com os protocolos da Web." />
+    <title>TCP × UDP: conexão e multicast — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/udp.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero udp-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">FUNDAMENTOS DA WEB · CAMADA DE TRANSPORTE</p>
+          <h1 id="lesson-title">TCP × UDP: duas formas de transportar dados</h1>
+          <p>O TCP combina a comunicação antes de transportar os dados. O UDP envia mensagens diretamente. Essa diferença simples ajuda a entender páginas Web, transmissões ao vivo, jogos, DNS e até o HTTP/3.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Network_switches.jpg" target="_blank" rel="noopener noreferrer">Jon “ShakataGaNai” Davis / Wikimedia Commons, CC BY-SA 3.0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="ideia-central">
+          <p class="eyebrow">A IDEIA CENTRAL</p>
+          <h2>Ligação telefônica ou envio de cartas?</h2>
+          <p class="lead">Os dois protocolos trabalham sobre o IP e usam <strong>portas</strong> para entregar dados à aplicação correta. A grande diferença está no acordo feito antes do envio e nas garantias oferecidas durante a conversa.</p>
+
+          <div class="transport-choice-grid">
+            <article class="transport-choice-card tcp-choice">
+              <span class="transport-choice-icon"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i></span>
+              <p class="eyebrow">TCP · COMO UMA LIGAÇÃO</p>
+              <h3>Primeiro conecta, depois conversa</h3>
+              <p>Cliente e servidor estabelecem uma conexão. A partir daí, o TCP acompanha o fluxo, confirma o recebimento, retransmite perdas e entrega os bytes na ordem.</p>
+              <ul>
+                <li><strong>Antes:</strong> há um handshake.</li>
+                <li><strong>Durante:</strong> os dois lados mantêm estado da conexão.</li>
+                <li><strong>Entrega:</strong> fluxo confiável e ordenado.</li>
+                <li><strong>Modelo:</strong> comunicação ponto a ponto.</li>
+              </ul>
+            </article>
+            <article class="transport-choice-card udp-choice">
+              <span class="transport-choice-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+              <p class="eyebrow">UDP · COMO UMA CARTA</p>
+              <h3>Prepara a mensagem e envia</h3>
+              <p>Cada datagrama é independente. O UDP não negocia uma conexão antes do primeiro envio nem promete que a mensagem chegará, chegará uma única vez ou na ordem.</p>
+              <ul>
+                <li><strong>Antes:</strong> não há handshake do UDP.</li>
+                <li><strong>Durante:</strong> cada datagrama segue por conta própria.</li>
+                <li><strong>Entrega:</strong> melhor esforço da rede.</li>
+                <li><strong>Modelo:</strong> unicast, multicast ou broadcast, quando a rede permite.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span><div><strong>Não existe um vencedor universal.</strong> TCP é útil quando o conteúdo precisa chegar completo e em ordem. UDP oferece uma base simples quando esperar pode ser pior do que perder uma atualização — ou quando um protocolo superior criará as garantias necessárias.</div></div>
+        </section>
+
+        <section class="section" id="acordo-tcp">
+          <p class="eyebrow">O “ACORDO” DA CONEXÃO</p>
+          <h2>O TCP confirma que os dois lados estão prontos.</h2>
+          <p class="lead">No TCP, cliente e servidor coordenam a conexão com três mensagens. No UDP, o primeiro datagrama já pode carregar os dados da aplicação. Alterne os modos e avance a animação.</p>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Antes dos dados</h3><p>Compare o handshake do TCP com o envio direto do UDP.</p></div><span class="simulation-badge"><i class="fa-solid fa-arrows-left-right-to-line" aria-hidden="true"></i> Cliente × servidor</span></div>
+            <div class="canvas-wrap"><canvas class="transport-handshake-canvas" id="transportHandshakeCanvas" width="1050" height="620" role="img" aria-label="Comparação interativa entre o handshake de três etapas do TCP e o envio sem handshake do UDP.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls transport-mode-controls">
+              <button class="control-button active" type="button" data-transport="tcp"><i class="fa-solid fa-link" aria-hidden="true"></i> TCP: com acordo</button>
+              <button class="control-button" type="button" data-transport="udp"><i class="fa-solid fa-bolt" aria-hidden="true"></i> UDP: envio direto</button>
+              <button class="control-button" type="button" id="nextHandshakeStep"><i class="fa-solid fa-forward-step" aria-hidden="true"></i> Próxima etapa</button>
+              <button class="control-button" type="button" id="playHandshake"><i class="fa-solid fa-play" aria-hidden="true"></i> Reproduzir</button>
+              <button class="control-button" type="button" id="resetHandshake"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Reiniciar</button>
+            </div>
+            <p class="canvas-caption" id="handshakeCaption"><strong>TCP preparado:</strong> ainda não há conexão. O cliente iniciará o acordo antes de enviar os dados da aplicação.</p>
+          </div>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span><div><strong>A conexão não é um cabo exclusivo.</strong> Ela é um estado lógico mantido nos dois computadores. O handshake TCP também não é login nem criptografia: autenticação e TLS são acordos diferentes, feitos em outra camada.</div></div>
+        </section>
+
+        <section class="section" id="unicast-multicast">
+          <p class="eyebrow">UM PARA UM · UM PARA MUITOS</p>
+          <h2>Multicast evita que a origem envie uma cópia para cada participante.</h2>
+          <p class="lead">No unicast, cada destinatário recebe um fluxo individual. No multicast IP, os receptores entram em um grupo e a rede replica o datagrama somente onde os caminhos se separam.</p>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Unicast × multicast</h3><p>Imagine a mesma aula ao vivo chegando a três salas de uma rede institucional.</p></div><span class="simulation-badge"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> Distribuição</span></div>
+            <div class="canvas-wrap"><canvas class="multicast-canvas" id="multicastCanvas" width="1050" height="650" role="img" aria-label="Comparação entre três transmissões unicast e uma transmissão UDP multicast replicada pela rede para membros de um grupo.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls distribution-controls">
+              <button class="control-button active" type="button" data-distribution="unicast"><i class="fa-solid fa-user" aria-hidden="true"></i> Unicast: uma cópia por receptor</button>
+              <button class="control-button" type="button" data-distribution="multicast"><i class="fa-solid fa-users" aria-hidden="true"></i> Multicast: uma cópia para o grupo</button>
+              <button class="control-button" type="button" id="playDistribution"><i class="fa-solid fa-play" aria-hidden="true"></i> Enviar</button>
+            </div>
+            <p class="canvas-caption" id="multicastCaption"><strong>Unicast:</strong> a origem mantém três comunicações independentes e envia três cópias do mesmo conteúdo.</p>
+          </div>
+
+          <div class="concept-grid multicast-concepts">
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-users" aria-hidden="true"></i> GRUPO</span><h3>Recebe quem participa</h3><p>Os receptores interessados entram em um endereço de grupo multicast. Um dispositivo que não participa do grupo não deve receber a transmissão.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> REPLICAÇÃO</span><h3>A rede copia nos pontos certos</h3><p>A origem envia um datagrama. Roteadores e switches compatíveis replicam o tráfego onde os caminhos para os membros se dividem.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-building-shield" aria-hidden="true"></i> SUPORTE</span><h3>Depende da infraestrutura</h3><p>Multicast precisa ser habilitado e administrado na rede. Ele não atravessa toda a Internet pública como uma conexão Web comum.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i> UDP + IP</span><h3>Não é um recurso do TCP</h3><p>TCP cria conexões ponto a ponto. Multicast normalmente transporta datagramas UDP sobre o mecanismo de grupos oferecido pelo IP.</p></article>
+          </div>
+
+          <div class="callout latency-warning"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>Multicast não significa “transmitir para todo mundo”.</strong> Isso seria mais próximo de broadcast. No multicast, a mensagem é destinada a um grupo específico, e somente os membros interessados participam.</div></div>
+        </section>
+
+        <section class="section" id="comparacao">
+          <p class="eyebrow">RESUMO PARA DECIDIR</p>
+          <h2>A natureza dos dados indica o transporte.</h2>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>TCP</th><th>UDP</th></tr></thead>
+            <tbody>
+              <tr><td>Há acordo antes dos dados?</td><td>Sim. A conexão começa com handshake.</td><td>Não há handshake do UDP.</td></tr>
+              <tr><td>Como os dados aparecem?</td><td>Como um fluxo contínuo de bytes.</td><td>Como mensagens independentes: datagramas.</td></tr>
+              <tr><td>O transporte recupera perdas?</td><td>Sim, confirma e retransmite para entregar em ordem.</td><td>Não. O protocolo superior decide se e como recuperar.</td></tr>
+              <tr><td>Como os participantes se relacionam?</td><td>Uma conexão entre dois pontos.</td><td>Pode ser unicast e, com suporte da rede IP, multicast ou broadcast.</td></tr>
+              <tr><td>Quando costuma fazer sentido?</td><td>Quando integridade e ordem são essenciais.</td><td>Quando mensagens são independentes, tempo é crítico ou um protocolo superior adiciona garantias.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="proximos-protocolos">
+          <p class="eyebrow">MAPA PARA AS PRÓXIMAS AULAS</p>
+          <h2>TCP e UDP são a estrada; os protocolos de aplicação definem a conversa.</h2>
+          <p class="lead">HTTP, WebSocket, MQTT e DNS não competem diretamente com TCP ou UDP. Eles ficam acima do transporte e escolhem a base adequada para suas mensagens.</p>
+
+          <div class="protocol-map">
+            <article class="protocol-map-card tcp-path"><span class="protocol-map-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span><div><h3>HTTP/1.1 e HTTP/2</h3><p>Normalmente usam TCP. Quando há HTTPS, o TLS protege a comunicação acima da conexão TCP.</p><span class="protocol-layer-line">HTTP → TLS → TCP → IP</span></div></article>
+            <article class="protocol-map-card udp-path"><span class="protocol-map-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><div><h3>HTTP/3 e QUIC</h3><p>HTTP/3 usa QUIC, construído sobre UDP. O QUIC acrescenta conexão, segurança, confiabilidade por stream e controle de congestionamento.</p><span class="protocol-layer-line">HTTP/3 → QUIC → UDP → IP</span></div></article>
+            <article class="protocol-map-card tcp-path"><span class="protocol-map-icon"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i></span><div><h3>WebSocket</h3><p>Começa com um handshake HTTP e mantém comunicação bidirecional. O WebSocket clássico funciona sobre TCP.</p><span class="protocol-layer-line">WebSocket → TCP → IP</span></div></article>
+            <article class="protocol-map-card tcp-path"><span class="protocol-map-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span><div><h3>MQTT</h3><p>O MQTT convencional normalmente usa TCP e também pode passar por WebSocket. Seu modelo é publicar e assinar tópicos.</p><span class="protocol-layer-line">MQTT → TCP → IP</span></div></article>
+            <article class="protocol-map-card mixed-path"><span class="protocol-map-icon"><i class="fa-solid fa-book-atlas" aria-hidden="true"></i></span><div><h3>DNS</h3><p>Consultas comuns frequentemente usam UDP; o DNS também usa TCP quando necessário. A escolha faz parte das regras do próprio DNS.</p><span class="protocol-layer-line">DNS → UDP ou TCP → IP</span></div></article>
+            <article class="protocol-map-card udp-path"><span class="protocol-map-icon"><i class="fa-solid fa-video" aria-hidden="true"></i></span><div><h3>Mídia e jogos em tempo real</h3><p>Muitos protocolos usam UDP quando uma atualização recente vale mais que uma antiga. Eles podem acrescentar sequência, segurança e recuperação seletiva.</p><span class="protocol-layer-line">Protocolo de mídia/jogo → UDP → IP</span></div></article>
+          </div>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><div><strong>HTTP/3 usar UDP não torna a página “não confiável”.</strong> O QUIC implementa acima do UDP as garantias que o HTTP precisa. Essa composição de camadas aparecerá novamente na aula de HTTP, HTTPS e versões.</div></div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-aprendizado">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Se o HTTP/3 usa UDP, então o navegador pode simplesmente aceitar partes perdidas de uma página?</h2>
+          <p>Considere que UDP é apenas uma das camadas da pilha.</p>
+          <button class="control-button" type="button" id="revealUdpAnswer">Ver raciocínio</button>
+          <div class="answer" id="udpAnswer"><strong>Não.</strong> O UDP fornece os datagramas usados pelo QUIC. Acima dele, o QUIC estabelece conexão, protege a comunicação, reconhece dados e recupera perdas para cada stream. Assim, o HTTP/3 recebe o serviço confiável de que precisa sem usar o TCP.</div>
+        </section>
+
+        <section class="section" id="referencias">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p>
+          <h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card" aria-labelledby="transport-sources-title">
+              <h3 id="transport-sources-title">Referências técnicas</h3>
+              <p>Documentos oficiais usados na construção da aula.</p>
+              <ul>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener noreferrer">RFC 9293 · Transmission Control Protocol</a> — conexão, fluxo confiável e operação do TCP.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc768.html" target="_blank" rel="noopener noreferrer">RFC 768 · User Datagram Protocol</a> — definição essencial dos datagramas UDP.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc1112.html" target="_blank" rel="noopener noreferrer">RFC 1112 · IP Multicasting</a> — participação em grupos multicast IPv4.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9000.html" target="_blank" rel="noopener noreferrer">RFC 9000 · QUIC</a> — transporte seguro e confiável construído sobre UDP.</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="transport-study-title">
+              <h3 id="transport-study-title">Itens adicionais de estudo</h3>
+              <p>Atividades curtas para consolidar as relações.</p>
+              <ul>
+                <li>Abra o Wireshark e identifique as mensagens <code>SYN</code>, <code>SYN+ACK</code> e <code>ACK</code> de uma conexão TCP.</li>
+                <li>No DevTools do navegador, compare requisições negociadas como <code>h2</code> e <code>h3</code>.</li>
+                <li>Desenhe as pilhas de HTTP/2 e HTTP/3 e destaque onde TCP, QUIC e UDP aparecem.</li>
+                <li>Pesquise por que uma IPTV institucional pode usar multicast, enquanto um streaming público normalmente usa CDN e unicast.</li>
+                <li>Classifique DNS, WebSocket e MQTT por protocolo de aplicação e transporte normalmente utilizado.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="fundamentos-comunicacao.html">← Anterior: OSI e TCP/IP</a>
+          <a class="primary-button" href="dns-hospedagem-tls.html">Próxima: DNS, hospedagem e TLS →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

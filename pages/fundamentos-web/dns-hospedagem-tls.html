@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre DNS, registros, hospedagem, CDN, certificados e handshake TLS 1.3." />
+    <title>DNS, hospedagem e TLS — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero dns-hosting-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">NOMES · PUBLICAÇÃO · IDENTIDADE · CANAL SEGURO</p>
+          <h1 id="lesson-title">DNS, hospedagem e TLS: como um domínio chega à aplicação</h1>
+          <p>DNS localiza serviços por nomes. A hospedagem mantém conteúdo e aplicações disponíveis. TLS autentica a identidade apresentada e cria um canal protegido. Cada parte responde a uma pergunta diferente.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center.jpg" target="_blank" rel="noopener noreferrer">Derrick Coetzee / Wikimedia Commons, CC0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="mapa-geral">
+          <p class="eyebrow">DA URL AO SERVIÇO</p>
+          <h2>DNS responde onde conectar; hospedagem define quem atende.</h2>
+          <p class="lead">Ao abrir <code>https://www.exemplo.com/produtos</code>, o navegador separa esquema, hostname, porta implícita e caminho. Precisa resolver o nome, alcançar um endereço, negociar o canal seguro e só então trocar HTTP.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Resolução e chegada à hospedagem</h3><p>Avance da URL até CDN ou servidor de origem.</p></div><span class="simulation-badge"><i class="fa-solid fa-globe"></i> nome → serviço</span></div>
+            <div class="canvas-wrap"><canvas class="web-foundation-canvas" id="dnsHostingCanvas" width="1100" height="650" role="img" aria-label="Fluxo interativo de resolução DNS por resolvedor, root, TLD e autoritativo até CDN ou origem.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button" id="nextDnsStep" type="button"><i class="fa-solid fa-forward-step"></i> Próxima etapa</button><button class="control-button" id="resetDnsStep" type="button"><i class="fa-solid fa-arrow-rotate-left"></i> Reiniciar</button></div>
+            <p class="canvas-caption" id="dnsHostingCaption"><strong>Nome:</strong> a pessoa informa uma URL; o navegador precisa transformar o hostname em endereço utilizável.</p>
+          </div>
+          <div class="protocol-strip"><span><i class="fa-solid fa-magnifying-glass-location"></i> DNS localiza</span><span><i class="fa-solid fa-server"></i> hospedagem atende</span><span><i class="fa-solid fa-certificate"></i> certificado identifica</span><span><i class="fa-solid fa-lock"></i> TLS protege</span><span><i class="fa-solid fa-envelope-open-text"></i> HTTP conversa</span></div>
+        </section>
+
+        <section class="section" id="dns">
+          <p class="eyebrow">UM BANCO DISTRIBUÍDO E HIERÁRQUICO</p>
+          <h2>O DNS não é uma lista única de domínio e IP.</h2>
+          <p class="lead">A árvore de nomes é dividida em <strong>zonas</strong>. Servidores autoritativos respondem pelos dados publicados em uma zona. Um resolvedor recursivo trabalha pelo cliente, consulta cache e percorre referências até obter uma resposta ou erro.</p>
+          <div class="responsibility-grid">
+            <article class="responsibility-card"><i class="fa-solid fa-laptop"></i><h3>Stub resolver</h3><p>Componente local que pede ao resolvedor configurado no sistema que resolva um nome.</p></article>
+            <article class="responsibility-card"><i class="fa-solid fa-magnifying-glass"></i><h3>Resolvedor recursivo</h3><p>Busca respostas, segue delegações, valida DNSSEC quando habilitado e mantém cache conforme TTL.</p></article>
+            <article class="responsibility-card"><i class="fa-solid fa-book"></i><h3>Servidor autoritativo</h3><p>Publica dados da zona e responde com autoridade, sem procurar a resposta em toda a Internet.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-stopwatch"></i></span><div><strong>TTL é validade de cache, não prazo de propagação garantido.</strong> Ao alterar um registro, respostas antigas podem continuar válidas em caches até expirar. Reduzir TTL depois da mudança não apaga cópias já armazenadas com o valor anterior.</div></div>
+        </section>
+
+        <section class="section" id="registros">
+          <p class="eyebrow">RESOURCE RECORDS</p>
+          <h2>Cada tipo de registro declara uma relação específica.</h2>
+          <div class="record-grid">
+            <article class="record-card"><i class="fa-solid fa-4"></i><h3>A</h3><p>Associa um nome a endereço IPv4. Exemplo: <code>www → 203.0.113.20</code>.</p></article>
+            <article class="record-card"><i class="fa-solid fa-6"></i><h3>AAAA</h3><p>Associa um nome a endereço IPv6. Clientes podem preferir IPv6 quando o caminho funciona.</p></article>
+            <article class="record-card"><i class="fa-solid fa-share"></i><h3>CNAME</h3><p>Declara que um nome é alias de outro. O resolvedor continua até encontrar dados úteis.</p></article>
+            <article class="record-card"><i class="fa-solid fa-sitemap"></i><h3>NS</h3><p>Indica servidores autoritativos e participa da delegação de uma zona.</p></article>
+            <article class="record-card"><i class="fa-solid fa-envelope"></i><h3>MX</h3><p>Indica servidores que recebem e-mail para o domínio, com prioridades.</p></article>
+            <article class="record-card"><i class="fa-solid fa-align-left"></i><h3>TXT</h3><p>Carrega texto associado ao nome; é usado, entre outros fins, por políticas e verificações.</p></article>
+          </div>
+          <div class="code-window"><div class="code-window-head"><span><i class="fa-solid fa-file-lines"></i> Zona simplificada</span><span>exemplo.com.</span></div><pre><code><span class="code-value">exemplo.com.</span>      3600 IN NS    <span class="code-field">ns1.dns-provider.net.</span>
+<span class="code-value">exemplo.com.</span>       300 IN A     <span class="code-field">203.0.113.20</span>
+<span class="code-value">www.exemplo.com.</span>   300 IN CNAME <span class="code-field">site.cdn-provider.net.</span>
+<span class="code-value">exemplo.com.</span>      3600 IN MX 10 <span class="code-field">mail.exemplo.com.</span>
+<span class="code-value">exemplo.com.</span>       300 IN TXT   <span class="code-field">"verification=…"</span></code></pre></div>
+          <p class="body-copy"><strong>Um registro DNS não contém a página.</strong> Ele publica dados de descoberta. O endereço obtido pode representar um proxy que usa SNI, ALPN e o header <code>Host</code> para escolher qual site atender entre muitos.</p>
+        </section>
+
+        <section class="section" id="hospedagem">
+          <p class="eyebrow">ONDE A APLICAÇÃO EXECUTA</p>
+          <h2>Hospedar é combinar computação, armazenamento, rede e operação.</h2>
+          <table class="comparison">
+            <thead><tr><th>Modelo</th><th>O que recebe</th><th>Vantagem</th><th>Responsabilidade que permanece</th></tr></thead>
+            <tbody>
+              <tr><td>Hospedagem compartilhada</td><td>Arquivos e runtime em infraestrutura dividida.</td><td>Simplicidade e custo inicial baixo.</td><td>Aplicação, dados, atualização suportada e configuração publicada.</td></tr>
+              <tr><td>VPS / máquina virtual</td><td>Sistema operacional virtual com maior controle.</td><td>Flexibilidade de runtime e rede.</td><td>Patches, hardening, backup, observabilidade e capacidade.</td></tr>
+              <tr><td>Plataforma gerenciada</td><td>Código, container ou build.</td><td>Automatiza deploy, TLS, escala e parte da operação.</td><td>Arquitetura, custo, limites, segurança da aplicação e portabilidade.</td></tr>
+              <tr><td>Serverless</td><td>Funções ou serviços acionados por eventos.</td><td>Escala sob demanda e menos servidor visível.</td><td>Timeouts, estado externo, cold start, limites e observabilidade distribuída.</td></tr>
+              <tr><td>Site estático + CDN</td><td>HTML, CSS, JavaScript e mídia imutável.</td><td>Cache amplo, baixa superfície e alcance global.</td><td>Build, invalidação, headers, APIs e conteúdo dinâmico.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-cloud"></i></span><div><strong>Cloud não elimina servidores.</strong> Ela muda como capacidade é provisionada, cobrada e operada. “Serverless” significa que a equipe não gerencia diretamente os servidores de execução — o provedor continua usando infraestrutura física.</div></div>
+        </section>
+
+        <section class="section" id="tls">
+          <p class="eyebrow">TLS 1.3</p>
+          <h2>Antes do HTTP protegido, as pontas estabelecem identidade e chaves.</h2>
+          <p class="lead">TLS negocia algoritmos, autentica o servidor normalmente por certificado, realiza acordo de chaves e deriva segredos de tráfego. A aplicação recebe um canal com confidencialidade e integridade, mas continua responsável por autenticação de usuário, autorização e segurança do código.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Handshake TLS simplificado</h3><p>Selecione cada estágio para construir o canal HTTPS.</p></div><span class="simulation-badge"><i class="fa-solid fa-lock"></i> TLS 1.3</span></div>
+            <div class="canvas-wrap tls-canvas-wrap"><canvas class="web-foundation-canvas" id="tlsTrustCanvas" width="1100" height="670" role="img" aria-label="Handshake TLS simplificado com ClientHello, certificado, derivação de chaves e HTTP cifrado.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" data-tls-stage="0">1 · ClientHello</button><button class="control-button" type="button" data-tls-stage="1">2 · Certificado</button><button class="control-button" type="button" data-tls-stage="2">3 · Chaves</button><button class="control-button" type="button" data-tls-stage="3">4 · HTTP protegido</button></div>
+            <p class="canvas-caption" id="tlsTrustCaption"><strong>ClientHello:</strong> cliente propõe parâmetros criptográficos e normalmente informa SNI e ALPN para selecionar site e protocolo.</p>
+          </div>
+          <ol class="flow-list">
+            <li><strong>ClientHello:</strong> anuncia versões, conjuntos criptográficos, material de acordo de chave e extensões como SNI e ALPN.</li>
+            <li><strong>ServerHello:</strong> o servidor seleciona parâmetros e envia seu material; as partes já podem derivar segredos do handshake.</li>
+            <li><strong>Certificado e prova:</strong> o servidor apresenta a cadeia e prova possuir a chave privada correspondente.</li>
+            <li><strong>Validação:</strong> cliente verifica hostname, datas, cadeia até uma raiz confiável, restrições e situação aplicável.</li>
+            <li><strong>Finished:</strong> as pontas autenticam o handshake e passam a usar chaves de tráfego.</li>
+            <li><strong>HTTP:</strong> a troca da aplicação segue dentro do canal protegido; ALPN indica HTTP/1.1, HTTP/2 ou outro protocolo negociado.</li>
+          </ol>
+        </section>
+
+        <section class="section" id="certificados">
+          <p class="eyebrow">O QUE O CADEADO SIGNIFICA</p>
+          <h2>Certificado liga uma identidade a uma chave — não atesta boas intenções.</h2>
+          <div class="decision-grid">
+            <article class="decision-card"><i class="fa-solid fa-id-card"></i><h3>Identidade</h3><p>O navegador verifica se o hostname solicitado aparece nos nomes autorizados pelo certificado.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-link"></i><h3>Cadeia</h3><p>Certificados intermediários conectam o certificado do site a uma autoridade raiz confiada pelo cliente.</p></article>
+            <article class="decision-card"><i class="fa-solid fa-calendar-check"></i><h3>Ciclo de vida</h3><p>Emissão, renovação e revogação precisam ser automatizadas e monitoradas; ACME permite automatizar controle de domínio.</p></article>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>HTTPS não torna o conteúdo verdadeiro ou inofensivo.</strong> Um site de phishing também pode ter certificado válido para o domínio que o atacante controla. TLS afirma com quem o canal foi estabelecido e protege o trânsito; confiança no serviço exige outras evidências.</div></div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-dns-tls">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Você alterou o registro A, mas algumas pessoas ainda chegam ao servidor antigo. A alteração “não propagou”?</h2>
+          <button class="control-button" type="button" data-reveal="dnsTlsAnswer">Ver raciocínio</button>
+          <div class="answer" id="dnsTlsAnswer"><strong>Pode ser cache válido.</strong> Resolvedores e clientes que receberam a resposta anterior podem reutilizá-la até o TTL expirar. Confira a zona autoritativa, os TTLs antigos, diferentes resolvedores e se existe CNAME ou CDN no caminho. Migrações seguras mantêm os dois destinos preparados durante a janela.</div>
+        </section>
+
+        <section class="section" id="referencias-dns-tls">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p><h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências técnicas</h3><p>Especificações de DNS, certificados e TLS.</p><ul>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener noreferrer">RFC 1034 · Domain Names — Concepts and Facilities</a>.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc1035.html" target="_blank" rel="noopener noreferrer">RFC 1035 · Domain Names — Implementation and Specification</a>.</li>
+              <li><a href="https://www.iana.org/domains/root/servers" target="_blank" rel="noopener noreferrer">IANA · Root Servers</a> — operadores e endereços do sistema raiz.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9846.html" target="_blank" rel="noopener noreferrer">RFC 9846 · TLS 1.3</a> — especificação consolidada publicada em 2026.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc5280.html" target="_blank" rel="noopener noreferrer">RFC 5280 · PKIX Certificate and CRL Profile</a> — certificados e caminhos de validação.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc8555.html" target="_blank" rel="noopener noreferrer">RFC 8555 · ACME</a> — automação de certificados.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Experimentos de publicação e confiança.</p><ul>
+              <li>Use <code>Resolve-DnsName -Type A exemplo.com</code> e repita com <code>AAAA</code>, <code>NS</code> e <code>MX</code>.</li>
+              <li>Compare a resposta do resolvedor local com <code>Resolve-DnsName exemplo.com -Server 1.1.1.1</code>.</li>
+              <li>Abra os detalhes do certificado no navegador e localize SAN, emissor, validade e cadeia.</li>
+              <li>Pesquise DNSSEC, DNS over HTTPS e DNS over TLS e separe autenticidade de transporte.</li>
+              <li>Planeje uma migração de IP com TTL, período de sobreposição, rollback e verificação.</li>
+            </ul></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="udp-datagramas.html">← Anterior: TCP × UDP</a><a class="primary-button" href="http-https-versoes.html">Próxima: HTTP, HTTPS e versões →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

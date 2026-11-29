@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula sobre Git, histórico, branches, pull requests e colaboração em equipe." />
+    <title>Git e colaboração — Programação para Internet</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">7.1–7.2 · INFRAESTRUTURA E CLOUD</p>
+          <h1 id="lesson-title">Git registra decisões; colaboração transforma histórico em produto.</h1>
+          <p>Versionar não é apenas guardar arquivos: é tornar mudanças compreensíveis, revisáveis e recuperáveis.</p>
+        </div>
+      </section>
+      <article class="article">
+        <section class="section">
+          <p class="eyebrow">UM HISTÓRICO QUE EXPLICA</p>
+          <h2>Uma boa mudança conta o que aconteceu e por quê.</h2>
+          <p class="lead">Git organiza versões como uma sequência de commits. Cada commit deve representar uma intenção pequena e coerente, para que a equipe consiga revisar, testar, recuperar e aprender com o caminho percorrido.</p>
+          <div class="infrastructure-grid">
+            <article><i class="fa-solid fa-clock-rotate-left"></i><h3>Histórico</h3><p>Commits preservam estados do trabalho e relacionam uma alteração à sua finalidade.</p></article><article><i class="fa-solid fa-code-branch"></i><h3>Branches</h3><p>Ramos isolam uma tarefa sem interromper a versão estável usada pela equipe.</p></article><article><i class="fa-solid fa-code-pull-request"></i><h3>Revisão</h3><p>Pull requests criam espaço para discutir impacto, qualidade e critérios de aceite.</p></article>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">PRÁTICA COM CONTEXTO</p>
+          <h2>Faça a mudança pequena, verifique-a e compartilhe o contexto.</h2>
+          <ol class="infrastructure-steps">
+            <li><strong>Atualize seu ponto de partida.</strong> Antes de iniciar, sincronize a branch local com a referência compartilhada.</li><li><strong>Crie uma branch por objetivo.</strong> O nome deve indicar a tarefa, como <code>feat/menu-cloud</code>.</li><li><strong>Registre commits atômicos.</strong> Evite misturar refatoração, correção e funcionalidade sem relação.</li><li><strong>Abra um pull request.</strong> Explique o problema, a solução, como testar e os riscos conhecidos.</li>
+          </ol>
+          <pre class="infra-command"><code>git switch main
+git pull --ff-only
+git switch -c feat/menu-cloud
+git add pages/infraestrutura-cloud
+git commit -m "feat: adiciona trilha de infraestrutura e cloud"
+git push -u origin feat/menu-cloud</code></pre>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">DECISÕES RESPONSÁVEIS</p>
+          <h2>Ferramentas ajudam, mas convenções evitam ruído.</h2>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-people-group"></i></span><div><strong>Não use a branch principal como espaço de experimento.</strong> Proteja-a com revisão e verificações automáticas. Branches curtas reduzem conflitos e permitem integração frequente.</div></div>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>Por que importa</th></tr></thead>
+            <tbody><tr><td>Esta alteração tem uma única intenção?</td><td>Commits pequenos tornam revisão, reversão e rastreabilidade mais seguras.</td></tr><tr><td>Outra pessoa sabe como validar?</td><td>O pull request deve registrar contexto, testes e impacto esperado.</td></tr><tr><td>O comentário explica o impacto?</td><td>Revisão respeitosa melhora o produto e o aprendizado da equipe.</td></tr></tbody>
+          </table>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="../historia-padroes/mpa-spa-pwa.html">← Anterior: MPA, SPA e PWA</a>
+          <a class="primary-button" href="docker-compose.html">Próxima: Docker e Compose →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

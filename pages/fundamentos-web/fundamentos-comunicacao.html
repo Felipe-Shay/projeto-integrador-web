@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa e aprofundada sobre os modelos OSI e TCP/IP, suas camadas e o encapsulamento de dados." />
+    <title>Modelos OSI e TCP/IP — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">MÓDULO · FUNDAMENTOS DA WEB</p>
+          <h1 id="lesson-title">OSI e TCP/IP: a viagem em camadas</h1>
+          <p>Uma mensagem parece atravessar a Internet de uma só vez. Por baixo da interface, porém, diferentes camadas cooperam para representar, transportar, endereçar e transmitir os dados.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0" target="_blank" rel="noopener noreferrer">Kevin Ache / Unsplash</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="por-que-camadas">
+          <p class="eyebrow">O PROBLEMA</p>
+          <h2>Uma rede precisa resolver vários problemas ao mesmo tempo.</h2>
+          <p class="lead">Para enviar uma mensagem, é preciso definir o significado da conversa, identificar o programa de destino, localizar a máquina, escolher o próximo caminho e transformar dados em sinais. Separar essas responsabilidades em camadas torna o sistema compreensível e permite trocar uma tecnologia sem reconstruir todas as outras.</p>
+          <div class="callout"><span class="callout-icon" aria-hidden="true">i</span><div><strong>Uma analogia útil:</strong> ao enviar uma encomenda, o produto, a embalagem, o endereço, a transportadora e a estrada resolvem problemas diferentes. Na rede, cada camada recebe um serviço da camada inferior e oferece um serviço para a superior.</div></div>
+          <div class="concept-grid">
+            <article class="concept-card"><span class="number">ABSTRAÇÃO</span><h3>Esconder complexidade</h3><p>Uma aplicação pode usar HTTP sem saber se o primeiro enlace é Wi‑Fi, Ethernet ou fibra óptica.</p></article>
+            <article class="concept-card"><span class="number">INTEROPERABILIDADE</span><h3>Combinar tecnologias</h3><p>Equipamentos e programas de fabricantes diferentes conseguem conversar quando implementam os mesmos protocolos.</p></article>
+            <article class="concept-card"><span class="number">EVOLUÇÃO</span><h3>Trocar partes</h3><p>Uma rede pode migrar de cabo para Wi‑Fi ou de IPv4 para IPv6 preservando grande parte das camadas superiores.</p></article>
+            <article class="concept-card"><span class="number">DIAGNÓSTICO</span><h3>Localizar falhas</h3><p>“Há sinal?”, “existe endereço IP?” e “a porta está aberta?” investigam níveis diferentes do problema.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="modelo-osi">
+          <p class="eyebrow">MODELO DE REFERÊNCIA OSI</p>
+          <h2>Sete lentes para observar uma comunicação.</h2>
+          <p class="lead">O modelo OSI foi criado como uma referência para organizar padrões de interconexão. Ele não é uma receita obrigatória de implementação. Seu valor didático está em separar sete responsabilidades e fornecer uma linguagem comum para explicar redes.</p>
+          <table class="comparison">
+            <thead><tr><th>Nº</th><th>Camada</th><th>Pergunta que responde</th><th>Exemplos e conceitos</th></tr></thead>
+            <tbody>
+              <tr><td>7</td><td>Aplicação</td><td>Qual serviço de rede o programa deseja usar?</td><td>HTTP, DNS, SMTP, MQTT</td></tr>
+              <tr><td>6</td><td>Apresentação</td><td>Como representar, comprimir ou proteger os dados?</td><td>Codificação UTF‑8, JSON, JPEG, criptografia</td></tr>
+              <tr><td>5</td><td>Sessão</td><td>Como iniciar, manter e encerrar um diálogo?</td><td>Controle de sessão, checkpoints, retomada</td></tr>
+              <tr><td>4</td><td>Transporte</td><td>Como entregar dados ao processo certo, com a qualidade necessária?</td><td>TCP, UDP, portas, segmentos</td></tr>
+              <tr><td>3</td><td>Rede</td><td>Como chegar a uma máquina em outra rede?</td><td>IP, ICMP, roteamento, pacotes</td></tr>
+              <tr><td>2</td><td>Enlace</td><td>Como entregar dados no enlace atual?</td><td>Ethernet, Wi‑Fi, endereço MAC, quadros</td></tr>
+              <tr><td>1</td><td>Física</td><td>Como representar bits no meio de transmissão?</td><td>Sinal elétrico, luz, rádio, cabos e conectores</td></tr>
+            </tbody>
+          </table>
+          <p class="body-copy"><strong>A camada não é uma peça física isolada.</strong> Em uma implementação real, fronteiras podem se misturar e algumas funções atravessam mais de uma camada. O modelo serve para raciocinar sobre responsabilidades, não para obrigar todo software a possuir sete módulos separados.</p>
+        </section>
+
+        <section class="section" id="camada-fisica">
+          <p class="eyebrow">CAMADA FÍSICA NO MUNDO REAL</p>
+          <h2>A Internet também é feita de objetos, sinais e distâncias.</h2>
+          <p class="lead">A ideia de “nuvem” pode esconder a materialidade da rede. Dados cruzam cabos de cobre, fibras ópticas, enlaces de rádio e conexões por satélite. Roteadores interligam redes; estações de pouso conectam cabos oceânicos aos continentes; antenas convertem dados em ondas eletromagnéticas.</p>
+          <div class="media-gallery">
+            <figure class="media-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Wireless%20Router%20%2850841204223%29.jpg?width=1200" alt="Roteador sem fio com antenas e portas para cabos de rede" loading="lazy" />
+              <figcaption><strong>Roteador e ponto de acesso.</strong> Conecta a rede local a outras redes e oferece um enlace Wi‑Fi aos dispositivos. Foto: <a href="https://commons.wikimedia.org/wiki/File:Wireless_Router_(50841204223).jpg" target="_blank" rel="noopener noreferrer">ajay_suresh / Wikimedia Commons, CC BY 2.0</a>.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Fiber%20Optical%20Cable.jpg?width=1200" alt="Cabo de fibra óptica emitindo luz azul em sua extremidade" loading="lazy" />
+              <figcaption><strong>Fibra óptica.</strong> Pulsos luminosos transportam bits com grande capacidade e baixa perda por longas distâncias. Foto: <a href="https://commons.wikimedia.org/wiki/File:Fiber_Optical_Cable.jpg" target="_blank" rel="noopener noreferrer">Bquast / Wikimedia Commons, CC0</a>.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Submarine%20Optical%20Cables.jpg?width=1200" alt="Amostras de cabos ópticos submarinos cortados transversalmente" loading="lazy" />
+              <figcaption><strong>Cabos submarinos.</strong> Camadas de proteção envolvem fibras muito finas que conectam continentes. Foto: <a href="https://commons.wikimedia.org/wiki/File:Submarine_Optical_Cables.jpg" target="_blank" rel="noopener noreferrer">Lonnie Hagadorn / Wikimedia Commons</a>.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="https://api.starlink.com/public-files/home_hero_m.jpg" alt="Antena residencial Starlink instalada em um telhado e apontada para o céu" loading="lazy" />
+              <figcaption><strong>Enlace por satélite.</strong> O terminal se comunica por rádio com satélites em órbita, que encaminham o tráfego até a infraestrutura terrestre. Imagem: <a href="https://starlink.com/map" target="_blank" rel="noopener noreferrer">Starlink</a>.</figcaption>
+            </figure>
+          </div>
+          <div class="explore-grid">
+            <a class="explore-link" href="https://www.submarinecablemap.com/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-water" aria-hidden="true"></i></span><span><strong>Mapa dos cabos submarinos</strong><small>Explore sistemas, extensões e pontos de aterragem no mapa interativo da TeleGeography.</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="explore-link" href="https://satellitemap.space/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-satellite" aria-hidden="true"></i></span><span><strong>Starlink em tempo real</strong><small>Acompanhe a posição dos satélites Starlink em um mapa interativo atualizado.</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="explore-link" href="https://starlink.com/map" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span><span><strong>Mapa oficial de disponibilidade</strong><small>Compare a posição dos satélites com a disponibilidade comercial apresentada pela Starlink.</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+          <div class="callout"><span class="callout-icon" aria-hidden="true">!</span><div><strong>Mapa não é o território.</strong> As linhas do mapa de cabos são representações estilizadas; não indicam com precisão a posição do cabo no fundo do oceano. Da mesma forma, um rastreador orbital estima posições a partir de dados orbitais e não representa, sozinho, o caminho exato de uma conexão.</div></div>
+        </section>
+
+        <section class="section" id="orbitas-satelites">
+          <p class="eyebrow">ÓRBITAS E COMUNICAÇÃO</p>
+          <h2>Mais alto enxerga mais. Mais baixo responde mais rápido.</h2>
+          <p class="lead">A altitude de um satélite muda três aspectos ao mesmo tempo: a velocidade com que ele parece cruzar o céu, a porção da Terra que consegue enxergar e o tempo que o sinal passa viajando. Use o laboratório para comparar uma órbita baixa semelhante às usadas pela Starlink, uma órbita média e uma órbita geoestacionária.</p>
+
+          <div class="diagram-card orbit-lab">
+            <div class="diagram-header">
+              <div>
+                <h3>Laboratório orbital · LEO, MEO e GEO</h3>
+                <p>Alterne a órbita e acompanhe o satélite, o ponto no solo e o horizonte visível.</p>
+              </div>
+              <span class="simulation-badge"><i class="fa-solid fa-satellite" aria-hidden="true"></i> Simulação física</span>
+            </div>
+            <div class="canvas-wrap orbit-canvas-wrap">
+              <canvas class="orbit-canvas" id="orbitCanvas" width="1100" height="720" role="img" aria-label="Globo terrestre animado comparando satélites em órbitas LEO, MEO e GEO, com velocidades angular, linear orbital e de escape, cobertura e atraso de propagação.">Seu navegador não suporta canvas.</canvas>
+            </div>
+            <div class="diagram-controls orbit-controls" aria-label="Escolha uma órbita para comparar">
+              <button class="control-button active" type="button" data-orbit="leo"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> LEO · tipo Starlink</button>
+              <button class="control-button" type="button" data-orbit="meo"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> MEO · navegação</button>
+              <button class="control-button" type="button" data-orbit="geo"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> GEO · geoestacionária</button>
+              <button class="control-button orbit-pause" type="button" id="toggleOrbitAnimation"><i class="fa-solid fa-pause" aria-hidden="true"></i> Pausar</button>
+            </div>
+            <div class="orbit-readout" aria-live="polite">
+              <div class="orbit-metric"><span>Altitude</span><strong id="orbitAltitude">550 km</strong><small>acima da superfície</small></div>
+              <div class="orbit-metric"><span>Período orbital</span><strong id="orbitPeriod">95,5 min</strong><small>uma volta completa</small></div>
+              <div class="orbit-metric"><span>Velocidade angular</span><strong id="orbitAngular">0,0628°/s</strong><small>em relação ao centro da Terra</small></div>
+              <div class="orbit-metric"><span>Velocidade linear</span><strong id="orbitLinear">7,59 km/s</strong><small>órbita circular nessa altitude</small></div>
+              <div class="orbit-metric escape-metric"><span>Velocidade de escape</span><strong id="orbitEscape">10,73 km/s</strong><small>mínima para não retornar à Terra</small></div>
+              <div class="orbit-metric"><span>Terra visível</span><strong id="orbitCoverage">4,0%</strong><small>limite geométrico até o horizonte</small></div>
+              <div class="orbit-metric"><span>RTT vertical mínimo</span><strong id="orbitLatency">7,3 ms</strong><small>somente propagação no vácuo</small></div>
+            </div>
+            <p class="canvas-caption" id="orbitCaption"><strong>LEO · órbita terrestre baixa:</strong> o satélite completa a volta muito mais rápido que a rotação da Terra e deixa de enxergar uma região em poucos minutos. A continuidade depende de vários satélites e da troca automática da conexão entre eles.</p>
+          </div>
+
+          <div class="callout orbit-speed-callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></span><div><strong>Velocidade linear orbital não é velocidade de escape.</strong> Em uma órbita circular, o satélite está continuamente “caindo ao redor” da Terra com <code>v = √(μ/r)</code>. Para escapar sem retornar, precisaria atingir pelo menos <code>vₑ = √(2μ/r)</code> naquela altitude — aproximadamente <code>√2</code> vezes a velocidade orbital circular, desconsiderando atmosfera e propulsão posterior.</div></div>
+
+          <div class="concept-grid orbit-concepts">
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-down-long" aria-hidden="true"></i> ÓRBITA MAIS BAIXA</span><h3>Menor caminho, menor atraso</h3><p>Um sinal percorre uma distância menor até um LEO. A resposta pode chegar mais rápido, mas cada satélite cobre uma área menor e atravessa o céu rapidamente. Para manter serviço contínuo, a constelação precisa de muitos satélites, sobreposição de cobertura e handovers.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-up-long" aria-hidden="true"></i> ÓRBITA MAIS ALTA</span><h3>Maior horizonte, maior atraso</h3><p>De uma órbita alta, o horizonte fica mais distante e um único satélite enxerga uma fração maior do globo. Em compensação, cada mensagem percorre um caminho muito maior e a latência de propagação cresce mesmo antes de considerar a Internet terrestre.</p></article>
+          </div>
+
+          <table class="comparison orbit-table">
+            <thead><tr><th>Órbita</th><th>Exemplo didático</th><th>Comportamento aparente</th><th>Consequência para a rede</th></tr></thead>
+            <tbody>
+              <tr><td>LEO</td><td>550 km · semelhante à altitude informada pela Starlink</td><td>Uma volta em cerca de 95 minutos; cruza o céu e muda de região atendida.</td><td>Baixo atraso de propagação, cobertura individual menor e necessidade de constelação e handover.</td></tr>
+              <tr><td>MEO</td><td>20.200 km · referência próxima às órbitas do GPS</td><td>Uma volta em aproximadamente 12 horas.</td><td>Compromisso entre cobertura, quantidade de satélites e latência; muito usada em navegação.</td></tr>
+              <tr><td>GEO</td><td>35.786 km sobre o equador</td><td>Completa uma volta no mesmo tempo da rotação terrestre e parece parada no céu.</td><td>Grande área atendida por satélite e antena fixa, porém com atraso de propagação elevado.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><div><strong>Geossíncrono não significa necessariamente geoestacionário.</strong> Para permanecer sobre o mesmo ponto do equador, o satélite precisa estar em órbita circular, equatorial, no mesmo sentido da rotação terrestre e com período igual ao dia sideral: aproximadamente 23 h 56 min. Uma órbita inclinada com o mesmo período é geossíncrona, mas o satélite se move no céu.</div></div>
+          <div class="callout latency-warning"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span><div><strong>O valor do laboratório não é uma promessa de ping.</strong> O “RTT vertical mínimo” considera apenas quatro travessias da altitude — terminal → satélite → solo e o caminho de volta — à velocidade da luz no vácuo. Uma conexão real usa trajetos inclinados e ainda soma fibra, roteamento, processamento, filas, retransmissões e protocolos.</div></div>
+        </section>
+
+        <section class="section" id="tcp-ip">
+          <p class="eyebrow">PILHA TCP/IP</p>
+          <h2>A arquitetura prática da Internet.</h2>
+          <p class="lead">TCP/IP é uma suíte de protocolos construída e evoluída a partir de redes reais. Em vez das sete divisões do OSI, costuma ser apresentada em quatro camadas. O nome destaca dois protocolos centrais, mas a suíte inclui muitos outros.</p>
+          <div class="concept-grid">
+            <article class="concept-card"><span class="number">APLICAÇÃO</span><h3>Serviços usados pelos programas</h3><p>Reúne funções das camadas superiores do OSI. Exemplos: HTTP, DNS, SMTP, SSH e MQTT.</p></article>
+            <article class="concept-card"><span class="number">TRANSPORTE</span><h3>Comunicação entre processos</h3><p>TCP oferece fluxo confiável e ordenado; UDP oferece datagramas com menos controle e menor overhead.</p></article>
+            <article class="concept-card"><span class="number">INTERNET</span><h3>Comunicação entre redes</h3><p>IP endereça e encaminha datagramas. A entrega é de melhor esforço: o próprio IP não promete chegada, ordem ou ausência de duplicação.</p></article>
+            <article class="concept-card"><span class="number">ACESSO À REDE</span><h3>O enlace em uso</h3><p>Cuida da comunicação local e da transmissão: Ethernet, Wi‑Fi, quadros, interfaces e meios físicos.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon" aria-hidden="true">!</span><div><strong>TCP/IP não significa que toda aplicação usa TCP.</strong> DNS pode usar UDP ou TCP; HTTP/3 usa QUIC sobre UDP. “Pilha TCP/IP” é o nome histórico da arquitetura, não uma exigência de transporte único.</div></div>
+        </section>
+
+        <section class="section" id="correspondencia">
+          <p class="eyebrow">CORRESPONDÊNCIA</p>
+          <h2>OSI explica; TCP/IP organiza a Internet real.</h2>
+          <p class="lead">Selecione uma camada TCP/IP. O diagrama destaca as camadas OSI cujas responsabilidades são aproximadamente relacionadas. A correspondência é didática — não existe uma equivalência perfeita, especialmente nas camadas superiores.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Diagrama interativo · OSI × TCP/IP</h3><p>Explore as responsabilidades, as unidades de dados e exemplos de protocolos.</p></div></div>
+            <div class="canvas-wrap"><canvas id="layersCanvas" width="960" height="620" role="img" aria-label="Correspondência interativa entre as sete camadas do modelo OSI e as quatro camadas da pilha TCP IP.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls" id="layerControls" aria-label="Selecione uma camada TCP IP"></div>
+            <p class="canvas-caption" id="layerCaption"><strong>Aplicação:</strong> concentra os serviços consumidos pelos programas e, no modelo TCP/IP, absorve boa parte das funções de aplicação, apresentação e sessão do OSI.</p>
+          </div>
+          <table class="comparison">
+            <thead><tr><th>TCP/IP</th><th>Relação aproximada com OSI</th><th>Unidade de dados</th><th>Identificador importante</th></tr></thead>
+            <tbody>
+              <tr><td>Aplicação</td><td>Aplicação + Apresentação + Sessão</td><td>Dados ou mensagem</td><td>URL, nome de domínio, tipo de conteúdo</td></tr>
+              <tr><td>Transporte</td><td>Transporte</td><td>Segmento TCP ou datagrama UDP</td><td>Porta de origem e destino</td></tr>
+              <tr><td>Internet</td><td>Rede</td><td>Pacote/datagrama IP</td><td>Endereço IP</td></tr>
+              <tr><td>Acesso à rede</td><td>Enlace + Física</td><td>Quadro e bits</td><td>Endereço do enlace, interface e sinal</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="encapsulamento">
+          <p class="eyebrow">ENCAPSULAMENTO</p>
+          <h2>Cada camada coloca sua informação em volta dos dados.</h2>
+          <p class="lead">Ao descer pela pilha, cada protocolo acrescenta metadados necessários ao seu trabalho. Esse processo é chamado <strong>encapsulamento</strong>. No destino ocorre a desencapsulação: cada camada interpreta e remove seu cabeçalho antes de entregar o conteúdo à camada superior.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Monte o pacote</h3><p>Adicione os “envelopes” e acompanhe como a unidade de dados muda de nome.</p></div></div>
+            <div class="canvas-wrap"><canvas id="encapsulationCanvas" width="960" height="520" role="img" aria-label="Animação do encapsulamento de dados pelas camadas aplicação, transporte, Internet e acesso à rede.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" id="nextEnvelope">+ Adicionar camada</button><button class="control-button" type="button" id="playEncapsulation">▶ Ver sequência</button><button class="control-button" type="button" id="resetEncapsulation">↺ Reiniciar</button></div>
+            <p class="canvas-caption" id="encapsulationCaption"><strong>Dados da aplicação:</strong> a mensagem original ainda não possui informações de transporte ou endereçamento IP.</p>
+          </div>
+          <ol class="flow-list">
+            <li><strong>A aplicação produz dados.</strong> Pode ser uma mensagem HTTP, uma consulta DNS ou outro conteúdo definido por um protocolo de aplicação.</li>
+            <li><strong>O transporte acrescenta portas e controle.</strong> No TCP, também entram números de sequência, confirmações e flags; a unidade é normalmente chamada de segmento.</li>
+            <li><strong>O IP acrescenta endereços lógicos.</strong> O pacote passa a carregar IP de origem e destino, além de campos usados no encaminhamento.</li>
+            <li><strong>O enlace prepara o próximo salto.</strong> Um quadro Ethernet ou Wi‑Fi recebe cabeçalho e verificação para cruzar apenas o enlace atual.</li>
+            <li><strong>A camada física transmite bits.</strong> A interface converte o quadro em sinais; a forma do sinal pode mudar a cada trecho do caminho.</li>
+          </ol>
+        </section>
+
+        <section class="section" id="dns-rotas">
+          <p class="eyebrow">DNS E ROTEAMENTO</p>
+          <h2>Primeiro encontramos o endereço. Depois encontramos um caminho.</h2>
+          <p class="lead">DNS e roteamento participam da mesma viagem, mas resolvem problemas diferentes. O <strong>DNS traduz um nome</strong>, como <code>www.exemplo.com</code>, para um endereço IP. Com esse IP em mãos, <strong>roteadores encaminham pacotes</strong> salto a salto até a rede de destino.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Do domínio ao servidor</h3><p>Execute as duas etapas separadamente e observe a responsabilidade de cada sistema.</p></div></div>
+            <div class="canvas-wrap"><canvas id="dnsRouteCanvas" width="960" height="580" role="img" aria-label="Animação mostrando uma consulta DNS e depois o encaminhamento por roteadores até o servidor de destino.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" id="resolveDns">1 · Resolver DNS</button><button class="control-button" type="button" id="traceRoute">2 · Percorrer rota</button><button class="control-button" type="button" id="playDnsRoute">▶ Executar tudo</button><button class="control-button" type="button" id="resetDnsRoute">↺ Reiniciar</button></div>
+            <p class="canvas-caption" id="dnsRouteCaption"><strong>Início:</strong> o navegador conhece o nome <code>www.exemplo.com</code>, mas ainda precisa descobrir qual endereço IP usar.</p>
+          </div>
+          <div class="concept-grid">
+            <article class="concept-card"><span class="number">DNS · CAMADA DE APLICAÇÃO</span><h3>“Qual é o endereço?”</h3><p>O resolvedor consulta servidores raiz, servidores do domínio de topo e o servidor autoritativo. O resultado pode ser armazenado em cache durante o TTL informado.</p></article>
+            <article class="concept-card"><span class="number">ROTEAMENTO · CAMADA DE INTERNET</span><h3>“Qual é o próximo salto?”</h3><p>Cada roteador consulta sua própria tabela. Entre grandes redes, anúncios BGP comunicam quais blocos IP podem ser alcançados por cada Sistema Autônomo.</p></article>
+          </div>
+          <ol class="flow-list">
+            <li><strong>Cache antes de consulta.</strong> Navegador, sistema operacional e resolvedor verificam se já possuem uma resposta DNS válida.</li>
+            <li><strong>Delegações DNS.</strong> A raiz aponta para os servidores de <code>.com</code>; o TLD aponta para o servidor autoritativo de <code>exemplo.com</code>; este devolve o registro final.</li>
+            <li><strong>O endereço não traz uma rota pronta.</strong> Saber que o servidor usa <code>203.0.113.20</code> não informa todos os equipamentos que serão atravessados.</li>
+            <li><strong>Encaminhamento salto a salto.</strong> Roteadores domésticos, provedores, pontos de troca e redes de trânsito escolhem próximos saltos usando tabelas e políticas.</li>
+            <li><strong>O caminho pode mudar.</strong> Falhas, políticas, balanceamento e engenharia de tráfego podem produzir rotas diferentes — inclusive na ida e na volta.</li>
+          </ol>
+          <div class="explore-grid">
+            <a class="explore-link" href="https://stat.ripe.net/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span><span><strong>Investigue uma rota real no RIPEstat</strong><small>Pesquise endereços IP, prefixos e Sistemas Autônomos usando dados públicos de roteamento.</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+        </section>
+
+        <section class="section" id="diagnostico">
+          <p class="eyebrow">APLICAÇÃO PRÁTICA</p>
+          <h2>As camadas ajudam a formular perguntas melhores.</h2>
+          <p class="lead">Quando “a Internet não funciona”, a frase ainda é ampla demais. Um diagnóstico orientado por camadas começa perto do meio físico e sobe até a aplicação, verificando uma hipótese por vez.</p>
+          <table class="comparison">
+            <thead><tr><th>Sintoma</th><th>Primeira camada a investigar</th><th>Pergunta útil</th><th>Ferramenta ou evidência</th></tr></thead>
+            <tbody>
+              <tr><td>Sem conexão Wi‑Fi ou cabo desconectado</td><td>Acesso à rede</td><td>A interface está ativa e associada?</td><td>Status da interface, LEDs, potência do sinal</td></tr>
+              <tr><td>Há rede local, mas não alcança outro host</td><td>Internet</td><td>Existe IP, gateway e rota válidos?</td><td><code>ipconfig</code>, <code>ping</code>, tabela de rotas</td></tr>
+              <tr><td>Host responde, serviço não abre</td><td>Transporte</td><td>A porta está acessível? Há bloqueio ou timeout?</td><td><code>Test-NetConnection</code>, firewall</td></tr>
+              <tr><td>Servidor responde com erro HTTP</td><td>Aplicação</td><td>A requisição, autenticação e regra de negócio estão corretas?</td><td>DevTools, logs, status e corpo HTTP</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section knowledge-check" id="checar">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Um roteador recebe um pacote e escolhe o próximo salto usando o endereço IP de destino. Em qual camada ele está tomando essa decisão?</h2>
+          <p>Identifique qual responsabilidade está sendo exercida: serviço da aplicação, processo, encaminhamento entre redes ou transmissão no enlace.</p>
+          <button class="control-button" type="button" id="revealAnswer">Ver raciocínio</button>
+          <div class="answer" id="answer"><strong>Camada de Internet no TCP/IP, aproximadamente a camada de Rede no OSI.</strong> O roteador lê o endereço IP e consulta sua tabela de rotas para escolher o próximo salto. Para transmitir ao próximo equipamento, ele ainda cria um novo quadro de enlace; por isso um roteador também interage com as camadas inferiores em cada interface.</div>
+        </section>
+
+        <section class="section" id="referencias">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p>
+          <h2>Referências e estudos adicionais</h2>
+          <p class="lead">Esta aula usa os modelos como ferramentas didáticas. As fontes formais abaixo ajudam a distinguir a referência OSI das especificações que definem a arquitetura da Internet.</p>
+          <div class="resources">
+            <section class="resource-card" aria-labelledby="sources-title">
+              <h3 id="sources-title">Referências técnicas</h3>
+              <p>Documentos normativos e materiais técnicos usados como base.</p>
+              <ul>
+                <li><a href="https://www.iso.org/standard/20269.html" target="_blank" rel="noopener noreferrer">ISO/IEC 7498-1</a> — modelo básico de referência para interconexão de sistemas abertos.</li>
+                <li><a href="https://www.rfc-editor.org/info/rfc1122/" target="_blank" rel="noopener noreferrer">IETF RFC 1122</a> — requisitos para hosts e as camadas de comunicação da Internet.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener noreferrer">IETF RFC 9293</a> — especificação consolidada do TCP.</li>
+                <li><a href="https://www.rfc-editor.org/info/rfc8200/" target="_blank" rel="noopener noreferrer">IETF RFC 8200</a> — especificação do IPv6.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener noreferrer">IETF RFC 1034</a> — conceitos e estruturas do Domain Name System.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc4271.html" target="_blank" rel="noopener noreferrer">IETF RFC 4271</a> — especificação do protocolo BGP-4.</li>
+                <li><a href="https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits" target="_blank" rel="noopener noreferrer">ESA · Types of orbits</a> — altitudes, períodos e características de LEO, MEO e GEO.</li>
+                <li><a href="https://ntrs.nasa.gov/api/citations/20205004141/downloads/Introduction%20to%20Orbitalaft%20Engineers%20CHARTS%20REV%20A.pdf" target="_blank" rel="noopener noreferrer">NASA · Introduction to Orbital Mechanics</a> — relações entre raio, velocidade angular e período orbital.</li>
+                <li><a href="https://starlink.com/technology" target="_blank" rel="noopener noreferrer">Starlink · Technology</a> — descrição oficial da órbita baixa e da latência da rede.</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="study-title">
+              <h3 id="study-title">Itens adicionais de estudo</h3>
+              <p>Atividades para consolidar o modelo mental antes de avançar.</p>
+              <ul>
+                <li>Leia <a href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works" target="_blank" rel="noopener noreferrer">Como a Web funciona</a> e classifique DNS, TCP e HTTP por camada.</li>
+                <li>Execute <code>ipconfig</code>, <code>ping</code> e <code>tracert</code>; descreva qual informação de camada cada comando revela.</li>
+                <li>Abra o DevTools na aba Network e escolha uma requisição. Separe o que pertence à aplicação do que é tratado pela rede e pelo transporte.</li>
+                <li>Desafio: explique por que um pacote pode atravessar Ethernet, fibra e Wi‑Fi sem que a mensagem HTTP precise ser reescrita em cada trecho.</li>
+                <li>No laboratório orbital, compare a velocidade angular de LEO e GEO. Explique por que somente o GEO acompanha um ponto fixo da Terra.</li>
+                <li>Calcule o limite de propagação de uma órbita usando <code>RTT ≈ 4 × altitude ÷ velocidade da luz</code> e depois liste os fatores que tornam o ping real maior.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="../../index.html">← Mapa do curso</a>
+          <a class="primary-button" href="udp-datagramas.html">Próxima: UDP e datagramas →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

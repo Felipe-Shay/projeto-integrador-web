@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre parsing de HTML, construção da árvore DOM, CSSOM, render tree, layout, paint, composição e ciclo de carregamento do navegador." />
+    <title>Do HTML ao DOM e aos pixels — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+    <script defer src="../../assets/js/renderizacao-dom.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero dom-render-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">HTML · PARSER · DOM · CSSOM · PIXELS</p>
+          <h1 id="lesson-title">Como o navegador transforma HTML em uma página</h1>
+          <p>O navegador não desenha as tags diretamente. Ele interpreta caracteres, produz tokens, constrói uma árvore de objetos, calcula estilos e geometria e só então produz pixels.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:First_HTML_example.png" target="_blank" rel="noopener noreferrer">Guoyunhe / Wikimedia Commons, CC BY-SA 3.0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="html-para-dom">
+          <p class="eyebrow">DO TEXTO À ESTRUTURA</p>
+          <h2>O HTML chega como caracteres; o parser produz e conecta nós.</h2>
+          <p class="lead">Depois de receber e decodificar os bytes da resposta, o navegador entrega um fluxo de caracteres ao parser HTML. O <strong>tokenizer</strong> reconhece construções como tag inicial, tag final, comentário e texto. O <strong>tree builder</strong> interpreta esses tokens segundo as regras do HTML e modifica progressivamente um objeto <code>Document</code>.</p>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Construindo a árvore DOM</h3><p>Avance pelo documento e observe quais linhas originam elementos, textos e atributos.</p></div><span class="simulation-badge"><i class="fa-solid fa-tree"></i> árvore incremental</span></div>
+            <div class="canvas-wrap dom-canvas-wrap"><canvas class="dom-tree-canvas" id="domTreeCanvas" width="1200" height="820" role="img" aria-label="Código HTML à esquerda e árvore DOM construída nó por nó à direita, passando por tokenização e construção da árvore.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls dom-lab-controls">
+              <button class="control-button" id="nextDomStep" type="button"><i class="fa-solid fa-forward-step"></i> Próximo token</button>
+              <button class="control-button" id="playDomBuild" type="button"><i class="fa-solid fa-play"></i> Construir automaticamente</button>
+              <button class="control-button" id="resetDomBuild" type="button"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+              <span class="dom-step-counter" id="domStepCounter">Etapa 1 de 7</span>
+            </div>
+            <p class="canvas-caption" id="domTreeCaption" aria-live="polite"><strong>Documento e raiz:</strong> o parser cria o <code>Document</code>, registra o <code>doctype</code> e insere o elemento <code>html</code>. O atributo <code>lang</code> pertence ao elemento; ele não se torna um filho separado.</p>
+          </div>
+
+          <ol class="flow-list">
+            <li><strong>Bytes são decodificados.</strong> O charset determina como os bytes viram caracteres. Em HTML moderno, declare <code>&lt;meta charset="UTF-8"&gt;</code> cedo no documento.</li>
+            <li><strong>O tokenizer reconhece unidades sintáticas.</strong> <code>&lt;main&gt;</code> gera um token de tag inicial; “Livros” gera caracteres; <code>&lt;/main&gt;</code> gera uma tag final.</li>
+            <li><strong>O tree builder mantém contexto.</strong> Uma pilha de elementos abertos ajuda a decidir de quem cada novo nó será filho.</li>
+            <li><strong>A árvore cresce durante o download.</strong> O navegador não precisa esperar o último byte para começar a interpretar, descobrir recursos e preparar uma primeira renderização.</li>
+          </ol>
+
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-circle-info"></i></span><div><strong>DOM significa Document Object Model.</strong> É um modelo de objetos e relações — pai, filho e irmão — acessível por APIs. A indentação ajuda humanos, mas não cria a hierarquia; são as tags, os contextos do parser e as regras da linguagem que determinam a árvore.</div></div>
+        </section>
+
+        <section class="section" id="descoberta-recursos">
+          <p class="eyebrow">O HTML É SÓ A PRIMEIRA RESPOSTA</p>
+          <h2>Ao encontrar referências, o navegador abre novas buscas por CSS, JavaScript, imagens e fontes.</h2>
+          <p class="lead">Enquanto a resposta HTML ainda está chegando, diferentes partes do navegador podem descobrir subrecursos. Cada referência é resolvida como uma URL, recebe um tipo e um iniciador e entra no sistema de <em>fetch</em>. A partir daí, o navegador verifica política de segurança e cache, escolhe uma conexão compatível e agenda a transferência.</p>
+
+          <div class="code-window resource-code-window">
+            <div class="code-window-head"><span><i class="fa-solid fa-code"></i> documento recebido de https://app.exemplo.com/loja/</span><span>referências encontradas</span></div>
+            <pre><code>&lt;link rel="stylesheet" href="/assets/app.css"&gt;
+&lt;script defer src="/assets/app.js"&gt;&lt;/script&gt;
+&lt;img src="https://cdn.exemplo.com/capa.webp" alt="Capa"&gt;
+
+<span class="code-comment">/* app.css também pode descobrir outro recurso */</span>
+@font-face { src: url("/fonts/interface.woff2"); }
+
+<span class="code-comment">// app.js pode iniciar uma busca em tempo de execução</span>
+fetch("https://api.exemplo.net/livros");</code></pre>
+          </div>
+
+          <div class="resource-initiator-grid">
+            <article><span><i class="fa-solid fa-file-code"></i></span><div><p class="eyebrow">HTML</p><h3>Parser e scanner antecipado</h3><p><code>link</code>, <code>script</code>, <code>img</code>, <code>picture</code>, mídia e outros elementos revelam URLs. Navegadores também podem usar um scanner antecipado para localizar recursos enquanto o parser principal está ocupado.</p></div></article>
+            <article><span><i class="fa-brands fa-css3-alt"></i></span><div><p class="eyebrow">CSS</p><h3>Recursos dentro das regras</h3><p><code>url()</code>, <code>@font-face</code> e <code>@import</code> podem revelar imagens, fontes e outras folhas. Esses endereços só ficam conhecidos depois que o CSS correspondente chega e é analisado.</p></div></article>
+            <article><span><i class="fa-brands fa-js"></i></span><div><p class="eyebrow">JAVASCRIPT</p><h3>Buscas decididas pelo programa</h3><p><code>fetch()</code>, módulos importados e elementos criados por script podem iniciar requisições mais tarde, de acordo com o estado da aplicação e as ações do usuário.</p></div></article>
+            <article><span><i class="fa-solid fa-gauge-high"></i></span><div><p class="eyebrow">PRIORIDADE</p><h3>Nem tudo entra na mesma fila</h3><p>Tipo, posição, visibilidade, <code>preload</code>, <code>loading="lazy"</code> e <code>fetchpriority</code> ajudam o navegador a priorizar. Os detalhes do agendamento variam entre motores.</p></div></article>
+          </div>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Da referência à origem correta</h3><p>Avance pelas etapas para ver descoberta, resolução de URL, agrupamento lógico por origem e reutilização de conexões.</p></div><span class="simulation-badge"><i class="fa-solid fa-network-wired"></i> subrecursos</span></div>
+            <div class="canvas-wrap dom-canvas-wrap"><canvas class="resource-discovery-canvas" id="resourceDiscoveryCanvas" width="1200" height="760" role="img" aria-label="Fluxo em cinco etapas mostrando referências encontradas no HTML, URLs resolvidas, recursos separados por origem, conexões reutilizadas e respostas aplicadas à página.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls resource-stage-controls" aria-label="Etapas da descoberta de recursos">
+              <button class="control-button active" type="button" data-resource-stage="0" aria-pressed="true"><i class="fa-solid fa-magnifying-glass"></i> Descobrir</button>
+              <button class="control-button" type="button" data-resource-stage="1" aria-pressed="false"><i class="fa-solid fa-link"></i> Resolver URL</button>
+              <button class="control-button" type="button" data-resource-stage="2" aria-pressed="false"><i class="fa-solid fa-layer-group"></i> Separar origens</button>
+              <button class="control-button" type="button" data-resource-stage="3" aria-pressed="false"><i class="fa-solid fa-shuffle"></i> Agendar</button>
+              <button class="control-button" type="button" data-resource-stage="4" aria-pressed="false"><i class="fa-solid fa-check"></i> Usar respostas</button>
+            </div>
+            <p class="canvas-caption" id="resourceDiscoveryCaption" aria-live="polite"><strong>Descoberta:</strong> o parser encontra CSS, script e imagem no HTML. Depois, o CSS pode revelar uma fonte e o JavaScript pode iniciar uma chamada de API.</p>
+          </div>
+
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-folder-tree"></i></span><div><strong>“Pasta por domínio” é uma boa imagem mental, mas não é uma pasta literal.</strong> O navegador associa cada requisição à sua URL e <strong>origem</strong> — combinação de esquema, host e porta. <code>https://app.exemplo.com</code> e <code>http://app.exemplo.com</code> são origens diferentes; já <code>/assets/app.css</code> e <code>/img/capa.webp</code> pertencem à mesma origem quando usam o mesmo esquema, host e porta. Internamente também contam o contexto de segurança, a partição de rede, a prioridade e as conexões disponíveis.</div></div>
+
+          <div class="origin-facts">
+            <article><i class="fa-solid fa-route"></i><h3>A URL relativa ganha contexto</h3><p>Recebido de <code>https://app.exemplo.com/loja/</code>, o caminho <code>/assets/app.css</code> vira <code>https://app.exemplo.com/assets/app.css</code>. A URL base do documento — que pode ser alterada por <code>&lt;base&gt;</code> — participa dessa resolução.</p></article>
+            <article><i class="fa-solid fa-plug-circle-bolt"></i><h3>Uma conexão pode transportar vários recursos</h3><p>Quando possível, conexões são mantidas e reutilizadas. HTTP/2 e HTTP/3 permitem vários fluxos concorrentes na mesma conexão; isso não significa que todos os recursos tenham a mesma prioridade ou terminem na ordem em que apareceram.</p></article>
+            <article><i class="fa-solid fa-shield-halved"></i><h3>Outra origem exige verificações</h3><p>Uma imagem pode ser exibida de outra origem, mas ler uma resposta com JavaScript normalmente depende de CORS. CSP, integridade, credenciais, referrer policy e tipo de destino também podem alterar ou bloquear a busca.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="cache-recursos">
+          <p class="eyebrow">CACHE ANTES DE TRANSFERIR NOVAMENTE</p>
+          <h2>A mesma URL não significa automaticamente uma nova descarga completa.</h2>
+          <p class="lead">Antes de buscar o corpo pela rede, o processo de <em>fetch</em> procura uma resposta reutilizável. A chave não é apenas “o nome do arquivo”: método, URL, campos indicados por <code>Vary</code>, credenciais e o contexto de particionamento também podem participar da decisão. Depois, frescor e validadores determinam o próximo passo.</p>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Qual caminho esta requisição percorre?</h3><p>Alterne o cenário. As setas e os pacotes mostram quando o corpo vem do cache, quando apenas a validade é consultada e quando a rede fornece uma nova resposta.</p></div><span class="simulation-badge"><i class="fa-solid fa-box-archive"></i> cache e rede</span></div>
+            <div class="canvas-wrap dom-canvas-wrap"><canvas class="browser-cache-canvas" id="browserCacheCanvas" width="1200" height="700" role="img" aria-label="Diagrama interativo com quatro cenários: cache HTTP fresco, cache expirado revalidado com 304, cache ausente com resposta 200 e Service Worker usando Cache API.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls cache-scenario-controls" aria-label="Cenários de cache">
+              <button class="control-button active" type="button" data-cache-scenario="fresh" aria-pressed="true"><i class="fa-solid fa-bolt"></i> Cache fresco</button>
+              <button class="control-button" type="button" data-cache-scenario="stale" aria-pressed="false"><i class="fa-solid fa-arrows-rotate"></i> Revalidar</button>
+              <button class="control-button" type="button" data-cache-scenario="miss" aria-pressed="false"><i class="fa-solid fa-cloud-arrow-down"></i> Cache vazio</button>
+              <button class="control-button" type="button" data-cache-scenario="serviceworker" aria-pressed="false"><i class="fa-solid fa-gears"></i> Service Worker</button>
+            </div>
+            <p class="canvas-caption" id="browserCacheCaption" aria-live="polite"><strong>Cache fresco:</strong> a resposta ainda está dentro do período permitido por <code>Cache-Control</code>. O corpo armazenado pode ser entregue sem consultar o servidor de origem.</p>
+          </div>
+
+          <div class="cache-rule-grid">
+            <article><code>Cache-Control: max-age=3600</code><h3>Fresco por um período</h3><p>Enquanto a resposta estiver fresca e for reutilizável, o navegador pode atender a requisição localmente. Em arquivos versionados, <code>immutable</code> evita revalidações desnecessárias.</p></article>
+            <article><code>Cache-Control: no-cache</code><h3>Pode guardar, mas precisa validar</h3><p>O nome engana: <code>no-cache</code> não significa necessariamente “não armazenar”. Ele exige validação antes de reutilizar a resposta sem nova confirmação.</p></article>
+            <article><code>Cache-Control: no-store</code><h3>Não armazenar neste cache</h3><p>Instrui caches a não guardarem a resposta. É diferente de uma resposta guardada que ficou velha e precisa ser revalidada.</p></article>
+            <article><code>ETag: "build-a91"</code><h3>Validador da representação</h3><p>Na próxima consulta, o cliente pode enviar <code>If-None-Match</code>. Um <code>304 Not Modified</code> atualiza os metadados e reutiliza o corpo já salvo; um <code>200</code> traz uma representação nova.</p></article>
+            <article><code>Last-Modified</code><h3>Validador por data</h3><p>Permite uma requisição condicional com <code>If-Modified-Since</code>. Em geral, <code>ETag</code> expressa mudanças da representação com mais precisão.</p></article>
+            <article><code>Vary: Accept-Encoding</code><h3>Mais de uma variante</h3><p>A resposta comprimida com Brotli não deve ser confundida com outra variante. <code>Vary</code> informa quais campos da requisição precisam corresponder.</p></article>
+          </div>
+
+          <div class="cache-layers">
+            <article><span><i class="fa-solid fa-hard-drive"></i></span><div><h3>Cache HTTP do navegador</h3><p>É usado automaticamente pelo algoritmo de fetch conforme os cabeçalhos HTTP. Rótulos como “memory cache” e “disk cache” são detalhes de implementação e podem variar.</p></div></article>
+            <article><span><i class="fa-solid fa-code-branch"></i></span><div><h3>Cache API do Service Worker</h3><p>É um armazenamento separado, controlado pela aplicação. O Service Worker intercepta o evento <code>fetch</code> e decide responder do Cache Storage, consultar a rede ou combinar estratégias.</p></div></article>
+            <article><span><i class="fa-solid fa-earth-americas"></i></span><div><h3>Cache da CDN</h3><p>Fica fora do dispositivo, próximo aos usuários. Mesmo quando o navegador precisa ir à rede, uma CDN pode responder sem consultar o servidor de origem da aplicação.</p></div></article>
+          </div>
+
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-fingerprint"></i></span><div><strong>Arquivos estáticos costumam usar nome versionado.</strong> Em vez de manter <code>app.js</code> e torcer para todos perceberem a mudança, o processo de build pode gerar <code>app.a91f2c.js</code>. O conteúdo novo produz outra URL; a versão antiga pode receber cache longo sem servir código desatualizado para a página nova.</div></div>
+        </section>
+
+        <section class="section" id="anatomia-dom">
+          <p class="eyebrow">NEM TODO NÓ É UMA TAG</p>
+          <h2>Document, elementos e textos ocupam papéis diferentes na árvore.</h2>
+          <div class="dom-node-grid">
+            <article><span class="dom-node-symbol document-node"><i class="fa-solid fa-file-code"></i></span><div><p class="eyebrow">DOCUMENT</p><h3>A raiz do documento</h3><p><code>document</code> representa o documento carregado. O elemento <code>html</code> é seu <em>document element</em>, não o próprio Document.</p></div></article>
+            <article><span class="dom-node-symbol doctype-node"><i class="fa-solid fa-scroll"></i></span><div><p class="eyebrow">DOCUMENTTYPE</p><h3>O modo do documento</h3><p><code>&lt;!doctype html&gt;</code> cria um nó de tipo DocumentType e ajuda o navegador a usar o modo de padrões.</p></div></article>
+            <article><span class="dom-node-symbol element-node"><i class="fa-solid fa-cube"></i></span><div><p class="eyebrow">ELEMENT</p><h3>A estrutura semântica</h3><p><code>main</code>, <code>h1</code> e <code>button</code> viram objetos Element, com propriedades, atributos, filhos e métodos.</p></div></article>
+            <article><span class="dom-node-symbol text-node"><i class="fa-solid fa-font"></i></span><div><p class="eyebrow">TEXT</p><h3>O conteúdo também é nó</h3><p>O texto “Livros” não fica dentro do objeto <code>h1</code> como uma string comum: ele é representado por um nó Text filho.</p></div></article>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-code"></i></span><div><strong>Atributos não aparecem como filhos em <code>childNodes</code>.</strong> <code>id="abrir"</code> e <code>lang="pt-BR"</code> pertencem à lista de atributos do elemento. DevTools costuma mostrá-los na mesma linha visual da tag para refletir essa relação.</div></div>
+        </section>
+
+        <section class="section" id="fonte-dom">
+          <p class="eyebrow">FONTE ≠ ÁRVORE ATUAL</p>
+          <h2>“Exibir código-fonte” e “Inspecionar elemento” podem mostrar coisas diferentes.</h2>
+          <p class="lead">O código-fonte é a sequência recebida. O painel Elements mostra uma representação serializada do DOM atual: já interpretado, possivelmente corrigido pelo parser e talvez modificado por JavaScript.</p>
+          <div class="dom-source-compare">
+            <article class="code-window"><div class="code-window-head"><span><i class="fa-solid fa-file-lines"></i> HTML recebido</span><span>texto da resposta</span></div><pre><code><span class="code-comment">&lt;!-- html, head e body foram omitidos --&gt;</span>
+&lt;title&gt;Loja&lt;/title&gt;
+&lt;h1&gt;Produtos&lt;/h1&gt;
+&lt;p&gt;Confira as ofertas</code></pre><p>O autor omitiu tags que o HTML permite inferir e não escreveu o fechamento de <code>p</code>.</p></article>
+            <article class="code-window"><div class="code-window-head"><span><i class="fa-solid fa-sitemap"></i> DOM construído</span><span>estrutura interpretada</span></div><pre><code>&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Loja&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Produtos&lt;/h1&gt;
+    &lt;p&gt;Confira as ofertas&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><p>O parser cria os elementos implícitos e fecha o parágrafo conforme as regras da linguagem.</p></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span><div><strong>“O navegador consertou” não significa que o HTML está correto.</strong> A recuperação de erros é padronizada para páginas interoperáveis, mas validar a marcação continua importante. Estrutura inválida pode produzir uma árvore diferente da imaginada e prejudicar CSS, JavaScript e acessibilidade.</div></div>
+        </section>
+
+        <section class="section" id="dom-para-pixels">
+          <p class="eyebrow">A ÁRVORE DOM AINDA NÃO É A TELA</p>
+          <h2>Estrutura e estilo precisam virar caixas, desenhos e camadas.</h2>
+          <p class="lead">O DOM descreve conteúdo e relações. O CSS é analisado em estruturas próprias, suas regras são combinadas pela cascata e estilos computados são associados aos elementos. Em seguida, o mecanismo determina quais caixas existem, onde ficam e como devem ser desenhadas.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Do DOM aos pixels</h3><p>Selecione uma fase para separar responsabilidades que costumam ser confundidas.</p></div><span class="simulation-badge"><i class="fa-solid fa-display"></i> pipeline visual</span></div>
+            <div class="canvas-wrap"><canvas class="render-pipeline-canvas" id="renderPipelineCanvas" width="1120" height="650" role="img" aria-label="Pipeline de renderização com DOM e CSSOM convergindo em estrutura estilizada, seguido de layout, paint e composição.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls render-stage-controls">
+              <button class="control-button active" type="button" data-render-stage="0"><i class="fa-solid fa-tree"></i> DOM</button>
+              <button class="control-button" type="button" data-render-stage="1"><i class="fa-solid fa-palette"></i> CSSOM</button>
+              <button class="control-button" type="button" data-render-stage="2"><i class="fa-solid fa-filter"></i> Estrutura estilizada</button>
+              <button class="control-button" type="button" data-render-stage="3"><i class="fa-solid fa-ruler-combined"></i> Layout</button>
+              <button class="control-button" type="button" data-render-stage="4"><i class="fa-solid fa-paint-roller"></i> Paint</button>
+              <button class="control-button" type="button" data-render-stage="5"><i class="fa-solid fa-layer-group"></i> Composição</button>
+            </div>
+            <p class="canvas-caption" id="renderPipelineCaption" aria-live="polite"><strong>DOM:</strong> registra elementos, textos e relações. Ele diz que existe um botão dentro de <code>main</code>, mas ainda não determina seus pixels finais.</p>
+          </div>
+
+          <table class="comparison render-stage-table">
+            <thead><tr><th>Estrutura ou fase</th><th>Pergunta respondida</th><th>Resultado simplificado</th></tr></thead>
+            <tbody>
+              <tr><td>DOM</td><td>Quais nós existem e como se relacionam?</td><td>Document, elementos, textos e comentários.</td></tr>
+              <tr><td>CSSOM e estilo</td><td>Quais regras se aplicam e qual é o valor computado?</td><td>Seletores, cascata, herança e estilos computados.</td></tr>
+              <tr><td>Estrutura de renderização</td><td>Quais caixas e fragmentos visuais precisam existir?</td><td><code>display: none</code> não gera caixa; pseudoelementos podem gerar conteúdo visual.</td></tr>
+              <tr><td>Layout</td><td>Qual é o tamanho e a posição de cada fragmento?</td><td>Geometria considerando viewport, fluxo, flex, grid, fontes e conteúdo.</td></tr>
+              <tr><td>Paint e raster</td><td>O que desenhar e como converter em pixels?</td><td>Ordens de desenho, fundos, bordas, texto, sombras e imagens rasterizadas.</td></tr>
+              <tr><td>Composição</td><td>Como combinar superfícies e apresentar o quadro?</td><td>Camadas ou tiles são posicionados e combinados para chegar à tela.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><strong>“Render tree” é uma simplificação didática útil, não uma API padronizada única.</strong> Motores reais mantêm estruturas internas diferentes — árvores de fragmentos, listas de exibição, property trees, camadas e tiles. O modelo DOM + CSSOM → layout → paint → composição ajuda a raciocinar, mas não descreve todos os detalhes de todos os navegadores.</div></div>
+        </section>
+
+        <section class="section" id="scripts-parser">
+          <p class="eyebrow">JAVASCRIPT PARTICIPA DA CONSTRUÇÃO</p>
+          <h2>Um script pode esperar o parser, interrompê-lo ou alterar a árvore pronta.</h2>
+          <p class="lead">Quando um script executa, ele pode consultar e modificar o DOM que existe naquele instante. A forma de carregar o script muda a relação entre download, parsing e execução.</p>
+          <div class="script-behavior-grid">
+            <article><span><i class="fa-solid fa-hand"></i></span><p class="eyebrow">SCRIPT CLÁSSICO</p><h3>Sem async ou defer</h3><p>Encontrado durante o parsing, normalmente interrompe o parser enquanto é buscado, quando externo, e executado. O conteúdo abaixo ainda pode não existir no DOM.</p><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></article>
+            <article><span><i class="fa-solid fa-hourglass-half"></i></span><p class="eyebrow">DEFER</p><h3>Baixa em paralelo, executa depois</h3><p>O download ocorre sem parar o parser. Scripts defer clássicos executam depois que o documento terminou de ser analisado e preservam sua ordem.</p><code>&lt;script defer src="app.js"&gt;&lt;/script&gt;</code></article>
+            <article><span><i class="fa-solid fa-bolt"></i></span><p class="eyebrow">ASYNC</p><h3>Executa assim que estiver pronto</h3><p>Baixa em paralelo, mas pode interromper o parsing para executar quando chegar. A ordem entre vários scripts async não é garantida.</p><code>&lt;script async src="metricas.js"&gt;&lt;/script&gt;</code></article>
+            <article><span><i class="fa-solid fa-cubes"></i></span><p class="eyebrow">MODULE</p><h3>Comportamento adiado por padrão</h3><p>O módulo e suas dependências são buscados em paralelo e, sem <code>async</code>, avaliados depois do parsing. Módulos também possuem escopo próprio.</p><code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code></article>
+          </div>
+          <div class="browser-event-line">
+            <article><span>1</span><div><strong>Parsing em andamento</strong><small>DOM cresce e recursos são descobertos.</small></div></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>2</span><div><strong><code>DOMContentLoaded</code></strong><small>Parsing concluído e scripts adiados executados.</small></div></article>
+            <i class="fa-solid fa-arrow-right"></i>
+            <article><span>3</span><div><strong><code>load</code></strong><small>O documento e recursos dependentes que bloqueiam esse evento terminaram.</small></div></article>
+          </div>
+          <p class="body-copy"><strong>A primeira pintura não precisa esperar o evento <code>load</code>.</strong> O navegador pode apresentar conteúdo progressivamente. Também não confunda “DOM pronto” com “todas as fontes, imagens e dados assíncronos prontos”. Cada marco responde a uma pergunta diferente.</p>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-palette"></i></span><div><strong>CSS normalmente não interrompe a construção do DOM por si só, mas pode bloquear a renderização.</strong> Além disso, um script clássico encontrado depois de uma folha de estilo pode precisar esperar esse CSS, porque o script pode consultar estilos computados. Na prática, HTML, CSS e JavaScript possuem dependências que se cruzam.</div></div>
+        </section>
+
+        <section class="section" id="dom-ao-vivo">
+          <p class="eyebrow">DOM É MUTÁVEL</p>
+          <h2>JavaScript pode trocar a árvore depois que o HTML terminou de chegar.</h2>
+          <p class="lead">Neste laboratório, os botões usam APIs do DOM para criar elementos, alterar atributos e remover filhos. Um <code>MutationObserver</code> descreve a última mudança percebida.</p>
+          <div class="dom-live-lab">
+            <section class="dom-live-controls" aria-label="Controles do laboratório DOM">
+              <p class="eyebrow">OPERAÇÕES</p>
+              <h3>Modifique a lista</h3>
+              <button class="control-button" type="button" data-dom-action="add"><i class="fa-solid fa-plus"></i> Adicionar livro</button>
+              <button class="control-button" type="button" data-dom-action="toggle"><i class="fa-solid fa-highlighter"></i> Destacar primeiro</button>
+              <button class="control-button" type="button" data-dom-action="remove"><i class="fa-solid fa-minus"></i> Remover último</button>
+              <button class="control-button" type="button" data-dom-action="reset"><i class="fa-solid fa-rotate-left"></i> Restaurar</button>
+              <div class="dom-mutation-log" id="domMutationLog"><strong>Aguardando uma mutação.</strong><span>Experimente adicionar, destacar ou remover.</span></div>
+            </section>
+            <section class="dom-live-preview" aria-labelledby="domPreviewTitle">
+              <div class="dom-browser-bar"><span></span><span></span><span></span><strong id="domPreviewTitle">Prévia renderizada</strong></div>
+              <div class="dom-preview-page"><h3>Biblioteca</h3><ul id="domBookList"></ul></div>
+            </section>
+            <section class="dom-live-snapshot" aria-labelledby="domSnapshotTitle">
+              <div class="code-window-head"><span id="domSnapshotTitle"><i class="fa-solid fa-sitemap"></i> DOM atual serializado</span><span>outerHTML</span></div>
+              <pre><code id="domSnapshot"></code></pre>
+            </section>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-shield-halved"></i></span><div><strong><code>innerHTML</code> aciona o parser de fragmentos HTML.</strong> Não injete conteúdo não confiável dessa maneira. Para texto, prefira <code>textContent</code>; para estruturas, crie elementos e atributos com APIs apropriadas ou use uma política de sanitização adequada ao contexto.</div></div>
+        </section>
+
+        <section class="section" id="custos-renderizacao">
+          <p class="eyebrow">MUDAR O DOM PODE INVALIDAR TRABALHO VISUAL</p>
+          <h2>Nem toda alteração percorre todas as fases novamente.</h2>
+          <table class="comparison">
+            <thead><tr><th>Alteração</th><th>Trabalho provável</th><th>Como interpretar</th></tr></thead>
+            <tbody>
+              <tr><td>Adicionar um parágrafo</td><td>Style, layout, paint e composição.</td><td>A nova caixa pode deslocar conteúdo e precisa ser desenhada.</td></tr>
+              <tr><td>Trocar apenas uma cor</td><td>Style e paint; layout pode ser evitado.</td><td>A geometria não precisa mudar, mas os pixels sim.</td></tr>
+              <tr><td>Animar <code>transform</code></td><td>Pode ficar principalmente na composição.</td><td>Se o elemento estiver promovido adequadamente, é possível reutilizar pixels já rasterizados.</td></tr>
+              <tr><td>Ler geometria após escrever estilo</td><td>Pode forçar layout síncrono.</td><td>Intercalar repetidamente escrita e leitura de medidas causa <em>layout thrashing</em>.</td></tr>
+              <tr><td><code>display: none</code></td><td>Pode reconstruir caixas e refazer layout.</td><td>O elemento continua no DOM, mas deixa de gerar caixa visual.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-gauge-high"></i></span><div><strong>“Alterar o DOM é lento” é uma generalização ruim.</strong> O custo depende da quantidade de nós afetados, das propriedades alteradas, da geometria, da área repintada e das otimizações do motor. Meça no Performance panel antes de escolher uma solução.</div></div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-dom">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Um elemento aparece no painel Elements, mas não é visível na página. Isso prova que o parser falhou?</h2>
+          <p>Separe existência no DOM, geração de caixa, posição, recorte, transparência e ordem de pintura.</p>
+          <button class="control-button" type="button" data-reveal="domAnswer">Ver raciocínio</button>
+          <div class="answer" id="domAnswer"><strong>Não.</strong> O nó pode existir corretamente no DOM e ainda não produzir pixels perceptíveis: <code>display: none</code>, ancestral oculto, <code>visibility: hidden</code>, opacidade zero, tamanho zero, posição fora da viewport, recorte ou sobreposição são algumas possibilidades. Inspecione estilos computados, box model, layout e camadas.</div>
+        </section>
+
+        <section class="section" id="referencias-dom">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p>
+          <h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências técnicas</h3><p>Padrões e documentação de implementação usados nesta aula.</p><ul>
+              <li><a href="https://html.spec.whatwg.org/multipage/parsing.html" target="_blank" rel="noopener noreferrer">WHATWG HTML · Parsing HTML documents</a> — tokenização, modos de inserção e construção da árvore.</li>
+              <li><a href="https://dom.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG DOM Standard</a> — nós, árvores, mutações, eventos e APIs.</li>
+              <li><a href="https://html.spec.whatwg.org/multipage/scripting.html#the-script-element" target="_blank" rel="noopener noreferrer">WHATWG HTML · The script element</a> — diferenças entre scripts clássicos, defer, async e módulos.</li>
+              <li><a href="https://html.spec.whatwg.org/multipage/semantics.html#fetching-and-processing-a-resource-from-a-link-element" target="_blank" rel="noopener noreferrer">WHATWG HTML · Fetching a resource from a link</a> — resolução da URL, destino, prioridade, CORS e início do fetch.</li>
+              <li><a href="https://fetch.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG Fetch Standard</a> — requisições, origens, partição do cache e reutilização de conexões.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noopener noreferrer">RFC 9111 · HTTP Caching</a> — frescor, validação, chaves, <code>Vary</code> e respostas 304.</li>
+              <li><a href="https://www.w3.org/TR/service-workers/" target="_blank" rel="noopener noreferrer">W3C · Service Workers</a> — interceptação de fetch e relação com Cache Storage.</li>
+              <li><a href="https://drafts.csswg.org/cssom/" target="_blank" rel="noopener noreferrer">CSSWG · CSS Object Model</a> — folhas, regras, declarações e APIs de estilo.</li>
+              <li><a href="https://developer.chrome.com/docs/chromium/renderingng-architecture" target="_blank" rel="noopener noreferrer">Chromium · RenderingNG architecture</a> — fases reais de style, layout, paint, raster e composição.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Experimentos para consolidar o modelo mental.</p><ul>
+              <li>Abra <strong>View Source</strong> e <strong>Elements</strong> na mesma página e encontre uma diferença causada pelo parser ou por JavaScript.</li>
+              <li>No console, compare <code>children</code>, que seleciona elementos, com <code>childNodes</code>, que também pode incluir textos e comentários.</li>
+              <li>Use breakpoints de <strong>subtree modifications</strong> no DevTools para descobrir qual código muda um componente.</li>
+              <li>Teste scripts normal, <code>defer</code>, <code>async</code> e módulo, registrando <code>document.readyState</code> e a ordem de execução.</li>
+              <li>Abra o painel <strong>Network</strong> e observe <strong>Domain</strong>, <strong>Initiator</strong>, <strong>Priority</strong>, <strong>Protocol</strong>, <strong>Size</strong> e a cascata temporal de cada subrecurso.</li>
+              <li>Recarregue uma página três vezes: normalmente, com cache desativado e após limpar o cache. Compare transferências completas, respostas <code>304</code> e indicações de cache.</li>
+              <li>No console, execute <code>performance.getEntriesByType('resource')</code> e compare <code>name</code>, <code>initiatorType</code>, duração e tamanhos transferidos.</li>
+              <li>Grave uma interação no Performance panel e localize style recalculation, layout, paint e composite.</li>
+              <li>Pesquise Shadow DOM e compare light tree, shadow tree e árvore composta.</li>
+            </ul></section>
+          </div>
+          <div class="explore-grid single-study-link">
+            <a class="explore-link" href="https://html.spec.whatwg.org/multipage/parsing.html#overview-of-the-parsing-model" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-book-open"></i></span><span><strong>Modelo oficial de parsing do HTML</strong><small>Leia a visão geral e depois acompanhe os estados do tokenizer e os modos de inserção.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="http-metodos-estado.html">← Anterior: Métodos e estado HTTP</a><a class="primary-button" href="../historia-padroes/historia-internet.html">Próxima: História da Internet →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

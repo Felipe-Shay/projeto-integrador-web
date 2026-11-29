@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula sobre logs, métricas, tracing e observabilidade de aplicações." />
+    <title>Logs, métricas e tracing — Programação para Internet</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">7.10 · INFRAESTRUTURA E CLOUD</p>
+          <h1 id="lesson-title">Observabilidade ajuda a explicar sistemas quando algo deixa de ser previsível.</h1>
+          <p>Dados de execução conectam sintomas à causa e tornam incidentes uma fonte de melhoria, não apenas de urgência.</p>
+        </div>
+      </section>
+      <article class="article">
+        <section class="section">
+          <p class="eyebrow">TRÊS SINAIS COMPLEMENTARES</p>
+          <h2>Logs, métricas e traces respondem perguntas diferentes.</h2>
+          <p class="lead">Uma tela lenta pode ser percebida por uma métrica; um trace mostra por quais serviços a requisição passou; logs estruturados ajudam a investigar um evento específico. Nenhum dos três substitui os demais.</p>
+          <div class="infrastructure-grid">
+            <article><i class="fa-solid fa-file-lines"></i><h3>Logs</h3><p>Eventos detalhados e contextualizados: o que ocorreu, quando e com qual correlação.</p></article><article><i class="fa-solid fa-chart-line"></i><h3>Métricas</h3><p>Séries numéricas para acompanhar taxa, erro, duração, saturação e capacidade.</p></article><article><i class="fa-solid fa-route"></i><h3>Tracing</h3><p>Rastro distribuído de uma requisição por serviços, filas, banco e dependências.</p></article>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">PRÁTICA COM CONTEXTO</p>
+          <h2>Projete os sinais antes do incidente.</h2>
+          <ol class="infrastructure-steps">
+            <li><strong>Defina a jornada crítica.</strong> Por exemplo: login, busca, checkout ou envio de atividade.</li><li><strong>Adicione um identificador de correlação.</strong> Ele conecta logs e spans sem registrar dados sensíveis.</li><li><strong>Meça serviço e experiência.</strong> Taxa de erro, duração e disponibilidade devem conversar com o impacto real.</li><li><strong>Crie alertas acionáveis.</strong> Todo alerta deve indicar quem age, em quanto tempo e onde encontrar contexto.</li>
+          </ol>
+          <pre class="infra-command"><code>{
+  "level": "info",
+  "event": "pedido.criado",
+  "request_id": "req_8f2a",
+  "pedido_id": "ord_1042",
+  "duration_ms": 84
+}</code></pre>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">DECISÕES RESPONSÁVEIS</p>
+          <h2>Incidentes são uma oportunidade de restaurar e aprender.</h2>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>Evite registrar senhas, tokens ou dados pessoais em logs.</strong> Observabilidade precisa de contexto suficiente para diagnosticar, mas deve respeitar privacidade, retenção e controle de acesso.</div></div>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>Por que importa</th></tr></thead>
+            <tbody><tr><td>O serviço está degradado?</td><td>Métricas mostram, por exemplo, latência p95 e taxa de erros.</td></tr><tr><td>Onde a requisição demorou?</td><td>Um trace revela a contribuição de cada dependência no tempo total.</td></tr><tr><td>O que aconteceu neste caso?</td><td>Logs estruturados, com request_id, ajudam a investigar o evento específico.</td></tr></tbody>
+          </table>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="ci-cd.html">← Anterior: CI/CD</a>
+          <a class="primary-button" href="../atividades/atividades-projeto-integrador.html">Próxima: Projeto integrador →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

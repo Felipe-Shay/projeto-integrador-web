@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre MPA, SPA e PWA, navegação, renderização, roteamento, Service Worker, cache offline e critérios de decisão." />
+    <title>MPA, SPA e PWA — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+    <script defer src="../../assets/js/historia-padroes.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero mpa-spa-pwa-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">DOCUMENTOS · ROTAS · SHELL · OFFLINE</p>
+          <h1 id="lesson-title">MPA e SPA navegam de formas diferentes; PWA acrescenta capacidades</h1>
+          <p>Uma MPA pode ser instalável e funcionar offline. Uma SPA pode não ser PWA. As siglas respondem a perguntas arquiteturais diferentes e podem ser combinadas.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:From_WebApp_to_PWA.png" target="_blank" rel="noopener noreferrer">Mobilepadawan / Wikimedia Commons, CC0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="perguntas-diferentes">
+          <p class="eyebrow">NÃO COLOQUE AS TRÊS SIGLAS NO MESMO EIXO</p>
+          <h2>MPA e SPA descrevem navegação; PWA descreve uma experiência Web aprimorada.</h2>
+          <div class="architecture-definition-grid">
+            <article><span>MPA</span><p class="eyebrow">MULTI-PAGE APPLICATION</p><h3>Qual documento será carregado?</h3><p>Cada navegação principal normalmente pede outro documento HTML. Servidor e navegador participam da troca de página.</p></article>
+            <article><span>SPA</span><p class="eyebrow">SINGLE-PAGE APPLICATION</p><h3>Como a interface muda sem outro documento?</h3><p>Após carregar um shell inicial, JavaScript gerencia rotas, busca dados e atualiza a interface no cliente.</p></article>
+            <article><span>PWA</span><p class="eyebrow">PROGRESSIVE WEB APP</p><h3>Quais capacidades a experiência oferece?</h3><p>Instalação, funcionamento resiliente, integração ao dispositivo e experiência autônoma podem ser acrescentados progressivamente.</p></article>
+          </div>
+          <div class="architecture-equation">
+            <span>MPA</span><strong>ou</strong><span>SPA</span><strong>+</strong><span>PWA quando fizer sentido</span>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-layer-group"></i></span><div><strong>PWA não é sinônimo de SPA.</strong> Um site de notícias com documentos renderizados no servidor pode registrar um Service Worker, oferecer manifesto, ser instalável e disponibilizar edições offline. Da mesma forma, uma SPA pode depender totalmente da rede e nunca ser instalável.</div></div>
+        </section>
+
+        <section class="section" id="laboratorio-navegacao">
+          <p class="eyebrow">ACOMPANHE UM CLIQUE EM “PRODUTO”</p>
+          <h2>A diferença aparece no limite entre navegação do documento e atualização da aplicação.</h2>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · MPA, SPA e suas combinações com PWA</h3><p>Compare quem reconhece a rota, quais recursos atravessam a rede e o que o navegador substitui.</p></div><span class="simulation-badge"><i class="fa-solid fa-window-restore"></i> navegação completa</span></div>
+            <div class="canvas-wrap history-canvas-wrap"><canvas class="navigation-architecture-canvas" id="navigationArchitectureCanvas" width="1200" height="760" role="img" aria-label="Diagrama interativo comparando a navegação de MPA, SPA, MPA com PWA e SPA com PWA, incluindo backend e banco de dados na geração de HTML de uma MPA.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls navigation-mode-controls" aria-label="Arquiteturas de navegação">
+              <button class="control-button active" type="button" data-navigation-mode="mpa" aria-pressed="true"><i class="fa-solid fa-file-lines"></i> MPA</button>
+              <button class="control-button" type="button" data-navigation-mode="spa" aria-pressed="false"><i class="fa-solid fa-code"></i> SPA</button>
+              <button class="control-button" type="button" data-navigation-mode="mpa-pwa" aria-pressed="false"><i class="fa-solid fa-download"></i> MPA + PWA</button>
+              <button class="control-button" type="button" data-navigation-mode="spa-pwa" aria-pressed="false"><i class="fa-solid fa-mobile-screen"></i> SPA + PWA</button>
+            </div>
+            <p class="canvas-caption" id="navigationArchitectureCaption" aria-live="polite"><strong>MPA:</strong> o clique inicia uma navegação. O servidor reconhece <code>/produto/42</code> e pode chamar um script de backend, como PHP, que aplica regras e consulta o banco. O HTML montado no servidor volta ao navegador como um novo documento.</p>
+          </div>
+        </section>
+
+        <section class="section" id="mpa">
+          <p class="eyebrow">MPA · O DOCUMENTO É A UNIDADE DE NAVEGAÇÃO</p>
+          <h2>Cada URL importante pode nascer como HTML completo.</h2>
+          <p class="lead">Em uma aplicação multipágina, links e formulários usam a navegação nativa. O servidor escolhe ou renderiza o documento da rota. CSS e JavaScript podem ser compartilhados e reaproveitados do cache, por isso “nova página” não significa baixar tudo novamente.</p>
+          <div class="request-story">
+            <article><span>1</span><div><h3>Usuário ativa um link</h3><p>O navegador resolve a URL, atualiza o histórico e inicia uma navegação.</p></div></article>
+            <article><span>2</span><div><h3>Servidor processa a rota</h3><p>Autenticação, consulta e template podem produzir HTML específico para aquela URL.</p></div></article>
+            <article><span>3</span><div><h3>Novo documento é construído</h3><p>O navegador analisa HTML, descobre recursos e substitui o documento anterior.</p></div></article>
+            <article><span>4</span><div><h3>Recursos comuns podem vir do cache</h3><p>Folhas, scripts, fontes e imagens versionadas não precisam ser transferidos integralmente outra vez.</p></div></article>
+          </div>
+          <div class="pros-cons-grid">
+            <article class="positive"><h3><i class="fa-solid fa-circle-plus"></i> Pontos fortes</h3><ul><li>modelo nativo de URLs e navegação;</li><li>HTML útil mesmo antes de grandes scripts;</li><li>isolamento natural entre documentos;</li><li>boa adequação a conteúdo e formulários tradicionais;</li><li>falhas de JavaScript podem ter impacto menor.</li></ul></article>
+            <article class="attention"><h3><i class="fa-solid fa-circle-exclamation"></i> Cuidados</h3><ul><li>trocas completas podem parecer menos fluidas;</li><li>estado visual entre páginas precisa ser persistido;</li><li>templates e componentes devem evitar duplicação;</li><li>servidor participa de mais navegações;</li><li>interações ricas ainda exigem JavaScript direcionado.</li></ul></article>
+          </div>
+        </section>
+
+        <section class="section" id="spa">
+          <p class="eyebrow">SPA · A APLICAÇÃO CONTROLA AS ROTAS NO CLIENTE</p>
+          <h2>O documento inicial permanece; a interface é atualizada.</h2>
+          <p class="lead">Uma SPA carrega HTML, estilos e JavaScript que formam um <em>app shell</em>. O roteador do cliente intercepta navegações internas, usa a History API, busca dados ou código adicional e altera o DOM sem substituir o documento inteiro.</p>
+          <div class="spa-anatomy-grid">
+            <article><i class="fa-solid fa-box"></i><h3>Shell inicial</h3><p>Contêiner HTML, estilos, runtime e código das rotas essenciais.</p></article>
+            <article><i class="fa-solid fa-route"></i><h3>Router</h3><p>Mapeia URLs para telas e mantém histórico navegável.</p></article>
+            <article><i class="fa-solid fa-cloud-arrow-down"></i><h3>Dados e chunks</h3><p>APIs e importações dinâmicas fornecem conteúdo após o carregamento.</p></article>
+            <article><i class="fa-solid fa-object-group"></i><h3>Estado da interface</h3><p>Componentes preservam contexto e atualizam apenas regiões necessárias.</p></article>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-rotate-right"></i></span><div><strong>O servidor precisa conhecer o fallback das rotas.</strong> Se a pessoa abre diretamente <code>/produto/42</code>, o servidor ou a plataforma de hospedagem deve devolver o shell da SPA; caso contrário, uma rota válida no cliente pode resultar em <code>404</code> no recarregamento.</div></div>
+          <div class="pros-cons-grid">
+            <article class="positive"><h3><i class="fa-solid fa-circle-plus"></i> Pontos fortes</h3><ul><li>transições locais fluidas;</li><li>estado de interface pode sobreviver às rotas;</li><li>boa experiência para ferramentas altamente interativas;</li><li>cliente e API podem evoluir com contratos claros;</li><li>carregamento sob demanda divide o código.</li></ul></article>
+            <article class="attention"><h3><i class="fa-solid fa-circle-exclamation"></i> Cuidados</h3><ul><li>JavaScript inicial pode atrasar interatividade;</li><li>roteamento, foco e anúncios acessíveis exigem cuidado;</li><li>erros no runtime podem afetar toda a aplicação;</li><li>SEO e compartilhamento dependem da estratégia de renderização;</li><li>cache e atualização de versões precisam ser coordenados.</li></ul></article>
+          </div>
+        </section>
+
+        <section class="section" id="pwa">
+          <p class="eyebrow">PWA · APRIMORAMENTO PROGRESSIVO</p>
+          <h2>A aplicação pode ganhar instalação, resiliência e integração.</h2>
+          <p class="lead">Progressive Web App não é um formato único nem uma certificação universal. É uma experiência construída com tecnologias da Web e aprimorada conforme navegador e dispositivo oferecem suporte. Critérios de instalação e capacidades disponíveis variam entre plataformas.</p>
+          <div class="pwa-capability-grid">
+            <article><span><i class="fa-solid fa-shield-halved"></i></span><h3>Contexto seguro</h3><p>Service Workers e APIs sensíveis exigem HTTPS, com exceções de desenvolvimento local.</p></article>
+            <article><span><i class="fa-solid fa-file-code"></i></span><h3>Web App Manifest</h3><p>Nome, ícones, cores, URL inicial e modo de exibição descrevem a experiência instalada.</p></article>
+            <article><span><i class="fa-solid fa-gears"></i></span><h3>Service Worker</h3><p>Executa separadamente da página, recebe eventos e pode intermediar requisições e tarefas em segundo plano.</p></article>
+            <article><span><i class="fa-solid fa-box-archive"></i></span><h3>Estratégia de cache</h3><p>A aplicação escolhe quais respostas tornam a experiência útil com rede lenta ou ausente.</p></article>
+            <article><span><i class="fa-solid fa-download"></i></span><h3>Instalação</h3><p>Quando os critérios do navegador são atendidos, a experiência pode ser adicionada ao dispositivo e aberta em janela própria.</p></article>
+            <article><span><i class="fa-solid fa-bell"></i></span><h3>Capacidades opcionais</h3><p>Notificações, compartilhamento e outras APIs dependem de suporte, permissão e necessidade real.</p></article>
+          </div>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Service Worker entre aplicação, cache e rede</h3><p>Alterne a condição para entender por que “offline” precisa de uma estratégia explícita.</p></div><span class="simulation-badge"><i class="fa-solid fa-wifi"></i> resiliência</span></div>
+            <div class="canvas-wrap history-canvas-wrap"><canvas class="pwa-offline-canvas" id="pwaOfflineCanvas" width="1200" height="690" role="img" aria-label="Fluxo de requisição PWA em modo online, offline e atualização, passando por Service Worker, Cache API e servidor.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls pwa-network-controls" aria-label="Condições da rede PWA">
+              <button class="control-button active" type="button" data-pwa-network="online" aria-pressed="true"><i class="fa-solid fa-wifi"></i> Online</button>
+              <button class="control-button" type="button" data-pwa-network="offline" aria-pressed="false"><i class="fa-solid fa-plane"></i> Offline</button>
+              <button class="control-button" type="button" data-pwa-network="update" aria-pressed="false"><i class="fa-solid fa-rotate"></i> Atualização</button>
+            </div>
+            <p class="canvas-caption" id="pwaOfflineCaption" aria-live="polite"><strong>Online · network first:</strong> o Service Worker tenta obter dados atuais na rede e pode armazenar a resposta. Se houver falha, uma resposta compatível do Cache API pode funcionar como fallback.</p>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-database"></i></span><div><strong>Cache não transforma qualquer funcionalidade em offline.</strong> Arquivos de interface podem estar disponíveis, mas criar um pedido, validar estoque ou sincronizar pagamentos exige uma estratégia de dados, tratamento de conflitos e comunicação clara sobre o que ainda não chegou ao servidor.</div></div>
+        </section>
+
+        <section class="section" id="renderizacao-nao-sigla">
+          <p class="eyebrow">MPA/SPA NÃO DECIDEM SOZINHAS SSR/CSR</p>
+          <h2>Renderização e navegação são decisões relacionadas, mas separadas.</h2>
+          <table class="comparison">
+            <thead><tr><th>Combinação</th><th>Primeira resposta</th><th>Navegação posterior</th><th>Exemplo conceitual</th></tr></thead>
+            <tbody>
+              <tr><td>MPA + SSR</td><td>Servidor entrega HTML da rota.</td><td>Outro documento é renderizado no servidor.</td><td>Portal, documentação, loja tradicional.</td></tr>
+              <tr><td>MPA + ilhas</td><td>HTML completo com regiões interativas.</td><td>Navegação de documento; componentes locais hidratam.</td><td>Site de conteúdo com busca ou carrinho rico.</td></tr>
+              <tr><td>SPA + CSR</td><td>Shell com JavaScript.</td><td>Cliente busca dados e constrói telas.</td><td>Painel interno e ferramenta de edição.</td></tr>
+              <tr><td>SPA + SSR/hidratação</td><td>Servidor produz HTML inicial da SPA.</td><td>Cliente assume rotas após hidratar.</td><td>Aplicação pública com interação intensa.</td></tr>
+              <tr><td>MPA ou SPA + PWA</td><td>Qualquer uma das estratégias anteriores.</td><td>Service Worker e manifesto acrescentam capacidades.</td><td>Conteúdo offline ou ferramenta instalável.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="decidir-arquitetura">
+          <p class="eyebrow">ESCOLHA PELO FLUXO, NÃO PELA MODA</p>
+          <h2>A melhor arquitetura depende do produto, equipe e restrições.</h2>
+          <div class="decision-question-list">
+            <article><span>01</span><div><h3>O conteúdo deve funcionar antes de muito JavaScript?</h3><p>Documentos renderizados e aprimoramento progressivo podem reduzir dependência do runtime.</p></div></article>
+            <article><span>02</span><div><h3>A pessoa passa horas numa ferramenta com estado complexo?</h3><p>Uma arquitetura SPA ou híbrida pode tornar transições e preservação de contexto mais naturais.</p></div></article>
+            <article><span>03</span><div><h3>Quais URLs precisam funcionar diretamente?</h3><p>Defina roteamento no servidor, fallback, status corretos, metadados e histórico antes de escolher framework.</p></div></article>
+            <article><span>04</span><div><h3>O offline oferece valor real?</h3><p>Liste jornadas possíveis sem rede e como dados pendentes serão sincronizados, cancelados ou resolvidos.</p></div></article>
+            <article><span>05</span><div><h3>Qual é o orçamento de JavaScript?</h3><p>Meça download, parsing, compilação, hidratação e execução em dispositivos representativos.</p></div></article>
+            <article><span>06</span><div><h3>A equipe consegue operar a complexidade?</h3><p>Build, cache, observabilidade, deploy, compatibilidade e depuração fazem parte do custo arquitetural.</p></div></article>
+          </div>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-universal-access"></i></span><div><strong>SPA precisa reconstruir comportamentos que a navegação nativa já fornece.</strong> Após trocar de rota, atualize título, foco, anúncio para tecnologia assistiva, histórico e posição de rolagem. Links devem continuar sendo links e funcionar com teclado, abertura em nova aba e cópia de URL.</div></div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-mpa-spa-pwa">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Um site instalado no celular abre em janela própria. Isso prova que funciona offline?</h2>
+          <p>Separe instalação, armazenamento de recursos e disponibilidade dos dados.</p>
+          <button class="control-button" type="button" data-reveal="architectureAnswer">Ver raciocínio</button>
+          <div class="answer" id="architectureAnswer"><strong>Não.</strong> O manifesto pode permitir uma experiência instalada, mas funcionamento offline depende de Service Worker, respostas previamente armazenadas, estratégia de cache e desenho das operações. Mesmo uma interface disponível pode depender de APIs que exigem rede.</div>
+        </section>
+
+        <section class="section" id="referencias-mpa-spa-pwa">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p><h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências técnicas</h3><p>Especificações e guias da plataforma usados nesta aula.</p><ul>
+              <li><a href="https://html.spec.whatwg.org/multipage/browsing-the-web.html" target="_blank" rel="noopener noreferrer">WHATWG HTML · Browsing the Web</a> — navegação, histórico e documentos.</li>
+              <li><a href="https://html.spec.whatwg.org/multipage/nav-history-apis.html" target="_blank" rel="noopener noreferrer">WHATWG HTML · Navigation and session history APIs</a> — History API e navegação programática.</li>
+              <li><a href="https://www.w3.org/TR/appmanifest/" target="_blank" rel="noopener noreferrer">W3C · Web App Manifest</a> — metadados de instalação e apresentação.</li>
+              <li><a href="https://www.w3.org/TR/service-workers/" target="_blank" rel="noopener noreferrer">W3C · Service Workers</a> — ciclo de vida, eventos e interceptação de fetch.</li>
+              <li><a href="https://web.dev/learn/pwa/installation" target="_blank" rel="noopener noreferrer">web.dev · PWA installation</a> — critérios que variam por navegador e plataforma.</li>
+              <li><a href="https://web.dev/learn/pwa/serving" target="_blank" rel="noopener noreferrer">web.dev · Serving a PWA</a> — cache, rede e estratégias de resposta.</li>
+              <li><a href="https://fetch.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG · Fetch Standard</a> — pipeline de requisições e respostas.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Experimentos para comparar arquiteturas.</p><ul>
+              <li>No Network, compare o clique de uma MPA com a troca de rota de uma SPA.</li>
+              <li>Desative JavaScript e documente o que permanece utilizável em três sites.</li>
+              <li>Abra diretamente uma rota interna de SPA e verifique status, HTML inicial e fallback.</li>
+              <li>Use Lighthouse como diagnóstico, sem tratá-lo como certificado absoluto de PWA.</li>
+              <li>Simule offline no DevTools e liste interface, dados e operações realmente disponíveis.</li>
+              <li>Projete uma estratégia de atualização que não misture HTML novo com chunks JavaScript antigos.</li>
+              <li>Compare cache first, network first e stale-while-revalidate para conteúdo e API.</li>
+            </ul></section>
+          </div>
+          <div class="explore-grid">
+            <a class="explore-link" href="https://web.dev/learn/pwa/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-graduation-cap"></i></span><span><strong>Curso completo de PWA</strong><small>Instalação, Service Worker, cache, capacidades e boas práticas.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="explore-link" href="https://developer.chrome.com/docs/devtools/progressive-web-apps" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span><span><strong>Ferramentas para manifest e Service Worker</strong><small>Inspecione registro, atualização, Cache Storage e comportamento offline.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="geracoes-web.html">← Anterior: Gerações da Web</a><a class="primary-button" href="../infraestrutura-cloud/git-colaboracao.html">Próxima: Git e colaboração →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

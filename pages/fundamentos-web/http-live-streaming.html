@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre HTTP Live Streaming, playlists M3U8, segmentos, qualidade adaptativa, CDN e Low-Latency HLS." />
+    <title>HTTP Live Streaming — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/hls.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero hls-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">VÍDEO NA WEB · TRANSMISSÃO ADAPTATIVA</p>
+          <h1 id="lesson-title">HTTP Live Streaming: o vídeo servido em pequenos pedaços</h1>
+          <p>Em vez de depender de uma conexão especial, o HLS publica playlists e segmentos de mídia que o player busca com HTTP. Isso permite adaptar a qualidade, usar cache e distribuir uma transmissão por CDNs.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Television_News_Control_Room.png" target="_blank" rel="noopener noreferrer">Asterzenback / Wikimedia Commons, CC0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="conceito-hls">
+          <p class="eyebrow">PRIMEIRO MODELO MENTAL</p>
+          <h2>HLS é uma sequência de downloads HTTP coordenados por uma playlist.</h2>
+          <p class="lead"><strong>HTTP Live Streaming</strong>, ou <strong>HLS</strong>, é um protocolo de distribuição de áudio e vídeo. A transmissão é codificada, dividida em pequenos arquivos e descrita por playlists de texto com extensão <code>.m3u8</code>. O player consulta a playlist, baixa segmentos, cria um buffer e reproduz a sequência.</p>
+
+          <div class="concept-grid hls-foundations">
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-list" aria-hidden="true"></i> PLAYLIST</span><h3>O mapa da transmissão</h3><p>O arquivo <code>.m3u8</code> não contém o vídeo. Ele informa quais versões existem ou quais segmentos devem ser buscados.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> SEGMENTOS</span><h3>Pequenos trechos de mídia</h3><p>Cada arquivo representa uma parte da linha do tempo. O player baixa os próximos segmentos enquanto reproduz os anteriores.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-signal" aria-hidden="true"></i> ABR</span><h3>Qualidade adaptativa</h3><p>O mesmo conteúdo é oferecido em diferentes bitrates. O player pode trocar de versão conforme a rede e o buffer.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-network-wired" aria-hidden="true"></i> HTTP + CDN</span><h3>Infraestrutura conhecida</h3><p>Playlists e segmentos são recursos HTTP. Servidores Web, HTTPS, cache e CDNs podem participar da entrega.</p></article>
+          </div>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span><div><strong>“Live” não significa uma conexão contínua enviando bytes sem parar.</strong> O player repete um ciclo: consulta a playlist atualizada, escolhe uma qualidade, solicita o próximo segmento e o coloca no buffer.</div></div>
+        </section>
+
+        <section class="section" id="fluxo-hls">
+          <p class="eyebrow">DA CÂMERA AO PLAYER</p>
+          <h2>Seis etapas transformam um sinal ao vivo em recursos Web.</h2>
+          <p class="lead">A cadeia pode usar produtos e serviços diferentes, mas as responsabilidades permanecem parecidas. Avance o diagrama para acompanhar o conteúdo desde a captura até a tela do espectador.</p>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Pipeline do HLS</h3><p>Acompanhe vídeo, playlists e segmentos atravessando a infraestrutura.</p></div><span class="simulation-badge"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> Origem → CDN → player</span></div>
+            <div class="canvas-wrap hls-canvas-wrap"><canvas class="hls-pipeline-canvas" id="hlsPipelineCanvas" width="1050" height="650" role="img" aria-label="Diagrama interativo mostrando câmera, encoder, empacotador HLS, servidor de origem, CDN e player.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls hls-pipeline-controls">
+              <button class="control-button" type="button" id="nextHlsStage"><i class="fa-solid fa-forward-step" aria-hidden="true"></i> Próxima etapa</button>
+              <button class="control-button" type="button" id="playHlsPipeline"><i class="fa-solid fa-play" aria-hidden="true"></i> Reproduzir fluxo</button>
+              <button class="control-button" type="button" id="resetHlsPipeline"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Reiniciar</button>
+            </div>
+            <p class="canvas-caption" id="hlsPipelineCaption"><strong>Captura:</strong> câmeras, microfones ou uma aplicação produzem o sinal original. Ele ainda não está pronto para distribuição HLS.</p>
+          </div>
+
+          <ol class="flow-list hls-flow-list">
+            <li><strong>Capturar:</strong> receber o programa ao vivo, com vídeo, áudio e metadados.</li>
+            <li><strong>Codificar:</strong> comprimir o conteúdo e criar versões com diferentes resoluções e bitrates.</li>
+            <li><strong>Empacotar:</strong> cortar a linha do tempo em segmentos e gerar as playlists HLS.</li>
+            <li><strong>Publicar:</strong> disponibilizar playlists e mídia no servidor de origem.</li>
+            <li><strong>Distribuir:</strong> a CDN aproxima os recursos dos espectadores e reduz carga na origem.</li>
+            <li><strong>Reproduzir:</strong> o player escolhe a versão, baixa segmentos, alimenta o buffer e decodifica a mídia.</li>
+          </ol>
+        </section>
+
+        <section class="section" id="playlists-hls">
+          <p class="eyebrow">ARQUIVOS M3U8</p>
+          <h2>Uma playlist escolhe a qualidade; outra organiza a linha do tempo.</h2>
+          <p class="lead">É comum encontrar dois níveis. A <strong>playlist multivariante</strong> apresenta as versões disponíveis. Cada versão aponta para uma <strong>playlist de mídia</strong>, que lista os segmentos daquela qualidade.</p>
+
+          <div class="manifest-grid">
+            <article class="manifest-card">
+              <div class="manifest-head"><span><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Multivariante</span><code>master.m3u8</code></div>
+              <pre><code>#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360
+360p/playlist.m3u8
+
+#EXT-X-STREAM-INF:BANDWIDTH=2800000,RESOLUTION=1280x720
+720p/playlist.m3u8
+
+#EXT-X-STREAM-INF:BANDWIDTH=5800000,RESOLUTION=1920x1080
+1080p/playlist.m3u8</code></pre>
+              <p><strong>Função:</strong> informar bitrate, resolução, codecs e o endereço de cada versão.</p>
+            </article>
+            <article class="manifest-card">
+              <div class="manifest-head"><span><i class="fa-solid fa-film" aria-hidden="true"></i> Mídia ao vivo</span><code>720p/playlist.m3u8</code></div>
+              <pre><code>#EXTM3U
+#EXT-X-TARGETDURATION:6
+#EXT-X-MEDIA-SEQUENCE:241
+#EXT-X-MAP:URI="init.mp4"
+
+#EXTINF:6.0,
+segmento-241.m4s
+#EXTINF:6.0,
+segmento-242.m4s
+#EXTINF:6.0,
+segmento-243.m4s</code></pre>
+              <p><strong>Função:</strong> ordenar os trechos reproduzíveis daquela versão. Em uma live, a lista é atualizada continuamente.</p>
+            </article>
+          </div>
+
+          <div class="hls-relationship" aria-label="Relação entre playlists e segmentos">
+            <div class="relationship-master"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><strong>master.m3u8</strong><span>lista as qualidades</span></div>
+            <i class="fa-solid fa-arrow-right relationship-arrow" aria-hidden="true"></i>
+            <div class="relationship-variants"><span>360p.m3u8</span><span>720p.m3u8</span><span>1080p.m3u8</span></div>
+            <i class="fa-solid fa-arrow-right relationship-arrow" aria-hidden="true"></i>
+            <div class="relationship-segments"><span>241.m4s</span><span>242.m4s</span><span>243.m4s</span></div>
+          </div>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-window-maximize"></i></span><div><strong>A playlist ao vivo funciona como uma janela deslizante.</strong> Novos segmentos entram no final; segmentos antigos podem sair do início. A tag <code>EXT-X-MEDIA-SEQUENCE</code> mantém a numeração coerente, e a ausência de <code>EXT-X-ENDLIST</code> indica que a apresentação ainda pode crescer.</div></div>
+        </section>
+
+        <section class="section" id="abr-hls">
+          <p class="eyebrow">ADAPTIVE BITRATE · ABR</p>
+          <h2>O player troca de qualidade para continuar reproduzindo.</h2>
+          <p class="lead">A decisão considera a vazão observada, o tamanho das versões, o estado do buffer, o dispositivo e outras políticas do player. Se a rede piora, reduzir a qualidade pode ser melhor que interromper o vídeo.</p>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Rede, qualidade e live edge</h3><p>Altere a rede e busque novos segmentos para observar a escolha do player.</p></div><span class="simulation-badge"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> ABR</span></div>
+            <div class="canvas-wrap"><canvas class="hls-abr-canvas" id="hlsAbrCanvas" width="1050" height="670" role="img" aria-label="Simulação de qualidade adaptativa HLS com três velocidades de rede, buffer, janela ao vivo e versões 360p, 720p e 1080p.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls hls-network-controls">
+              <button class="control-button" type="button" data-hls-network="slow"><i class="fa-solid fa-signal" aria-hidden="true"></i> Rede limitada · 1,2 Mb/s</button>
+              <button class="control-button active" type="button" data-hls-network="medium"><i class="fa-solid fa-signal" aria-hidden="true"></i> Rede média · 3,5 Mb/s</button>
+              <button class="control-button" type="button" data-hls-network="fast"><i class="fa-solid fa-signal" aria-hidden="true"></i> Rede rápida · 8 Mb/s</button>
+              <button class="control-button" type="button" id="fetchHlsSegment"><i class="fa-solid fa-download" aria-hidden="true"></i> Buscar próximo segmento</button>
+            </div>
+            <p class="canvas-caption" id="hlsAbrCaption"><strong>Rede média:</strong> o player escolhe 720p, preserva uma margem de segurança e permanece alguns segmentos atrás da borda ao vivo.</p>
+          </div>
+
+          <div class="callout latency-warning"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span><div><strong>Buffer evita travamentos, mas aumenta a distância da live.</strong> Latência de ponta a ponta acumula tempo de captura, codificação, fechamento dos segmentos, atualização da playlist, rede e buffer do player.</div></div>
+        </section>
+
+        <section class="section" id="latencia-hls">
+          <p class="eyebrow">HLS TRADICIONAL × LOW-LATENCY HLS</p>
+          <h2>Publicar partes menores reduz espera, mas exige coordenação.</h2>
+          <p class="lead">No fluxo tradicional, o player normalmente espera um segmento ficar disponível. O <strong>Low-Latency HLS</strong> permite anunciar e entregar <em>partial segments</em> antes de o segmento completo terminar, preservando a arquitetura HTTP e a possibilidade de distribuição por CDN.</p>
+
+          <table class="comparison hls-latency-table">
+            <thead><tr><th>Aspecto</th><th>HLS tradicional</th><th>Low-Latency HLS</th></tr></thead>
+            <tbody>
+              <tr><td>Unidade publicada</td><td>Segmentos completos.</td><td>Partes do segmento são disponibilizadas progressivamente.</td></tr>
+              <tr><td>Atualização</td><td>O player recarrega a playlist para descobrir novos segmentos.</td><td>Pode usar bloqueio de recarga, preload hints e atualizações menores da playlist.</td></tr>
+              <tr><td>Objetivo</td><td>Robustez, escala e buffer confortável.</td><td>Ficar mais próximo da borda ao vivo sem abandonar HTTP/CDN.</td></tr>
+              <tr><td>Trade-off</td><td>Maior distância em relação ao acontecimento.</td><td>Mais requisições, sensibilidade à rede e configuração mais exigente.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout"><span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span><div><strong>“Baixa latência” não significa latência zero.</strong> Uma transmissão precisa manter margem suficiente para absorver variações da rede. Reduzir o buffer de forma agressiva pode aproximar a live, mas aumenta o risco de pausas.</div></div>
+        </section>
+
+        <section class="section" id="player-navegador">
+          <p class="eyebrow">NO NAVEGADOR</p>
+          <h2>O elemento de vídeo reproduz; o suporte HLS pode ser nativo ou implementado com JavaScript.</h2>
+          <p class="lead">Plataformas com suporte HLS nativo podem receber a URL da playlist diretamente no elemento <code>&lt;video&gt;</code>. Em outros navegadores, bibliotecas como <strong>hls.js</strong> carregam as playlists e acrescentam os segmentos ao player usando Media Source Extensions.</p>
+
+          <div class="browser-path-grid">
+            <article class="browser-path-card native-path"><span><i class="fa-brands fa-safari" aria-hidden="true"></i></span><div><p class="eyebrow">CAMINHO NATIVO</p><h3>O navegador entende HLS</h3><p>A playlist pode ser atribuída ao <code>src</code> do vídeo. O mecanismo interno cuida da seleção e reprodução.</p><code>&lt;video src="live/master.m3u8" controls&gt;</code></div></article>
+            <article class="browser-path-card mse-path"><span><i class="fa-brands fa-js" aria-hidden="true"></i></span><div><p class="eyebrow">HLS.JS + MSE</p><h3>JavaScript coordena os segmentos</h3><p>A biblioteca interpreta o HLS, escolhe versões e alimenta os buffers de mídia aceitos pelo navegador.</p><code>hls.loadSource('live/master.m3u8')</code></div></article>
+          </div>
+
+          <div class="implementation-note">
+            <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> O que precisa estar correto</h3>
+            <ul>
+              <li><strong>Codecs e contêineres:</strong> precisam ser compatíveis com os dispositivos atendidos.</li>
+              <li><strong>MIME types:</strong> playlists e arquivos de mídia devem ser enviados com tipos coerentes.</li>
+              <li><strong>CORS:</strong> se mídia e página usam origens diferentes, o servidor precisa autorizar as requisições necessárias.</li>
+              <li><strong>HTTPS:</strong> evita conteúdo misto e protege playlists e segmentos durante o transporte.</li>
+              <li><strong>Acessibilidade:</strong> controles, legendas, audiodescrição e faixas alternativas fazem parte do produto.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="http-cdn-hls">
+          <p class="eyebrow">RELAÇÃO COM HTTP, CACHE E SEGURANÇA</p>
+          <h2>Cada arquivo tem comportamento de cache e risco diferentes.</h2>
+          <p class="lead">Segmentos finalizados normalmente não mudam e são bons candidatos a cache. A playlist ao vivo muda constantemente e precisa ser revalidada ou expirar rapidamente. Esse contraste é central para escalar sem deixar o player preso a uma versão antiga.</p>
+
+          <table class="comparison">
+            <thead><tr><th>Recurso</th><th>Como muda</th><th>Estratégia comum</th><th>Risco de erro</th></tr></thead>
+            <tbody>
+              <tr><td>Playlist multivariante</td><td>Pouco durante o evento.</td><td>Cache controlado e revalidação.</td><td>Não anunciar uma versão nova ou manter uma removida.</td></tr>
+              <tr><td>Playlist de mídia ao vivo</td><td>Atualizada a cada novo segmento ou parte.</td><td>Validade curta e comportamento definido para CDN.</td><td>Player não descobrir a borda ao vivo.</td></tr>
+              <tr><td>Segmento concluído</td><td>Idealmente imutável.</td><td>Cache mais longo e distribuição ampla.</td><td>Mesmo URL devolver conteúdo diferente.</td></tr>
+              <tr><td>Chave ou licença</td><td>Depende da proteção adotada.</td><td>Autorização, TLS e política restritiva de cache.</td><td>Exposição do conteúdo protegido.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="hls-not-grid">
+            <article><i class="fa-solid fa-comments" aria-hidden="true"></i><div><h3>HLS não é WebSocket</h3><p>O player busca recursos com HTTP; não depende de um canal bidirecional permanente para a mídia.</p></div></article>
+            <article><i class="fa-solid fa-users" aria-hidden="true"></i><div><h3>HLS público não é multicast</h3><p>Cada espectador recebe suas respostas HTTP. A CDN escala com cache e pontos de presença, não com grupo multicast no navegador.</p></div></article>
+            <article><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>HTTPS não é DRM</h3><p>TLS protege o caminho da requisição. Criptografia de mídia, autorização e DRM controlam problemas diferentes.</p></div></article>
+            <article><i class="fa-solid fa-code-branch" aria-hidden="true"></i><div><h3>HLS não fixa uma versão HTTP</h3><p>Os recursos podem ser entregues por HTTP/1.1, HTTP/2 ou HTTP/3 conforme cliente, CDN e servidor negociarem.</p></div></article>
+          </div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-hls">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Dez mil pessoas assistem à mesma live. O servidor de origem precisa entregar dez mil cópias de cada segmento?</h2>
+          <p>Considere que um segmento concluído é um recurso HTTP reutilizável.</p>
+          <button class="control-button" type="button" id="revealHlsAnswer">Ver raciocínio</button>
+          <div class="answer" id="hlsAnswer"><strong>Não necessariamente.</strong> A CDN pode buscar um segmento na origem e reutilizá-lo em muitos pontos de presença para vários espectadores. A origem ainda atende atualizações e falhas de cache, mas uma configuração correta reduz drasticamente as cópias servidas diretamente por ela. A playlist ao vivo exige cuidado adicional porque muda com frequência.</div>
+        </section>
+
+        <section class="section" id="referencias-hls">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p>
+          <h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card" aria-labelledby="hls-sources-title">
+              <h3 id="hls-sources-title">Referências técnicas</h3>
+              <p>Especificações e documentações usadas como base desta aula.</p>
+              <ul>
+                <li><a href="https://developer.apple.com/documentation/http-live-streaming" target="_blank" rel="noopener noreferrer">Apple · HTTP Live Streaming</a> — documentação, ferramentas e recursos oficiais.</li>
+                <li><a href="https://www.rfc-editor.org/rfc/rfc8216.html" target="_blank" rel="noopener noreferrer">RFC 8216 · HTTP Live Streaming</a> — playlists, segmentos e comportamento do protocolo.</li>
+                <li><a href="https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices/" target="_blank" rel="noopener noreferrer">Apple · HLS Authoring Specification</a> — requisitos atuais de publicação para dispositivos Apple.</li>
+                <li><a href="https://developer.apple.com/documentation/http-live-streaming/enabling-low-latency-http-live-streaming-hls" target="_blank" rel="noopener noreferrer">Apple · Enabling Low-Latency HLS</a> — partes, preload hints e atualização de playlists.</li>
+                <li><a href="https://www.w3.org/TR/media-source-2/" target="_blank" rel="noopener noreferrer">W3C · Media Source Extensions</a> — buffers de mídia controlados por aplicações Web.</li>
+                <li><a href="https://github.com/video-dev/hls.js/" target="_blank" rel="noopener noreferrer">video-dev · hls.js</a> — implementação HLS baseada em JavaScript e MSE.</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="hls-study-title">
+              <h3 id="hls-study-title">Itens adicionais de estudo</h3>
+              <p>Atividades para observar o protocolo funcionando.</p>
+              <ul>
+                <li>Acesse os <a href="https://developer.apple.com/streaming/examples/" target="_blank" rel="noopener noreferrer">exemplos oficiais da Apple</a> e localize a playlist multivariante.</li>
+                <li>Abra a <a href="https://hlsjs.video-dev.org/demo/" target="_blank" rel="noopener noreferrer">demonstração do hls.js</a> e filtre <code>m3u8</code>, <code>m4s</code> ou <code>ts</code> na aba Network.</li>
+                <li>Compare duas variantes e calcule quanto cada segmento precisa baixar antes que seu tempo de reprodução termine.</li>
+                <li>Use as ferramentas de rede do navegador para reduzir a conexão e observe troca de qualidade, buffer e pausas.</li>
+                <li>Estude o <a href="https://ffmpeg.org/ffmpeg-formats.html#hls-2" target="_blank" rel="noopener noreferrer">muxer HLS do FFmpeg</a> e gere uma playlist local a partir de um vídeo de teste.</li>
+                <li>Desenhe políticas de cache separadas para playlist multivariante, playlist ao vivo e segmentos imutáveis.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="http-https-versoes.html">← Anterior: HTTP, HTTPS e versões</a>
+          <a class="primary-button" href="websocket-mqtt.html">Próxima: WebSocket e MQTT →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

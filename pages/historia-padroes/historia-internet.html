@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula visual sobre comutação de pacotes, ARPANET, criação do TCP/IP, adoção em 1983, NSFNET e formação da Internet aberta." />
+    <title>Internet, ARPANET e TCP/IP — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+    <script defer src="../../assets/js/historia-padroes.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero internet-history-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">PACOTES · ARPANET · TCP/IP · INTERNET</p>
+          <h1 id="lesson-title">A Internet nasceu para interligar redes diferentes</h1>
+          <p>Antes de existir navegador, site ou HTML, pesquisadores precisaram resolver um problema mais fundamental: transportar dados entre computadores e fazer redes independentes cooperarem.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Arpanet_logical_map,_march_1977.png" target="_blank" rel="noopener noreferrer">ARPANET / Computer History Museum, domínio público</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="internet-nao-web">
+          <p class="eyebrow">COMECE PELA DISTINÇÃO</p>
+          <h2>A Internet transporta; a Web usa esse transporte.</h2>
+          <p class="lead">A <strong>Internet</strong> é uma infraestrutura global de redes interconectadas que encaminha pacotes usando a família TCP/IP. A <strong>World Wide Web</strong> é um sistema de documentos e aplicações ligados por URLs e hyperlinks, normalmente acessados com HTTP. A Web surgiu décadas depois dos primeiros experimentos de rede.</p>
+          <div class="history-layer-stack">
+            <article><span><i class="fa-solid fa-window-maximize"></i></span><div><p class="eyebrow">SERVIÇO</p><h3>Web</h3><p>HTML, CSS, JavaScript, URLs, HTTP, navegadores e servidores Web.</p></div></article>
+            <article><span><i class="fa-solid fa-envelope"></i></span><div><p class="eyebrow">OUTROS SERVIÇOS</p><h3>E-mail, SSH, DNS, voz e jogos</h3><p>Também usam a Internet, mas não são páginas ou aplicações da Web.</p></div></article>
+            <article><span><i class="fa-solid fa-network-wired"></i></span><div><p class="eyebrow">INFRAESTRUTURA</p><h3>Internet</h3><p>Redes, roteadores, enlaces, endereços IP e protocolos de transporte.</p></div></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-lightbulb"></i></span><div><strong>Uma analogia útil:</strong> a Internet se parece com o sistema de estradas; a Web é um dos serviços que viajam por ele. A analogia ajuda, mas pacotes podem seguir rotas diferentes e não reservam necessariamente um caminho exclusivo.</div></div>
+        </section>
+
+        <section class="section" id="comutacao-pacotes">
+          <p class="eyebrow">DA CONEXÃO DEDICADA AOS PACOTES</p>
+          <h2>Dividir mensagens permitiu compartilhar os enlaces.</h2>
+          <p class="lead">Em uma rede comutada por pacotes, uma mensagem é dividida em unidades menores. Cada pacote recebe informações de controle, atravessa roteadores e pode compartilhar enlaces com pacotes de muitas outras conversas. No destino, as camadas superiores detectam perdas, ordenam dados quando necessário e reconstroem o conteúdo.</p>
+          <table class="comparison">
+            <thead><tr><th>Ideia</th><th>Circuito dedicado</th><th>Comutação de pacotes</th></tr></thead>
+            <tbody>
+              <tr><td>Uso do caminho</td><td>Recursos reservados durante a sessão.</td><td>Enlaces compartilhados entre fluxos.</td></tr>
+              <tr><td>Dados</td><td>Fluxo contínuo pelo circuito estabelecido.</td><td>Mensagem dividida em pacotes endereçados.</td></tr>
+              <tr><td>Falha ou congestionamento</td><td>O circuito pode ser interrompido.</td><td>O encaminhamento pode escolher outros próximos saltos, se existirem.</td></tr>
+              <tr><td>Eficiência</td><td>Bom para tráfego previsível e contínuo.</td><td>Aproveita melhor tráfego intermitente de computadores.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout latency-warning"><span class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>Pacotes não escolhem magicamente “a melhor rota global”.</strong> Cada roteador consulta informações locais de encaminhamento e envia o pacote ao próximo salto. Políticas, falhas, custos e congestionamento influenciam o caminho observado.</div></div>
+        </section>
+
+        <section class="section" id="linha-tempo-internet">
+          <p class="eyebrow">UMA CONSTRUÇÃO COLETIVA</p>
+          <h2>Não houve um único instante de invenção da Internet.</h2>
+          <p class="lead">A Internet resultou da combinação de pesquisa em comutação de pacotes, redes experimentais, protocolos de interconexão, financiamento público, comunidades acadêmicas e padronização aberta. Use a linha do tempo para relacionar cada marco ao problema que ele resolveu.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Linha do tempo interativa · Da pesquisa à Internet aberta</h3><p>Selecione um marco e observe como rede, protocolo e comunidade evoluíram.</p></div><span class="simulation-badge"><i class="fa-solid fa-clock-rotate-left"></i> história técnica</span></div>
+            <div class="canvas-wrap history-canvas-wrap"><canvas class="history-timeline-canvas" id="internetHistoryCanvas" width="1200" height="700" role="img" aria-label="Linha do tempo interativa entre 1958 e 1992 mostrando ARPA, ARPANET, TCP, TCP/IP, NSFNET, encerramento da ARPANET e Internet Society.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls history-year-controls" aria-label="Marcos da história da Internet">
+              <button class="control-button active" type="button" data-internet-year="1958" aria-pressed="true">1958</button>
+              <button class="control-button" type="button" data-internet-year="1969" aria-pressed="false">1969</button>
+              <button class="control-button" type="button" data-internet-year="1974" aria-pressed="false">1974</button>
+              <button class="control-button" type="button" data-internet-year="1983" aria-pressed="false">1983</button>
+              <button class="control-button" type="button" data-internet-year="1986" aria-pressed="false">1986</button>
+              <button class="control-button" type="button" data-internet-year="1990" aria-pressed="false">1990</button>
+              <button class="control-button" type="button" data-internet-year="1992" aria-pressed="false">1992</button>
+            </div>
+            <p class="canvas-caption" id="internetHistoryCaption" aria-live="polite"><strong>1958 · ARPA:</strong> os Estados Unidos criam a Advanced Research Projects Agency. Anos depois, sua área de pesquisa em computação financiaria experimentos decisivos de redes.</p>
+          </div>
+        </section>
+
+        <section class="section" id="arpanet">
+          <p class="eyebrow">ARPANET NÃO ERA A INTERNET INTEIRA</p>
+          <h2>Uma rede experimental ensinou computadores distantes a compartilhar recursos.</h2>
+          <p class="lead">Em 1969, os primeiros nós da ARPANET conectaram instituições de pesquisa nos Estados Unidos. Computadores hospedeiros se ligavam a equipamentos intermediários chamados <strong>IMPs</strong>, antecessores funcionais dos roteadores de pacotes. A rede cresceu, ganhou aplicações e tornou-se um laboratório para protocolos.</p>
+          <div class="media-gallery history-media-gallery">
+            <figure class="media-card"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Arpanet%20logical%20map%2C%20march%201977.png?width=1400" alt="Mapa lógico da ARPANET em março de 1977, com dezenas de computadores e enlaces." loading="lazy" /><figcaption><strong>ARPANET em março de 1977</strong>O mapa deixa visível a expansão além dos quatro nós iniciais. Linhas representam enlaces lógicos; os nomes registram instituições e sistemas conectados. <a href="https://commons.wikimedia.org/wiki/File:Arpanet_logical_map,_march_1977.png" target="_blank" rel="noopener noreferrer">Abrir original e licença</a>.</figcaption></figure>
+            <article class="history-evidence-card"><i class="fa-solid fa-diagram-project"></i><p class="eyebrow">O QUE OBSERVAR NO MAPA</p><h3>Uma rede, muitos computadores incompatíveis</h3><p>A importância não estava apenas na quantidade de linhas. Fabricantes, sistemas operacionais e instituições diferentes precisavam obedecer a protocolos comuns para trocar dados.</p><ul><li>hosts executavam aplicações;</li><li>IMPs encaminhavam pacotes;</li><li>enlaces tinham capacidades limitadas;</li><li>protocolos precisavam evoluir sem trocar toda a rede.</li></ul></article>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-language"></i></span><div><strong>Rede e protocolo são coisas diferentes.</strong> A ARPANET foi uma rede específica. NCP foi seu protocolo host-a-host inicial. TCP/IP tornou possível interligar redes com tecnologias próprias — a ideia central de uma <em>internet</em>, uma “rede de redes”.</div></div>
+        </section>
+
+        <section class="section" id="tcp-ip-historia">
+          <p class="eyebrow">INTER-NETWORKING</p>
+          <h2>IP entrega datagramas entre redes; TCP oferece um fluxo confiável quando a aplicação precisa.</h2>
+          <div class="history-concept-grid">
+            <article><span>IP</span><h3>Interconexão e melhor esforço</h3><p>Endereça e encaminha datagramas através de redes. Não promete sozinho entrega, ordem ou ausência de duplicidade.</p></article>
+            <article><span>TCP</span><h3>Confiabilidade ponta a ponta</h3><p>Numera bytes, confirma recebimentos, retransmite perdas, controla fluxo e reage ao congestionamento.</p></article>
+            <article><span>UDP</span><h3>Datagramas sem conexão</h3><p>Oferece portas e checksum com pouca sobrecarga, deixando confiabilidade e temporização para a aplicação.</p></article>
+          </div>
+          <p class="body-copy">O artigo de Vint Cerf e Robert Kahn publicado em 1974 descreveu um protocolo para comunicação entre redes de pacotes. O projeto evoluiu e suas responsabilidades foram separadas em TCP e IP. Em <strong>1º de janeiro de 1983</strong>, a ARPANET realizou a transição coordenada de NCP para TCP/IP, um marco operacional importante — mas ainda não o único “nascimento” possível da Internet.</p>
+          <ol class="flow-list">
+            <li><strong>Aplicações não precisam conhecer cada tecnologia física.</strong> Ethernet, rádio, satélite e fibra podem carregar pacotes IP.</li>
+            <li><strong>Roteadores conectam redes.</strong> Cada salto encaminha o datagrama segundo o prefixo de destino e sua tabela.</li>
+            <li><strong>A inteligência principal fica nas pontas.</strong> Hosts executam TCP, UDP e aplicações; o núcleo encaminha pacotes.</li>
+            <li><strong>Padrões públicos permitem implementação independente.</strong> Documentos RFC registram protocolos, decisões e práticas operacionais.</li>
+          </ol>
+        </section>
+
+        <section class="section" id="expansao-governanca">
+          <p class="eyebrow">DE UMA REDE A UM ECOSSISTEMA</p>
+          <h2>NSFNET, redes regionais e padrões abertos ampliaram o alcance.</h2>
+          <p class="lead">Na década de 1980, redes acadêmicas e científicas passaram a interligar mais instituições. A NSFNET teve papel importante como backbone e na expansão do uso de TCP/IP. A ARPANET foi desativada em 1990, mas a arquitetura, os protocolos e a comunidade já tinham ultrapassado aquela rede.</p>
+          <div class="open-standard-grid">
+            <article><i class="fa-solid fa-file-lines"></i><h3>RFCs</h3><p>Especificações públicas registram formatos, comportamentos, experimentos e práticas. “RFC” não significa que todo documento seja um padrão.</p></article>
+            <article><i class="fa-solid fa-users"></i><h3>IETF</h3><p>Grupos de trabalho discutem e desenvolvem tecnologias da Internet. Interoperabilidade e experiência de implementação pesam nas decisões.</p></article>
+            <article><i class="fa-solid fa-building-columns"></i><h3>Governança distribuída</h3><p>Não existe um único “dono da Internet”. Operadores, registries, organizações de padrões, governos, empresas e usuários exercem papéis diferentes.</p></article>
+          </div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-historia-internet">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Se a ARPANET foi desligada em 1990, por que a Internet não acabou?</h2>
+          <p>Diferencie uma rede concreta da arquitetura e dos protocolos que outras redes já haviam adotado.</p>
+          <button class="control-button" type="button" data-reveal="internetHistoryAnswer">Ver raciocínio</button>
+          <div class="answer" id="internetHistoryAnswer"><strong>Porque a Internet já era uma interconexão de muitas redes.</strong> A ARPANET foi uma precursora importante, mas TCP/IP havia sido adotado além dela, redes acadêmicas e regionais estavam interligadas e a operação já não dependia de um único backbone experimental.</div>
+        </section>
+
+        <section class="section" id="referencias-historia-internet">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p><h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências históricas e técnicas</h3><p>Fontes primárias e institucionais usadas nesta aula.</p><ul>
+              <li><a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/" target="_blank" rel="noopener noreferrer">Internet Society · A Brief History of the Internet</a> — pesquisa, ARPANET, TCP/IP, NSFNET e expansão.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc675.html" target="_blank" rel="noopener noreferrer">RFC 675 · Specification of Internet Transmission Control Program</a> — registro de 1974 da primeira especificação TCP.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc791.html" target="_blank" rel="noopener noreferrer">RFC 791 · Internet Protocol</a> — especificação do IPv4 publicada em 1981.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc793.html" target="_blank" rel="noopener noreferrer">RFC 793 · Transmission Control Protocol</a> — especificação histórica do TCP.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc1122.html" target="_blank" rel="noopener noreferrer">RFC 1122 · Requirements for Internet Hosts</a> — consolidação das camadas e requisitos de hosts.</li>
+              <li><a href="https://www.ietf.org/about/introduction/" target="_blank" rel="noopener noreferrer">IETF · Introduction and standards process</a> — comunidade e processo de padronização.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Atividades para consolidar o contexto.</p><ul>
+              <li>Monte uma tabela separando ARPANET, Internet, Web e serviços de Internet.</li>
+              <li>Leia a introdução dos RFCs 791 e 793 e identifique a responsabilidade de cada protocolo.</li>
+              <li>Pesquise NCP e explique por que ele não resolvia a interconexão de redes autônomas.</li>
+              <li>Compare os mapas da ARPANET de 1969, 1973, 1977 e 1982 no Wikimedia Commons.</li>
+              <li>Desenhe um pacote atravessando Ethernet, roteadores IP e um enlace de rádio sem mudar o conteúdo da aplicação.</li>
+              <li>Pesquise a diferença entre RFC informacional, experimental, Best Current Practice e Standards Track.</li>
+            </ul></section>
+          </div>
+          <div class="explore-grid">
+            <a class="explore-link" href="https://www.internetsociety.org/internet/history-internet/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-landmark"></i></span><span><strong>Arquivo histórico da Internet Society</strong><small>Depoimentos, artigos e cronologias sobre a evolução técnica e social da Internet.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="explore-link" href="https://www.rfc-editor.org/" target="_blank" rel="noopener noreferrer"><span class="explore-icon"><i class="fa-solid fa-file-code"></i></span><span><strong>RFC Editor</strong><small>Consulte a série documental que registra protocolos e práticas da Internet.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="../fundamentos-web/renderizacao-dom.html">← Anterior: HTML, DOM e pixels</a><a class="primary-button" href="geracoes-web.html">Próxima: WWW, padrões e gerações →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>

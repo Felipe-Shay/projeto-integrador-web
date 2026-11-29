@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula sobre Kubernetes, estado desejado, deployments e services." />
+    <title>Kubernetes — Programação para Internet</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">7.6 · INFRAESTRUTURA E CLOUD</p>
+          <h1 id="lesson-title">Kubernetes administra o estado desejado de aplicações distribuídas.</h1>
+          <p>Em vez de operar cada processo manualmente, descrevemos o resultado esperado e controladores trabalham para aproximar o cluster dele.</p>
+        </div>
+      </section>
+      <article class="article">
+        <section class="section">
+          <p class="eyebrow">ESTADO DESEJADO</p>
+          <h2>Você declara a intenção; o cluster tenta mantê-la verdadeira.</h2>
+          <p class="lead">Kubernetes é um orquestrador de containers. Ele agenda pods, substitui réplicas que falham, oferece descoberta de serviços e permite atualizações progressivas. Essa capacidade também traz novos conceitos e responsabilidade operacional.</p>
+          <div class="infrastructure-grid">
+            <article><i class="fa-solid fa-cubes"></i><h3>Pod</h3><p>Menor unidade implantável: containers que compartilham rede e ciclo de vida.</p></article><article><i class="fa-solid fa-arrows-rotate"></i><h3>Deployment</h3><p>Declara réplicas e estratégia de atualização; o controller reconcilia o estado.</p></article><article><i class="fa-solid fa-network-wired"></i><h3>Service</h3><p>Oferece um endereço estável para alcançar pods que podem mudar.</p></article>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">PRÁTICA COM CONTEXTO</p>
+          <h2>Versione manifestos e valide o comportamento em cada rollout.</h2>
+          <ol class="infrastructure-steps">
+            <li><strong>Defina réplicas e seletores.</strong> O deployment precisa identificar exatamente quais pods controla.</li><li><strong>Configure health checks.</strong> Uma aplicação que inicia mas não responde corretamente não deve receber tráfego.</li><li><strong>Estabeleça limites de recursos.</strong> CPU e memória explícitas evitam competição imprevisível no cluster.</li><li><strong>Planeje rollback.</strong> Toda atualização deve poder ser interrompida ou revertida com segurança.</li>
+          </ol>
+          <pre class="infra-command"><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogo
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: catalogo }
+  template:
+    metadata:
+      labels: { app: catalogo }</code></pre>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">DECISÕES RESPONSÁVEIS</p>
+          <h2>O custo de operação deve fazer sentido para o problema.</h2>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-heart-pulse"></i></span><div><strong>Réplicas não garantem disponibilidade sozinhas.</strong> Banco, DNS, backups, estratégia de rollout e observabilidade também fazem parte da confiabilidade.</div></div>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>Por que importa</th></tr></thead>
+            <tbody><tr><td>Há vários serviços e réplicas para coordenar?</td><td>O agendamento, a descoberta e o rollout podem justificar um orquestrador.</td></tr><tr><td>É apenas uma API pequena?</td><td>PaaS, container gerenciado ou serverless podem ter operação mais simples.</td></tr><tr><td>Como a equipe responderá a falhas?</td><td>Cluster sem monitoramento e plano de incidente apenas muda o lugar da complexidade.</td></tr></tbody>
+          </table>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="docker-compose.html">← Anterior: Docker e Compose</a>
+          <a class="primary-button" href="cloud-serverless.html">Próxima: Cloud e Serverless →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>
+

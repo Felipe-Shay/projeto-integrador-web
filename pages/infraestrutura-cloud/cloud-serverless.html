@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula sobre modelos de cloud, responsabilidades e serverless." />
+    <title>Cloud e Serverless — Programação para Internet</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">7.7–7.8 · INFRAESTRUTURA E CLOUD</p>
+          <h1 id="lesson-title">Cloud é um modelo de operação; serverless desloca parte da responsabilidade.</h1>
+          <p>Escolha o nível de abstração que sua equipe consegue operar sem perder controle sobre segurança, custos e confiabilidade.</p>
+        </div>
+      </section>
+      <article class="article">
+        <section class="section">
+          <p class="eyebrow">RESPONSABILIDADE COMPARTILHADA</p>
+          <h2>A infraestrutura muda de mãos, mas o dever de projetar bem permanece.</h2>
+          <p class="lead">Provedores podem administrar datacenters, hardware e serviços gerenciados. Ainda assim, quem desenvolve continua responsável por identidade, permissões, dados, configuração, código, limites de custo e resposta a incidentes.</p>
+          <div class="infrastructure-grid">
+            <article><i class="fa-solid fa-server"></i><h3>IaaS</h3><p>Máquinas, rede e armazenamento sob maior controle da equipe.</p></article><article><i class="fa-solid fa-cloud"></i><h3>PaaS</h3><p>Plataforma executa a aplicação e reduz a operação de servidores.</p></article><article><i class="fa-solid fa-bolt"></i><h3>Serverless</h3><p>Funções ou serviços executam por evento, com escala ligada ao uso.</p></article>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">PRÁTICA COM CONTEXTO</p>
+          <h2>Escolha abstrações a partir do fluxo de trabalho e das restrições.</h2>
+          <ol class="infrastructure-steps">
+            <li><strong>Identifique o evento.</strong> Upload concluído, pedido criado ou mensagem recebida podem disparar uma função.</li><li><strong>Projete idempotência.</strong> O mesmo evento pode ser entregue mais de uma vez; repetir não pode duplicar o efeito.</li><li><strong>Defina limites.</strong> Tempo máximo, concorrência, memória e tentativas devem estar alinhados ao serviço.</li><li><strong>Meça custo e latência.</strong> Escala automática reduz capacidade ociosa, mas picos e chamadas externas ainda custam.</li>
+          </ol>
+          
+        </section>
+
+        <section class="section">
+          <p class="eyebrow">DECISÕES RESPONSÁVEIS</p>
+          <h2>Não escolha pela moda nem pelo logotipo do provedor.</h2>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-key"></i></span><div><strong>Menor servidor para administrar não significa menor risco.</strong> Use o princípio do menor privilégio, separe ambientes e não exponha credenciais em variáveis, logs ou código.</div></div>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>Por que importa</th></tr></thead>
+            <tbody><tr><td>O tráfego é previsível ou irregular?</td><td>Ajuda a comparar capacidade reservada, autoscaling e cobrança por execução.</td></tr><tr><td>Há processamento longo?</td><td>Funções têm limites; filas, jobs e workers podem ser mais adequados.</td></tr><tr><td>Onde estão os dados?</td><td>Latência, residência, backup, criptografia e custo de transferência precisam ser considerados.</td></tr></tbody>
+          </table>
+        </section>
+
+        <footer class="lesson-footer">
+          <a class="outline-button" href="kubernetes.html">← Anterior: Kubernetes</a>
+          <a class="primary-button" href="ci-cd.html">Próxima: CI/CD →</a>
+        </footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>
+

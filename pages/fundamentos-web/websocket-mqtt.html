@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aula interativa sobre comunicação em tempo real com WebSocket e mensageria publish/subscribe com MQTT." />
+    <title>WebSocket e MQTT — Web Engineering Lab</title>
+    <link rel="stylesheet" href="../../assets/styles/didatica.css" />
+    <script defer src="../../assets/js/fundamentos-web.js"></script>
+  </head>
+  <body>
+    <header class="site-header"></header>
+    <main class="lesson-main">
+      <section class="hero realtime-hero" aria-labelledby="lesson-title">
+        <div class="hero-content">
+          <p class="eyebrow">TEMPO REAL · CANAIS · MENSAGERIA</p>
+          <h1 id="lesson-title">WebSocket e MQTT: duas soluções para conversas contínuas</h1>
+          <p>WebSocket mantém um canal bidirecional entre duas pontas. MQTT organiza mensagens por tópicos e usa um broker para distribuí-las. Eles resolvem problemas relacionados, mas ocupam papéis diferentes.</p>
+        </div>
+        <p class="hero-credit">Imagem: <a href="https://commons.wikimedia.org/wiki/File:Internet_of_Things.jpg" target="_blank" rel="noopener noreferrer">Wilgengebroed / Wikimedia Commons, CC BY 2.0</a></p>
+      </section>
+
+      <article class="article">
+        <section class="section" id="problema-tempo-real">
+          <p class="eyebrow">POR QUE OUTRO PROTOCOLO?</p>
+          <h2>HTTP responde muito bem a pedidos; eventos frequentes pedem outro ritmo.</h2>
+          <p class="lead">No HTTP clássico, o cliente inicia uma requisição e o servidor produz uma resposta. Para uma notícia, um formulário ou uma API, isso é excelente. Em chat, telemetria, jogos e colaboração simultânea, o servidor precisa entregar novidades assim que elas surgem.</p>
+          <div class="concept-grid">
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-rotate" aria-hidden="true"></i> POLLING</span><h3>Perguntar periodicamente</h3><p>O cliente consulta “há algo novo?” em intervalos. É simples, mas o intervalo cria atraso e requisições vazias.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-clock" aria-hidden="true"></i> LONG POLLING</span><h3>Esperar uma resposta</h3><p>O servidor segura a resposta até surgir evento ou expirar. Depois, o cliente abre outra requisição.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> SSE</span><h3>Eventos do servidor</h3><p>Server-Sent Events mantém um fluxo textual servidor → cliente, com reconexão prevista pela API do navegador.</p></article>
+            <article class="concept-card"><span class="number"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> WEBSOCKET</span><h3>Duas direções</h3><p>Cliente e servidor enviam frames de texto, binários e controle por um canal estabelecido após o handshake.</p></article>
+          </div>
+
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · Polling × WebSocket</h3><p>Compare perguntas HTTP repetidas com um canal aberto.</p></div><span class="simulation-badge"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> fluxo contínuo</span></div>
+            <div class="canvas-wrap"><canvas class="web-foundation-canvas" id="realtimeCanvas" width="1100" height="670" role="img" aria-label="Comparação animada entre polling HTTP e canal WebSocket.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls"><button class="control-button active" type="button" data-realtime-mode="polling"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Polling HTTP</button><button class="control-button" type="button" data-realtime-mode="websocket"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> WebSocket</button></div>
+            <p class="canvas-caption" id="realtimeCaption"><strong>Polling:</strong> o cliente pergunta repetidamente se existe novidade. É simples e útil em atualizações pouco frequentes, mas cria trocas mesmo quando nada mudou.</p>
+          </div>
+        </section>
+
+        <section class="section" id="websocket">
+          <p class="eyebrow">WEBSOCKET POR DENTRO</p>
+          <h2>Começa com HTTP; depois passa a transportar frames WebSocket.</h2>
+          <p class="lead">No caminho tradicional sobre HTTP/1.1, o navegador pede uma mudança de protocolo. Se o servidor aceitar, responde com <code>101 Switching Protocols</code>. A conexão TCP permanece aberta, mas as mensagens seguintes já usam frames WebSocket.</p>
+          <div class="code-window">
+            <div class="code-window-head"><span><i class="fa-solid fa-handshake"></i> Handshake simplificado</span><span>ws:// ou wss://</span></div>
+            <pre><code><span class="code-method">GET</span> /chat HTTP/1.1
+<span class="code-field">Host:</span> <span class="code-value">exemplo.com</span>
+<span class="code-field">Upgrade:</span> <span class="code-value">websocket</span>
+<span class="code-field">Connection:</span> <span class="code-value">Upgrade</span>
+<span class="code-field">Sec-WebSocket-Key:</span> <span class="code-value">valor-aleatório</span>
+<span class="code-field">Sec-WebSocket-Version:</span> <span class="code-value">13</span>
+
+HTTP/1.1 <span class="code-method">101 Switching Protocols</span>
+<span class="code-field">Upgrade:</span> <span class="code-value">websocket</span>
+<span class="code-field">Connection:</span> <span class="code-value">Upgrade</span>
+<span class="code-field">Sec-WebSocket-Accept:</span> <span class="code-value">prova-calculada</span></code></pre>
+          </div>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>WebSocket não inventa o contrato da aplicação.</strong> Ele entrega frames, mas sua equipe ainda define o formato das mensagens, comandos, versões, erros, autorização, confirmação, heartbeat, reconexão e tratamento de duplicidades.</div></div>
+          <table class="comparison">
+            <thead><tr><th>Conceito</th><th>O que significa</th><th>Decisão prática</th></tr></thead>
+            <tbody>
+              <tr><td>Texto e binário</td><td>Frames de dados podem carregar strings UTF-8 ou bytes.</td><td>JSON é legível; formatos binários podem ser menores, mas exigem schema.</td></tr>
+              <tr><td>Ping e pong</td><td>Frames de controle ajudam a verificar se a outra ponta responde.</td><td>Não confundir com a mensagem “ping” criada pela aplicação.</td></tr>
+              <tr><td>Fechamento</td><td>Existe um handshake de encerramento com código e motivo.</td><td>A aplicação deve limpar estado e decidir quando reconectar.</td></tr>
+              <tr><td><code>wss://</code></td><td>WebSocket protegido por TLS.</td><td>Em produção, protege o canal e atravessa melhor infraestruturas na porta 443.</td></tr>
+              <tr><td>Backpressure</td><td>Produzir mais rápido que a rede consome acumula dados.</td><td>Limitar filas, descartar eventos obsoletos ou reduzir a taxa.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="mqtt">
+          <p class="eyebrow">MQTT · PUBLISH/SUBSCRIBE</p>
+          <h2>Publicadores não precisam conhecer seus consumidores.</h2>
+          <p class="lead">No MQTT, todos os clientes conversam com um <strong>broker</strong>. Os consumidores registram os assuntos que desejam receber; depois, o publicador envia uma mensagem identificada por um tópico. O broker compara esse tópico com as assinaturas e cria uma entrega separada para cada consumidor compatível.</p>
+          <div class="diagram-card">
+            <div class="diagram-header"><div><h3>Laboratório visual · O caminho completo de uma mensagem MQTT</h3><p>Avance pelas etapas para acompanhar SUBSCRIBE, PUBLISH, comparação, distribuição e confirmação.</p></div><span class="simulation-badge"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> sinal animado</span></div>
+            <div class="canvas-wrap"><canvas class="web-foundation-canvas mqtt-flow-canvas" id="mqttCanvas" width="1100" height="760" role="img" aria-label="Fluxo MQTT em cinco etapas: consumidores assinam tópicos, um sensor publica no broker, o broker compara filtros, distribui aos assinantes compatíveis e confirma as entregas.">Seu navegador não suporta canvas.</canvas></div>
+            <div class="diagram-controls mqtt-stage-controls" aria-label="Etapas do fluxo MQTT">
+              <button class="control-button active" type="button" data-mqtt-stage="0"><i class="fa-solid fa-bell"></i> 1. Assinar</button>
+              <button class="control-button" type="button" data-mqtt-stage="1"><i class="fa-solid fa-paper-plane"></i> 2. Publicar</button>
+              <button class="control-button" type="button" data-mqtt-stage="2"><i class="fa-solid fa-filter"></i> 3. Comparar</button>
+              <button class="control-button" type="button" data-mqtt-stage="3"><i class="fa-solid fa-code-branch"></i> 4. Distribuir</button>
+              <button class="control-button" type="button" data-mqtt-stage="4"><i class="fa-solid fa-check-double"></i> 5. Confirmar</button>
+              <button class="control-button mqtt-play-control" id="playMqttFlow" type="button"><i class="fa-solid fa-play"></i> Reproduzir fluxo</button>
+              <button class="control-button mqtt-reset-control" id="resetMqttFlow" type="button"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+            </div>
+            <p class="canvas-caption" id="mqttCaption" aria-live="polite"><strong>1 · SUBSCRIBE:</strong> cada consumidor envia seu filtro ao broker. O broker guarda essas assinaturas; o sensor não participa dessa etapa e não recebe a lista de consumidores.</p>
+          </div>
+
+          <div class="mqtt-cycle" aria-label="Resumo do ciclo publish e subscribe">
+            <article><span class="mqtt-cycle-icon"><i class="fa-solid fa-bell"></i></span><div><strong>SUBSCRIBE</strong><h3>Registrar interesse</h3><p>O consumidor pede ao broker eventos que combinem com um filtro, como <code>casa/+/temperatura</code>.</p></div></article>
+            <article><span class="mqtt-cycle-icon"><i class="fa-solid fa-paper-plane"></i></span><div><strong>PUBLISH</strong><h3>Enviar um evento</h3><p>O sensor envia ao broker um tópico, um payload e opções de entrega. Não informa nomes ou endereços de consumidores.</p></div></article>
+            <article><span class="mqtt-cycle-icon"><i class="fa-solid fa-filter"></i></span><div><strong>MATCH</strong><h3>Comparar os filtros</h3><p>O broker confronta o tópico publicado com sua tabela de assinaturas, permissões e sessões ativas.</p></div></article>
+            <article><span class="mqtt-cycle-icon"><i class="fa-solid fa-code-branch"></i></span><div><strong>FAN-OUT</strong><h3>Criar as entregas</h3><p>Uma publicação de entrada pode originar zero, uma ou várias entregas de saída, somente para quem combinar.</p></div></article>
+            <article><span class="mqtt-cycle-icon"><i class="fa-solid fa-check-double"></i></span><div><strong>QoS</strong><h3>Confirmar por enlace</h3><p>Com QoS 1, por exemplo, cada ligação cliente–broker confirma sua própria entrega com <code>PUBACK</code>.</p></div></article>
+          </div>
+
+          <div class="callout mqtt-decoupling-callout"><span class="callout-icon"><i class="fa-solid fa-link-slash"></i></span><div><strong>O desacoplamento está no endereço lógico.</strong> O publisher conhece o endereço do broker e o nome do <em>tópico</em>, mas não precisa saber se existem zero, dois ou mil subscribers. Também não chama o painel diretamente: é o broker que mantém as assinaturas e decide as entregas.</div></div>
+
+          <div class="topic-tree">
+            <div><code>casa/sala/temperatura</code><span>Tópico específico: localização e grandeza aparecem como níveis separados.</span></div>
+            <div><code>casa/+/temperatura</code><span><code>+</code> substitui exatamente um nível: qualquer cômodo, apenas temperatura.</span></div>
+            <div><code>casa/#</code><span><code>#</code> cobre todos os níveis restantes: tudo que estiver abaixo de <code>casa/</code>.</span></div>
+          </div>
+
+          <h3>QoS descreve a entrega entre cada cliente e o broker</h3>
+          <table class="comparison">
+            <thead><tr><th>QoS</th><th>Promessa</th><th>Custo e cuidado</th></tr></thead>
+            <tbody>
+              <tr><td>0 · no máximo uma vez</td><td>Envia sem confirmação. Pode perder.</td><td>Menor tráfego; útil quando a próxima medição substitui a anterior.</td></tr>
+              <tr><td>1 · pelo menos uma vez</td><td>Reenvia até confirmar. Pode duplicar.</td><td>Consumidor precisa tolerar e deduplicar efeitos.</td></tr>
+              <tr><td>2 · exatamente uma vez</td><td>Usa uma troca adicional para evitar duplicidade naquela ligação MQTT.</td><td>Maior custo; não transforma sozinho todo o processo de negócio em “exactly once”.</td></tr>
+            </tbody>
+          </table>
+          <p class="body-copy"><strong>Retained message</strong> guarda no broker a última mensagem marcada para o tópico e a oferece a novos assinantes. <strong>Will message</strong> permite ao broker publicar um aviso se o cliente desconectar de forma anormal. <strong>Session expiry</strong> controla por quanto tempo assinaturas e mensagens pendentes podem sobreviver à desconexão.</p>
+        </section>
+
+        <section class="section" id="comparacao">
+          <p class="eyebrow">NÃO SÃO CONCORRENTES DIRETOS</p>
+          <h2>WebSocket é um canal; MQTT é um protocolo de mensageria.</h2>
+          <table class="comparison">
+            <thead><tr><th>Pergunta</th><th>WebSocket</th><th>MQTT</th></tr></thead>
+            <tbody>
+              <tr><td>Modelo</td><td>Conversa bidirecional entre duas pontas.</td><td>Publicação e assinatura mediadas por broker.</td></tr>
+              <tr><td>Roteamento</td><td>A aplicação implementa salas, destinos e distribuição.</td><td>Tópicos e filtros fazem parte do protocolo.</td></tr>
+              <tr><td>Entrega</td><td>O transporte é confiável, mas confirmação de negócio é da aplicação.</td><td>Possui QoS por enlace cliente ↔ broker.</td></tr>
+              <tr><td>Navegador</td><td>API nativa amplamente disponível.</td><td>Pode rodar sobre WebSocket com biblioteca; MQTT direto sobre TCP não é exposto à página.</td></tr>
+              <tr><td>Exemplos</td><td>Chat, edição colaborativa, painel, jogo.</td><td>IoT, telemetria, automação, dispositivos intermitentes.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><span class="callout-icon"><i class="fa-solid fa-shield-halved"></i></span><div><strong>Segurança precisa chegar aos tópicos.</strong> Use TLS, autentique cada cliente, aplique autorização de publicar/assinar por tópico, limite tamanho e frequência e nunca trate um broker público como ambiente privado.</div></div>
+        </section>
+
+        <section class="section knowledge-check" id="checar-realtime">
+          <p class="eyebrow">PARE E PENSE</p>
+          <h2>Um sensor publica temperatura a cada segundo. O painel desconecta por cinco minutos. Ao voltar, ele precisa de todas as 300 medições ou apenas da mais recente?</h2>
+          <p>A resposta muda a escolha entre retained message, sessão persistente, QoS e um banco histórico.</p>
+          <button class="control-button" type="button" data-reveal="realtimeAnswer">Ver raciocínio</button>
+          <div class="answer" id="realtimeAnswer"><strong>Depende do requisito.</strong> Para mostrar o valor atual, uma retained message pode bastar. Para auditoria, todas as medições devem ir a um consumidor ou armazenamento histórico; reter apenas a última não cria histórico. QoS melhora a entrega no enlace MQTT, mas não substitui modelagem, persistência e idempotência do sistema.</div>
+        </section>
+
+        <section class="section" id="referencias-realtime">
+          <p class="eyebrow">CONTINUE EXPLORANDO</p>
+          <h2>Referências e itens adicionais de estudo</h2>
+          <div class="resources">
+            <section class="resource-card"><h3>Referências técnicas</h3><p>Especificações oficiais usadas nesta aula.</p><ul>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc6455.html" target="_blank" rel="noopener noreferrer">RFC 6455 · The WebSocket Protocol</a> — handshake, frames e fechamento.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc8441.html" target="_blank" rel="noopener noreferrer">RFC 8441 · Bootstrapping WebSockets with HTTP/2</a> — CONNECT estendido.</li>
+              <li><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html" target="_blank" rel="noopener noreferrer">OASIS · MQTT Version 5.0</a> — especificação normativa.</li>
+              <li><a href="https://mqtt.org/" target="_blank" rel="noopener noreferrer">MQTT.org</a> — visão geral e ecossistema.</li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events" target="_blank" rel="noopener noreferrer">MDN · Server-Sent Events</a> — alternativa unidirecional.</li>
+            </ul></section>
+            <section class="resource-card"><h3>Itens adicionais de estudo</h3><p>Exercícios para consolidar o modelo.</p><ul>
+              <li>No DevTools, filtre por <strong>WS</strong>, abra uma conexão e observe frames em <strong>Messages</strong>.</li>
+              <li>Modele tópicos para uma escola: prédio, sala, dispositivo e grandeza. Teste <code>+</code> e <code>#</code>.</li>
+              <li>Use o <a href="https://test.mosquitto.org/" target="_blank" rel="noopener noreferrer">broker público do Mosquitto</a> somente com dados descartáveis e não sensíveis.</li>
+              <li>Compare WebSocket, SSE e polling por direção, reconexão, cache, proxy e complexidade.</li>
+              <li>Desenhe uma política de backpressure para um painel que fica lento.</li>
+            </ul></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><a class="outline-button" href="http-live-streaming.html">← Anterior: HTTP Live Streaming</a><a class="primary-button" href="cliente-servidor.html">Próxima: Cliente e servidor →</a></footer>
+      </article>
+    </main>
+    <script src="../../assets/js/navigation.js"></script>
+  </body>
+</html>
